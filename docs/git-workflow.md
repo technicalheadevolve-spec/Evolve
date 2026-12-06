@@ -77,17 +77,23 @@ Set these once on GitHub:
 
 **Settings → Pages**
 
-- Source: **GitHub Actions**
-- Custom domain: `evolve-hue.me` and tick **Enforce HTTPS**
+- Source: **GitHub Actions**. The site is then live at
+  `https://technicalheadevolve-spec.github.io/Evolve/`.
+- To serve it on `evolve-hue.me` instead: first remove the custom domain from the old site's
+  repository (a domain can only belong to one Pages site), then set **Custom domain** to
+  `evolve-hue.me` here and tick **Enforce HTTPS**. Re-run the **Deploy to GitHub Pages** workflow
+  afterwards: it reads the domain from GitHub and builds without the `/Evolve` prefix.
 - DNS at the domain registrar: `A` records for `@` to GitHub Pages IPs
-  (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` for `www` to `a-i-s-u.github.io`
+  (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` for `www` to
+  `technicalheadevolve-spec.github.io`
 
 **Settings → Code security**
 
 - Enable Dependabot alerts and security updates
 - Enable private vulnerability reporting
 
-**Org → Teams**: create the teams referenced in `.github/CODEOWNERS` (web-maintainers, events-ops,
-content-creation, tech-software, hr, media) and add members.
+**Settings → Collaborators**: invite the members who maintain the site. `.github/CODEOWNERS`
+currently makes `@technicalheadevolve-spec` the reviewer for everything; if EVOLVE moves to a GitHub
+organization later, switch it to one team per committee.
 
 **Issues → Labels**: create the labels listed in `.github/labels.yml`.

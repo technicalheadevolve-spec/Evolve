@@ -35,10 +35,6 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     metadataBase: new URL(site.url),
     title: { default: t("title"), template: `%s · ${site.name}` },
     description: t("description"),
-    alternates: {
-      canonical: `/${locale}/`,
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}/`])),
-    },
     openGraph: {
       type: "website",
       siteName: site.fullName,

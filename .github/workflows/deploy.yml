@@ -24,7 +24,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Tells the build where the site lives: "/Evolve" on technicalheadevolve-spec.github.io,
+      # "" once a custom domain (evolve-hue.me) is set in Settings → Pages.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

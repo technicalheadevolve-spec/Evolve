@@ -82,7 +82,7 @@ title: "Smart Attendance"
 date: "2027-01-05"
 summary: "Face-recognition attendance for lectures."
 track: "ai-ml"
-repo: "https://github.com/A-I-S-U/smart-attendance"
+repo: "https://github.com/technicalheadevolve-spec/smart-attendance"
 demo: "https://..." # optional
 members: ["Name One", "Name Two"]
 tech: ["Python", "OpenCV", "FastAPI"]

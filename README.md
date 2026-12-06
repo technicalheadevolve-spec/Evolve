@@ -43,8 +43,8 @@
 Requirements: **Node.js 20.9+** and npm.
 
 ```bash
-git clone https://github.com/A-I-S-U/evolve-hue.git
-cd evolve-hue
+git clone https://github.com/technicalheadevolve-spec/Evolve.git
+cd Evolve
 npm install
 npm run dev
 ```

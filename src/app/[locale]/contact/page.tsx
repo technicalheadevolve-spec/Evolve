@@ -43,7 +43,13 @@ export default async function ContactPage({ params }: LocaleParams) {
       handle: "@evolve_hue",
       href: site.links.instagram,
     },
-    { key: "github", icon: "github", label: "GitHub", handle: "A-I-S-U", href: site.links.github },
+    {
+      key: "github",
+      icon: "github",
+      label: "GitHub",
+      handle: "technicalheadevolve-spec",
+      href: site.links.github,
+    },
     {
       key: "whatsapp",
       icon: "chat",
