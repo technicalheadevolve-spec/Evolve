@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/Icon";
 
-export type GalleryImage = { src: string; alt: string };
+export type GalleryImage = { src: string; alt: string; width: number; height: number };
 
 /**
  * Photo grid + lightbox.
@@ -58,10 +58,11 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
               <Image
                 src={img.src}
                 alt=""
-                width={1280}
-                height={720}
+                width={img.width}
+                height={img.height}
                 sizes="(min-width: 640px) 33vw, 50vw"
-                className="aspect-video size-full object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                style={{ aspectRatio: `${img.width} / ${img.height}` }}
+                className="size-full object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-105"
               />
             </button>
           </li>
@@ -81,8 +82,8 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
             key={current.src}
             src={current.src}
             alt={current.alt}
-            width={1280}
-            height={720}
+            width={current.width}
+            height={current.height}
             // lazy images never start loading inside a top-layer <dialog>
             loading="eager"
             className="max-h-[72dvh] w-full rounded-xl object-contain"

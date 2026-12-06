@@ -77,7 +77,15 @@ const eventSchema = z.object({
   registrationUrl: z.string().url().optional(),
   /** photos shown in a gallery on the event page; alt text is required for accessibility */
   gallery: z
-    .array(z.object({ src: z.string().startsWith("/images/"), alt: z.string().min(5) }))
+    .array(
+      z.object({
+        src: z.string().startsWith("/images/"),
+        alt: z.string().min(5),
+        /** pixel size; defaults to a 16:9 photo. Set both for square or portrait images. */
+        width: z.number().int().positive().default(1280),
+        height: z.number().int().positive().default(720),
+      }),
+    )
     .default([]),
 });
 

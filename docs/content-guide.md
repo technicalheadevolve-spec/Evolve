@@ -40,6 +40,20 @@ gallery:
     alt: "EVOLVE members smiling on the bus at the start of the trip"
 ```
 
+Photos are assumed to be 16:9 landscape. For square or portrait images (for example recap slides),
+add their size so the thumbnail is not cropped:
+
+```yaml
+gallery:
+  - src: "/images/events/2026-11-godot-game-dev-session-1/2-editor-tour.webp"
+    alt: "A labelled diagram of the Godot editor panels"
+    width: 1200
+    height: 1200
+```
+
+Blur or crop out anything private before publishing, such as names, student IDs or phone numbers
+in screenshots.
+
 Events move from "Upcoming" to "Past" automatically after their date, on the next deploy.
 
 ## Write a blog post
