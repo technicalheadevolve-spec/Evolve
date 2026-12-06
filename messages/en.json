@@ -1,0 +1,176 @@
+{
+  "Meta": {
+    "title": "EVOLVE · AISU HUE Community",
+    "description": "EVOLVE is an open-source student community at Horus University Egypt. Learn, build, create and evolve across AI/ML, cybersecurity, software and creative committees."
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "tracks": "Committees",
+    "events": "Events",
+    "projects": "Projects",
+    "blog": "Blog",
+    "team": "Team",
+    "contact": "Contact",
+    "join": "Join us",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "العربية"
+  },
+  "Common": {
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "comingSoon": "Coming soon",
+    "register": "Register",
+    "viewRepo": "View code",
+    "viewDemo": "Live demo",
+    "back": "Back",
+    "by": "By",
+    "translationPending": "This content has not been translated yet.",
+    "empty": "Nothing here yet. Check back soon."
+  },
+  "Home": {
+    "badge": "{members} members · System status: active",
+    "title": "Evolve to create impact",
+    "subtitle": "An open-source student community at Horus University. We learn, build and share across technology and creativity, shaping Egypt's next generation of innovators.",
+    "ctaJoin": "Apply for membership",
+    "ctaGithub": "View our GitHub",
+    "stats": {
+      "members": "Members",
+      "committees": "Committees",
+      "tracks": "Technical tracks",
+      "openSource": "Open source"
+    },
+    "pillarsTitle": "What we do",
+    "pillars": {
+      "learn": {
+        "title": "Learn",
+        "text": "Workshops, sessions and study circles led by students, for students."
+      },
+      "build": { "title": "Build", "text": "Real projects, shipped in the open on GitHub." },
+      "create": { "title": "Create", "text": "Design, media and content that tell our story." },
+      "evolve": { "title": "Evolve", "text": "Grow your skills, your network and your impact." }
+    },
+    "tracksTitle": "Our committees",
+    "tracksSubtitle": "Three technical tracks and five creative and operations committees.",
+    "eventsTitle": "Upcoming events",
+    "eventsSubtitle": "Workshops, CTFs, hackathons and meetups.",
+    "noUpcoming": "No upcoming events right now. Follow us on Instagram for announcements.",
+    "ctaTitle": "Ready to evolve?",
+    "ctaText": "Membership is open to every Horus University student, whatever your faculty or level."
+  },
+  "About": {
+    "title": "About EVOLVE",
+    "subtitle": "Knowledge. Technology. Community.",
+    "whatTitle": "What is EVOLVE?",
+    "whatText": "EVOLVE (AISU HUE Community) is an open-source student community of {members} students at Horus University Egypt, organised into {committees} committees. Our motto is simple: learn, build, share, evolve.",
+    "frameworkTitle": "Our framework",
+    "framework": {
+      "open": {
+        "title": "Radically open source",
+        "text": "Our knowledge, code and materials are shared openly so everyone can learn from them."
+      },
+      "applied": {
+        "title": "Applied, not abstract",
+        "text": "We learn by building real things that solve real problems."
+      },
+      "ecosystem": {
+        "title": "Ecosystem advancement",
+        "text": "We grow Egypt's tech capability one student, one project at a time."
+      }
+    },
+    "identityTitle": "Our identity",
+    "identityText": "Our logo combines the ibis of Thoth, the ancient Egyptian symbol of knowledge and writing, with the code symbol and an idea spark: knowledge, technology and evolution in one mark."
+  },
+  "Tracks": {
+    "title": "Committees & tracks",
+    "subtitle": "{count} committees, one community.",
+    "technical": "Technical tracks",
+    "nonTechnical": "Creative & operations committees",
+    "topics": "What you will work on",
+    "tools": "Tools & technologies",
+    "events": "Track events",
+    "join": "Join this committee"
+  },
+  "Events": {
+    "title": "Events",
+    "subtitle": "Workshops, sessions, CTFs and hackathons organised by EVOLVE.",
+    "upcoming": "Upcoming",
+    "past": "Past events",
+    "types": {
+      "workshop": "Workshop",
+      "session": "Session",
+      "ctf": "CTF",
+      "hackathon": "Hackathon",
+      "meetup": "Meetup",
+      "competition": "Competition",
+      "other": "Event"
+    }
+  },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "Things our members have built, all in the open.",
+    "tech": "Tech stack",
+    "members": "Built by"
+  },
+  "Blog": {
+    "title": "Blog",
+    "subtitle": "Articles, tutorials and stories from EVOLVE members."
+  },
+  "Team": {
+    "title": "Our structure",
+    "subtitle": "The people who keep EVOLVE evolving.",
+    "announcing": "The new board will be announced soon.",
+    "groups": {
+      "leadership": "Leadership",
+      "technical": "Technical leads",
+      "non-technical": "Creative & operations leads"
+    }
+  },
+  "Join": {
+    "title": "Join EVOLVE",
+    "subtitle": "Open to all Horus University students, from every faculty and every level.",
+    "stepsTitle": "How to join",
+    "steps": {
+      "one": {
+        "title": "Fill the form",
+        "text": "Tell us about yourself and the committees you are interested in."
+      },
+      "two": {
+        "title": "Meet the team",
+        "text": "HR will reach out for a short, friendly interview."
+      },
+      "three": {
+        "title": "Start evolving",
+        "text": "Join your committee, your first session and our community chat."
+      }
+    },
+    "cta": "Open the application form",
+    "whatsapp": "Join the WhatsApp community"
+  },
+  "Contact": {
+    "title": "Contact us",
+    "subtitle": "Questions, partnerships or sponsorships? Reach out on any channel.",
+    "channels": {
+      "instagram": "Follow our updates",
+      "github": "Explore our code",
+      "whatsapp": "Chat with the community",
+      "form": "Apply for membership"
+    },
+    "partnerTitle": "Partner with us",
+    "partnerText": "Companies and organisations interested in workshops, sponsorship or collaboration can contact our Public Relations committee through Instagram."
+  },
+  "Footer": {
+    "tagline": "Evolve to create impact",
+    "motto": "Knowledge. Technology. Community.",
+    "explore": "Explore",
+    "community": "Community",
+    "rights": "© {year} EVOLVE · AISU HUE Community. Open source under the MIT license.",
+    "edit": "Edit this site on GitHub"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "This page has not evolved yet.",
+    "home": "Back to home"
+  }
+}

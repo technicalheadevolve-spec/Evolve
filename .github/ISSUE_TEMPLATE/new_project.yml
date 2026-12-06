@@ -1,0 +1,44 @@
+name: 🚀 Showcase a project
+description: Add a member project to the Projects page.
+title: "[Project] "
+labels: ["type: content", "area: projects"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: input
+    id: demo
+    attributes:
+      label: Live demo (optional)
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [ai-ml, cybersecurity, software, other]
+  - type: input
+    id: members
+    attributes:
+      label: Team members
+    validations:
+      required: true
+  - type: input
+    id: tech
+    attributes:
+      label: Tech stack
+      placeholder: Python, FastAPI, React
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short description
+    validations:
+      required: true

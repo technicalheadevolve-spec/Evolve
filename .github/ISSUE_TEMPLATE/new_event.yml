@@ -1,0 +1,51 @@
+name: 📅 New event
+description: Ask for an event to be added to the website (or add it yourself, see docs/content-guide.md).
+title: "[Event] "
+labels: ["type: content", "area: events"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Event title
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date (and end date for multi-day events)
+      placeholder: 2027-03-10
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [workshop, session, ctf, hackathon, meetup, competition, other]
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Committee / track
+      options: [none, ai-ml, cybersecurity, software, hr, pr, events, media, content]
+  - type: input
+    id: registration
+    attributes:
+      label: Registration link
+  - type: textarea
+    id: description
+    attributes:
+      label: Description (English, and Arabic if you have it)
+    validations:
+      required: true
+  - type: textarea
+    id: cover
+    attributes:
+      label: Cover image
+      description: Drag and drop the poster here (landscape, 1200×630 recommended).

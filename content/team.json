@@ -1,0 +1,73 @@
+[
+  {
+    "role": { "en": "President", "ar": "الرئيس" },
+    "group": "leadership",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": {
+      "en": "Co-President & Scientific Research Lead",
+      "ar": "نائب الرئيس وقائد البحث العلمي"
+    },
+    "group": "leadership",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "Technology & Software Lead", "ar": "قائد التكنولوجيا والبرمجيات" },
+    "group": "technical",
+    "track": "software",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "AI/ML Lead", "ar": "قائد الذكاء الاصطناعي وتعلم الآلة" },
+    "group": "technical",
+    "track": "ai-ml",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "Cybersecurity / CTFs Lead", "ar": "قائد الأمن السيبراني" },
+    "group": "technical",
+    "track": "cybersecurity",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "HR Lead", "ar": "قائد الموارد البشرية" },
+    "group": "non-technical",
+    "track": "hr",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "PR Lead", "ar": "قائد العلاقات العامة" },
+    "group": "non-technical",
+    "track": "pr",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "Events & Operations Lead", "ar": "قائد الفعاليات والعمليات" },
+    "group": "non-technical",
+    "track": "events",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "Media Lead", "ar": "قائد الميديا" },
+    "group": "non-technical",
+    "track": "media",
+    "name": null,
+    "photo": null
+  },
+  {
+    "role": { "en": "Content Creation Lead", "ar": "قائد صناعة المحتوى" },
+    "group": "non-technical",
+    "track": "content",
+    "name": null,
+    "photo": null
+  }
+]

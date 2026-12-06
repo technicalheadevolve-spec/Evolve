@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/*
+ * EVOLVE brand tokens, from the visual identity board (docs/brand.md).
+ * Use these utilities (bg-primary, text-secondary, border-accent...) instead of raw hex values.
+ */
+@theme {
+  --color-primary: #0d1b2a;
+  --color-primary-700: #16283b;
+  --color-primary-600: #22384f;
+  --color-secondary: #f5a623;
+  --color-secondary-600: #d98c0b;
+  --color-accent: #e74c3c;
+  --color-neutral: #f7f7f7;
+
+  --font-sans: var(--font-inter), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-neutral text-primary antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  html[dir="rtl"] :is(h1, h2, h3, h4) {
+    font-family: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: normal;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-secondary;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}

@@ -1,0 +1,20 @@
+# Who reviews what. Replace the placeholder team names with real GitHub teams or @usernames
+# once the board is announced. Teams are created in the GitHub org: Settings → Teams.
+# Later rules win.
+
+*                       @A-I-S-U/web-maintainers
+
+# Content: committees review their own pages
+/content/events/        @A-I-S-U/events-ops @A-I-S-U/web-maintainers
+/content/blog/          @A-I-S-U/content-creation @A-I-S-U/web-maintainers
+/content/projects/      @A-I-S-U/tech-software @A-I-S-U/web-maintainers
+/content/team.json      @A-I-S-U/hr @A-I-S-U/web-maintainers
+/content/tracks.json    @A-I-S-U/web-maintainers
+/messages/ar.json       @A-I-S-U/content-creation @A-I-S-U/web-maintainers
+
+# Brand assets
+/public/brand/          @A-I-S-U/media @A-I-S-U/web-maintainers
+/docs/brand.md          @A-I-S-U/media @A-I-S-U/web-maintainers
+
+# Infrastructure
+/.github/               @A-I-S-U/web-maintainers

@@ -1,0 +1,109 @@
+# Content guide
+
+Everything visitors read lives in `content/` and `messages/`. You can edit it **without writing code**,
+even directly on github.com (open a file → ✏️ → "Propose changes").
+
+> The build validates every file. If you make a mistake (a missing field, a wrong date format),
+> CI fails on your pull request and tells you which file and field to fix.
+
+## Add an event
+
+Create `content/events/<yyyy-mm>-<short-name>.mdx`. The file name becomes the URL:
+`content/events/2027-03-ctf-night.mdx` → `evolve-hue.me/en/events/2027-03-ctf-night/`
+
+```mdx
+---
+title: "CTF Night"
+date: "2027-03-10" # YYYY-MM-DD (required)
+endDate: "2027-03-11" # optional, for multi-day events
+location: "Horus University, Lab 3"
+type: "ctf" # workshop | session | ctf | hackathon | meetup | competition | other
+track: "cybersecurity" # optional, a slug from content/tracks.json
+summary: "One sentence shown on cards."
+registrationUrl: "https://forms.gle/..." # optional
+---
+
+Write the full description here in **Markdown**.
+```
+
+Events move from "Upcoming" to "Past" automatically after their date, on the next deploy.
+
+## Write a blog post
+
+Create `content/blog/<short-title>.mdx`:
+
+```mdx
+---
+title: "Getting started with PyTorch"
+date: "2027-01-20"
+author: "Your Name"
+summary: "One sentence shown on cards."
+tags: ["ai-ml", "tutorial"]
+---
+
+Your article in Markdown: headings (##), lists, links, `code`, images...
+```
+
+## Showcase a project
+
+Create `content/projects/<project-name>.mdx`:
+
+```mdx
+---
+title: "Smart Attendance"
+date: "2027-01-05"
+summary: "Face-recognition attendance for lectures."
+track: "ai-ml"
+repo: "https://github.com/A-I-S-U/smart-attendance"
+demo: "https://..." # optional
+members: ["Name One", "Name Two"]
+tech: ["Python", "OpenCV", "FastAPI"]
+---
+
+What it does, how it works, what you learned.
+```
+
+## Translate an entry to Arabic
+
+Add a file with the same name plus `.ar` next to the English one:
+
+```
+content/events/2027-03-ctf-night.mdx      ← English (required)
+content/events/2027-03-ctf-night.ar.mdx   ← Arabic (optional)
+```
+
+Without an `.ar.mdx`, the Arabic site shows the English text with a "not translated yet" notice.
+
+## Update the team
+
+Edit `content/team.json`. For each member, fill in `name`, and optionally:
+
+```json
+{
+  "role": { "en": "AI/ML Lead", "ar": "قائد الذكاء الاصطناعي وتعلم الآلة" },
+  "group": "technical",
+  "track": "ai-ml",
+  "name": "Full Name",
+  "photo": "/images/team/full-name.webp",
+  "github": "https://github.com/username",
+  "linkedin": "https://www.linkedin.com/in/username"
+}
+```
+
+Put photos in `public/images/team/`: square, at least 400×400, `.webp` or `.jpg`, under 200 KB.
+**Only publish a photo with the person's consent.**
+
+## Committees
+
+`content/tracks.json` lists the 8 committees. Each one has its own page at `/tracks/<slug>/`.
+Change a `slug` only if you also update every `track:` field that points to it.
+
+## UI text (buttons, headings, navigation)
+
+These are in `messages/en.json` and `messages/ar.json`. Both files must have the **same keys**.
+
+## Images
+
+- Put them in `public/images/<section>/` and reference them as `/images/<section>/file.webp`
+- Prefer `.webp`, keep files under 300 KB
+- Always describe the image for screen readers (alt text)

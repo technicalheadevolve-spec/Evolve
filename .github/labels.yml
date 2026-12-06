@@ -1,0 +1,13 @@
+# Suggested labels. Create them in the repo (Issues → Labels) or with a label-sync action.
+- { name: "type: bug", color: "E74C3C" }
+- { name: "type: feature", color: "F5A623" }
+- { name: "type: content", color: "0D1B2A" }
+- { name: "type: translation", color: "6F42C1" }
+- { name: "type: design", color: "D98C0B" }
+- { name: "area: events", color: "C5DEF5" }
+- { name: "area: blog", color: "C5DEF5" }
+- { name: "area: projects", color: "C5DEF5" }
+- { name: "area: ci", color: "C5DEF5" }
+- { name: "status: triage", color: "EDEDED" }
+- { name: "good first issue", color: "7057FF" }
+- { name: "help wanted", color: "008672" }

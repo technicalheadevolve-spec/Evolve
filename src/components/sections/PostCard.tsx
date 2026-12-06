@@ -1,0 +1,41 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import type { BlogMeta, ProjectMeta } from "@/lib/content";
+import { formatDate } from "@/lib/utils";
+import { Badge } from "@/components/ui/Badge";
+
+/** Card used by the blog and projects lists. */
+export async function PostCard({
+  href,
+  meta,
+  tags,
+}: {
+  href: string;
+  meta: BlogMeta | ProjectMeta;
+  tags: string[];
+}) {
+  const locale = await getLocale();
+  const t = await getTranslations("Common");
+  return (
+    <Link
+      href={href}
+      className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-secondary hover:shadow-md"
+    >
+      <p className="text-xs text-primary/50">
+        {formatDate(meta.date, locale)}
+        {"author" in meta && ` · ${t("by")} ${meta.author}`}
+      </p>
+      <h3 className="mt-2 text-xl font-bold group-hover:text-secondary-600">{meta.title}</h3>
+      <p className="mt-2 flex-1 text-primary/70">{meta.summary}</p>
+      {tags.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <Badge key={tag} tone="muted">
+              {tag}
+            </Badge>
+          ))}
+        </div>
+      )}
+    </Link>
+  );
+}

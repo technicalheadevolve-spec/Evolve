@@ -1,0 +1,29 @@
+name: ✍️ Blog post proposal
+description: Pitch an article, tutorial or story for the EVOLVE blog.
+title: "[Blog] "
+labels: ["type: content", "area: blog"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author name(s)
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Outline
+      description: A few bullet points of what the post covers.
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [English, Arabic, Both]

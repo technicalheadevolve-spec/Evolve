@@ -1,0 +1,172 @@
+import "server-only";
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { z } from "zod";
+import tracksData from "@content/tracks.json";
+import teamData from "@content/team.json";
+
+/**
+ * Content layer.
+ *
+ * - JSON (tracks, team) holds both languages in one file: { en: "...", ar: "..." }.
+ * - MDX collections (events, blog, projects) use one file per entry: `content/<collection>/<slug>.mdx`.
+ *   An optional Arabic translation lives next to it as `<slug>.ar.mdx`. When it is missing,
+ *   the English file is shown on the Arabic site.
+ *
+ * Everything is validated with zod at build time, so a typo in front matter fails the build
+ * (and CI) with a clear message instead of shipping a broken page.
+ */
+
+const CONTENT_DIR = path.join(process.cwd(), "content");
+
+const localized = z.object({ en: z.string().min(1), ar: z.string().min(1) });
+export type Localized = z.infer<typeof localized>;
+
+// ---------- Tracks / committees ----------
+
+const trackSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  code: z.string(),
+  group: z.enum(["technical", "non-technical"]),
+  icon: z.string(),
+  name: localized,
+  summary: localized,
+  topics: z.array(localized),
+  tools: z.array(z.string()).default([]),
+});
+export type Track = z.infer<typeof trackSchema>;
+
+// ---------- Team ----------
+
+const memberSchema = z.object({
+  role: localized,
+  group: z.enum(["leadership", "technical", "non-technical"]),
+  track: z.string().optional(),
+  name: z.string().nullable(),
+  photo: z.string().nullable(),
+  linkedin: z.string().url().optional(),
+  github: z.string().url().optional(),
+});
+export type Member = z.infer<typeof memberSchema>;
+
+// ---------- MDX collections ----------
+
+const date = z
+  .union([z.string(), z.date()])
+  .transform((d) => (typeof d === "string" ? d : d.toISOString().slice(0, 10)));
+
+const eventSchema = z.object({
+  title: z.string(),
+  date,
+  endDate: date.optional(),
+  location: z.string(),
+  track: z.string().optional(),
+  type: z.enum(["workshop", "session", "ctf", "hackathon", "meetup", "competition", "other"]),
+  summary: z.string(),
+  cover: z.string().optional(),
+  registrationUrl: z.string().url().optional(),
+});
+
+const blogSchema = z.object({
+  title: z.string(),
+  date,
+  author: z.string(),
+  summary: z.string(),
+  tags: z.array(z.string()).default([]),
+  cover: z.string().optional(),
+});
+
+const projectSchema = z.object({
+  title: z.string(),
+  date,
+  summary: z.string(),
+  track: z.string().optional(),
+  repo: z.string().url().optional(),
+  demo: z.string().url().optional(),
+  members: z.array(z.string()).default([]),
+  tech: z.array(z.string()).default([]),
+  cover: z.string().optional(),
+});
+
+const collections = {
+  events: eventSchema,
+  blog: blogSchema,
+  projects: projectSchema,
+} as const;
+
+export type CollectionName = keyof typeof collections;
+export type EventMeta = z.infer<typeof eventSchema>;
+export type BlogMeta = z.infer<typeof blogSchema>;
+export type ProjectMeta = z.infer<typeof projectSchema>;
+type MetaOf<C extends CollectionName> = z.infer<(typeof collections)[C]>;
+
+export type Entry<C extends CollectionName> = {
+  slug: string;
+  meta: MetaOf<C>;
+  body: string;
+  /** true when an Arabic translation file was used */
+  translated: boolean;
+};
+
+function readEntry<C extends CollectionName>(
+  collection: C,
+  slug: string,
+  locale: string,
+): Entry<C> | null {
+  const dir = path.join(CONTENT_DIR, collection);
+  const localizedFile = path.join(dir, `${slug}.${locale}.mdx`);
+  const baseFile = path.join(dir, `${slug}.mdx`);
+  const useLocalized = locale !== "en" && fs.existsSync(localizedFile);
+  const file = useLocalized ? localizedFile : baseFile;
+  if (!fs.existsSync(file)) return null;
+
+  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  const parsed = collections[collection].safeParse(data);
+  if (!parsed.success) {
+    throw new Error(
+      `Invalid front matter in content/${collection}/${path.basename(file)}:\n${z.prettifyError(parsed.error)}`,
+    );
+  }
+  return { slug, meta: parsed.data as MetaOf<C>, body: content, translated: useLocalized };
+}
+
+export function getSlugs(collection: CollectionName): string[] {
+  const dir = path.join(CONTENT_DIR, collection);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".mdx") && f.split(".").length === 2) // skip <slug>.ar.mdx
+    .map((f) => f.replace(/\.mdx$/, ""));
+}
+
+export function getEntries<C extends CollectionName>(collection: C, locale: string): Entry<C>[] {
+  return getSlugs(collection)
+    .map((slug) => readEntry(collection, slug, locale))
+    .filter((e): e is Entry<C> => e !== null)
+    .sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+}
+
+export function getEntry<C extends CollectionName>(collection: C, slug: string, locale: string) {
+  return readEntry(collection, slug, locale);
+}
+
+export function splitEvents(events: Entry<"events">[]) {
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = events
+    .filter((e) => (e.meta.endDate ?? e.meta.date) >= today)
+    .sort((a, b) => a.meta.date.localeCompare(b.meta.date));
+  const past = events.filter((e) => (e.meta.endDate ?? e.meta.date) < today);
+  return { upcoming, past };
+}
+
+// ---------- JSON getters ----------
+
+const tracks = z.array(trackSchema).parse(tracksData);
+const team = z.array(memberSchema).parse(teamData);
+
+export const getTracks = () => tracks;
+export const getTrack = (slug: string) => tracks.find((t) => t.slug === slug);
+export const getTeam = () => team;
+
+export const pick = (value: Localized, locale: string) => (locale === "ar" ? value.ar : value.en);
