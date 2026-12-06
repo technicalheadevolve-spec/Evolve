@@ -28,7 +28,7 @@ export function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2" aria-label={site.fullName}>
           <Image
-            src="/brand/logo-icon.png"
+            src="/brand/logo-icon-sm.webp"
             alt=""
             width={40}
             height={50}
@@ -36,7 +36,7 @@ export function Header() {
             priority
           />
           <Image
-            src="/brand/logo-icon-on-dark.png"
+            src="/brand/logo-icon-on-dark-sm.webp"
             alt=""
             width={40}
             height={50}

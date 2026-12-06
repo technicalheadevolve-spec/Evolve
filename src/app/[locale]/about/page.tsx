@@ -40,14 +40,14 @@ export default async function AboutPage({ params }: LocaleParams) {
             </p>
           </div>
           <Image
-            src="/brand/logo-icon.png"
+            src="/brand/logo-icon.webp"
             alt=""
             width={290}
             height={360}
             className="mx-auto w-56 dark:hidden"
           />
           <Image
-            src="/brand/logo-icon-on-dark.png"
+            src="/brand/logo-icon-on-dark.webp"
             alt=""
             width={290}
             height={360}

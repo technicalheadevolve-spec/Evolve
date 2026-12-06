@@ -64,7 +64,7 @@ export function ThreeScene({
     let disposed = false;
     let cleanup = () => {};
 
-    import("three").then((THREE) => {
+    import("./three-lite").then((THREE) => {
       if (disposed) return;
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

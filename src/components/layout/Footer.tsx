@@ -21,7 +21,7 @@ export async function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Image
-            src="/brand/logo-stacked-dark.png"
+            src="/brand/logo-stacked-dark.webp"
             alt={site.fullName}
             width={150}
             height={142}

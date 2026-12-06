@@ -45,7 +45,7 @@ export async function Hero() {
         </div>
         <div className="flex justify-center">
           <Image
-            src="/brand/logo-primary.png"
+            src="/brand/logo-primary.webp"
             alt={site.fullName}
             width={890}
             height={360}
@@ -53,7 +53,7 @@ export async function Hero() {
             className="w-full max-w-lg dark:hidden"
           />
           <Image
-            src="/brand/logo-primary-on-dark.png"
+            src="/brand/logo-primary-on-dark.webp"
             alt={site.fullName}
             width={890}
             height={360}
