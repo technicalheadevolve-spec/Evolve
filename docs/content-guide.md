@@ -26,6 +26,20 @@ registrationUrl: "https://forms.gle/..." # optional
 Write the full description here in **Markdown**.
 ```
 
+### Event photos
+
+Put the photos in `public/images/events/<event-file-name>/` (`.webp`, about 1280 px wide, under 300 KB each)
+and list them in the front matter. Every photo needs a short description (`alt`) for screen readers;
+write it in Arabic in the `.ar.mdx` file. The first photo is shown large. `cover` is the image used
+when the event link is shared.
+
+```yaml
+cover: "/images/events/2026-11-alexandria-trip/3-boat-group.webp"
+gallery:
+  - src: "/images/events/2026-11-alexandria-trip/1-on-the-bus.webp"
+    alt: "EVOLVE members smiling on the bus at the start of the trip"
+```
+
 Events move from "Upcoming" to "Past" automatically after their date, on the next deploy.
 
 ## Write a blog post

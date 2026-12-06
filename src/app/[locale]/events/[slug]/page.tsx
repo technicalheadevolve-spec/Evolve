@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TranslationNotice } from "@/components/sections/TranslationNotice";
+import { Gallery } from "@/components/sections/Gallery";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const { locale, slug } = await params;
   const e = getEntry("events", slug, locale);
-  return e ? { title: e.meta.title, description: e.meta.summary } : {};
+  if (!e) return {};
+  return {
+    title: e.meta.title,
+    description: e.meta.summary,
+    // shared links (WhatsApp, Facebook) show the event cover
+    ...(e.meta.cover && { openGraph: { images: [e.meta.cover] } }),
+  };
 }
 
 export default async function EventPage({ params }: SlugParams) {
@@ -42,6 +49,7 @@ export default async function EventPage({ params }: SlugParams) {
           <article>
             <TranslationNotice translated={event.translated} />
             <Mdx source={event.body} />
+            <Gallery images={event.meta.gallery} title={t("Gallery.title")} />
           </article>
           <aside className="h-fit space-y-4 rounded-2xl bg-surface p-6 shadow-sm">
             <p className="flex items-center gap-3">

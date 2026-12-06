@@ -206,5 +206,13 @@
     "title": "Page not found",
     "text": "This page has not evolved yet.",
     "home": "Back to home"
+  },
+  "Gallery": {
+    "title": "Photos",
+    "open": "View photo: {alt}",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "counter": "Photo {current} of {total}"
   }
 }

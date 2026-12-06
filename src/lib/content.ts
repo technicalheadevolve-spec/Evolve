@@ -75,6 +75,10 @@ const eventSchema = z.object({
   summary: z.string(),
   cover: z.string().optional(),
   registrationUrl: z.string().url().optional(),
+  /** photos shown in a gallery on the event page; alt text is required for accessibility */
+  gallery: z
+    .array(z.object({ src: z.string().startsWith("/images/"), alt: z.string().min(5) }))
+    .default([]),
 });
 
 const blogSchema = z.object({
