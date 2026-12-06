@@ -149,13 +149,20 @@
     "subtitle": "Articles, tutorials and stories from EVOLVE members."
   },
   "Team": {
-    "title": "Our structure",
-    "subtitle": "The people who keep EVOLVE evolving.",
-    "announcing": "The new board will be announced soon.",
+    "title": "Our board",
+    "subtitle": "The 2026/2027 board: the people who keep EVOLVE evolving.",
+    "committee": "{name} committee",
     "groups": {
+      "supervisors": "Supervision",
+      "advisors": "Executive board advisors",
       "leadership": "Leadership",
-      "technical": "Technical leads",
-      "non-technical": "Creative & operations leads"
+      "heads": "Committee heads"
+    },
+    "spotlight": {
+      "eyebrow": "EVOLVE spotlight",
+      "title": "Best member",
+      "emptyTitle": "Our best member will be featured here soon",
+      "emptyText": "We celebrate the member who made the biggest difference, with their story and their work. Could it be you?"
     }
   },
   "Join": {

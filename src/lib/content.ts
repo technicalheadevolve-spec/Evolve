@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { z } from "zod";
 import tracksData from "@content/tracks.json";
 import teamData from "@content/team.json";
+import spotlightData from "@content/spotlight.json";
 
 /**
  * Content layer.
@@ -39,16 +40,36 @@ export type Track = z.infer<typeof trackSchema>;
 
 // ---------- Team ----------
 
+/** Board groups, in the order they appear on the Team page. */
+export const teamGroups = ["supervisors", "advisors", "leadership", "heads"] as const;
+
 const memberSchema = z.object({
+  group: z.enum(teamGroups),
+  name: z.string().min(2),
+  /** square portrait in /public/images/team/ */
+  photo: z.string().startsWith("/images/").nullable(),
+  /** role on the board, e.g. "PR Head" */
   role: localized,
-  group: z.enum(["leadership", "technical", "non-technical"]),
+  /** optional academic position, e.g. "Teaching Assistant" */
+  title: localized.optional(),
+  /** committee slug from tracks.json, links the card to the committee page */
   track: z.string().optional(),
-  name: z.string().nullable(),
-  photo: z.string().nullable(),
   linkedin: z.string().url().optional(),
   github: z.string().url().optional(),
 });
 export type Member = z.infer<typeof memberSchema>;
+
+/** "Best member" spotlight. While name is null the Team page shows a placeholder. */
+const spotlightSchema = z.object({
+  name: z.string().min(2).nullable(),
+  photo: z.string().startsWith("/images/").nullable(),
+  role: localized.nullable(),
+  /** e.g. { en: "November 2026", ar: "نوفمبر 2026" } */
+  period: localized.nullable(),
+  /** a sentence or two on why they were chosen */
+  reason: localized.nullable(),
+});
+export type Spotlight = z.infer<typeof spotlightSchema>;
 
 // ---------- MDX collections ----------
 
@@ -185,9 +206,11 @@ export function splitEvents(events: Entry<"events">[]) {
 
 const tracks = z.array(trackSchema).parse(tracksData);
 const team = z.array(memberSchema).parse(teamData);
+const spotlight = spotlightSchema.parse(spotlightData);
 
 export const getTracks = () => tracks;
 export const getTrack = (slug: string) => tracks.find((t) => t.slug === slug);
 export const getTeam = () => team;
+export const getSpotlight = () => spotlight;
 
 export const pick = (value: Localized, locale: string) => (locale === "ar" ? value.ar : value.en);

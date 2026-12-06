@@ -1,73 +1,254 @@
 [
   {
-    "role": { "en": "President", "ar": "الرئيس" },
-    "group": "leadership",
-    "name": null,
-    "photo": null
-  },
-  {
+    "group": "supervisors",
+    "name": "Abd El-Ghaffar Mohamed",
+    "photo": "/images/team/abd-el-ghaffar-mohamed.webp",
     "role": {
-      "en": "Co-President & Scientific Research Lead",
-      "ar": "نائب الرئيس وقائد البحث العلمي"
+      "en": "Supervisor",
+      "ar": "المشرف"
     },
+    "title": {
+      "en": "Professor",
+      "ar": "أستاذ"
+    }
+  },
+  {
+    "group": "supervisors",
+    "name": "Shahinda Sarhan",
+    "photo": "/images/team/shahinda-sarhan.webp",
+    "role": {
+      "en": "Co-Supervisor",
+      "ar": "المشرف المشارك"
+    },
+    "title": {
+      "en": "Professor",
+      "ar": "أستاذ"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Sama Zaky",
+    "photo": "/images/team/sama-zaky.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Lecturer Assistant",
+      "ar": "مدرس مساعد"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Sohila Fouad",
+    "photo": "/images/team/sohila-fouad.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Teaching Assistant",
+      "ar": "مساعد تدريس"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Asmaa Yasser",
+    "photo": "/images/team/asmaa-yasser.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Teaching Assistant",
+      "ar": "مساعد تدريس"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Youmna Othman",
+    "photo": "/images/team/youmna-othman.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Teaching Assistant",
+      "ar": "مساعد تدريس"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Mawadda Kapil",
+    "photo": "/images/team/mawadda-kapil.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Teaching Assistant",
+      "ar": "مساعد تدريس"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Menna Mohamed",
+    "photo": "/images/team/menna-mohamed.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Teaching Assistant",
+      "ar": "مساعد تدريس"
+    }
+  },
+  {
+    "group": "advisors",
+    "name": "Mohammed Hamed",
+    "photo": "/images/team/mohammed-hamed.webp",
+    "role": {
+      "en": "Executive Board Advisor",
+      "ar": "مستشار المجلس التنفيذي"
+    },
+    "title": {
+      "en": "Teaching Assistant",
+      "ar": "مساعد تدريس"
+    }
+  },
+  {
     "group": "leadership",
-    "name": null,
-    "photo": null
+    "name": "Fady Youssef Alkattan",
+    "photo": "/images/team/fady-youssef-alkattan.webp",
+    "role": {
+      "en": "President",
+      "ar": "الرئيس"
+    }
   },
   {
-    "role": { "en": "Technology & Software Lead", "ar": "قائد التكنولوجيا والبرمجيات" },
-    "group": "technical",
-    "track": "software",
-    "name": null,
-    "photo": null
+    "group": "leadership",
+    "name": "Mahmoud Hesham",
+    "photo": "/images/team/mahmoud-hesham.webp",
+    "role": {
+      "en": "Co-President",
+      "ar": "الرئيس المشارك"
+    }
   },
   {
-    "role": { "en": "AI/ML Lead", "ar": "قائد الذكاء الاصطناعي وتعلم الآلة" },
-    "group": "technical",
-    "track": "ai-ml",
-    "name": null,
-    "photo": null
+    "group": "leadership",
+    "name": "Lotfy Khattab",
+    "photo": "/images/team/lotfy-khattab.webp",
+    "role": {
+      "en": "Vice President",
+      "ar": "نائب الرئيس"
+    }
   },
   {
-    "role": { "en": "Cybersecurity / CTFs Lead", "ar": "قائد الأمن السيبراني" },
-    "group": "technical",
-    "track": "cybersecurity",
-    "name": null,
-    "photo": null
+    "group": "leadership",
+    "name": "Jana El-Louzy",
+    "photo": "/images/team/jana-el-louzy.webp",
+    "role": {
+      "en": "Deputy",
+      "ar": "مساعد الرئيس"
+    }
   },
   {
-    "role": { "en": "HR Lead", "ar": "قائد الموارد البشرية" },
-    "group": "non-technical",
-    "track": "hr",
-    "name": null,
-    "photo": null
+    "group": "heads",
+    "name": "Kamal Mohammed",
+    "photo": "/images/team/kamal-mohammed.webp",
+    "role": {
+      "en": "Technology Head",
+      "ar": "رئيس لجنة التكنولوجيا"
+    },
+    "track": "software"
   },
   {
-    "role": { "en": "PR Lead", "ar": "قائد العلاقات العامة" },
-    "group": "non-technical",
-    "track": "pr",
-    "name": null,
-    "photo": null
+    "group": "heads",
+    "name": "Rewan Reda",
+    "photo": "/images/team/rewan-reda.webp",
+    "role": {
+      "en": "HR Head",
+      "ar": "رئيس لجنة الموارد البشرية"
+    },
+    "track": "hr"
   },
   {
-    "role": { "en": "Events & Operations Lead", "ar": "قائد الفعاليات والعمليات" },
-    "group": "non-technical",
-    "track": "events",
-    "name": null,
-    "photo": null
+    "group": "heads",
+    "name": "Youssef Ghattas",
+    "photo": "/images/team/youssef-ghattas.webp",
+    "role": {
+      "en": "HR Co-Head",
+      "ar": "الرئيس المشارك للموارد البشرية"
+    },
+    "track": "hr"
   },
   {
-    "role": { "en": "Media Lead", "ar": "قائد الميديا" },
-    "group": "non-technical",
-    "track": "media",
-    "name": null,
-    "photo": null
+    "group": "heads",
+    "name": "Nada Elshiekh",
+    "photo": "/images/team/nada-elshiekh.webp",
+    "role": {
+      "en": "PR Head",
+      "ar": "رئيس لجنة العلاقات العامة"
+    },
+    "track": "pr"
   },
   {
-    "role": { "en": "Content Creation Lead", "ar": "قائد صناعة المحتوى" },
-    "group": "non-technical",
-    "track": "content",
-    "name": null,
-    "photo": null
+    "group": "heads",
+    "name": "Renad Emad",
+    "photo": "/images/team/renad-emad.webp",
+    "role": {
+      "en": "PR Co-Head",
+      "ar": "الرئيس المشارك للعلاقات العامة"
+    },
+    "track": "pr"
+  },
+  {
+    "group": "heads",
+    "name": "Ahmed Ashraf",
+    "photo": "/images/team/ahmed-ashraf.webp",
+    "role": {
+      "en": "Head of Media",
+      "ar": "رئيس لجنة الميديا"
+    },
+    "track": "media"
+  },
+  {
+    "group": "heads",
+    "name": "Mohammed Salek",
+    "photo": "/images/team/mohammed-salek.webp",
+    "role": {
+      "en": "Media Co-Head",
+      "ar": "الرئيس المشارك للميديا"
+    },
+    "track": "media"
+  },
+  {
+    "group": "heads",
+    "name": "Abdelrahman Elkassas",
+    "photo": "/images/team/abdelrahman-elkassas.webp",
+    "role": {
+      "en": "Media Co-Head",
+      "ar": "الرئيس المشارك للميديا"
+    },
+    "track": "media"
+  },
+  {
+    "group": "heads",
+    "name": "Mariam Sameh",
+    "photo": "/images/team/mariam-sameh.webp",
+    "role": {
+      "en": "Training & Mentoring Head",
+      "ar": "رئيس لجنة التدريب والإرشاد"
+    }
+  },
+  {
+    "group": "heads",
+    "name": "Malak Ashraf",
+    "photo": "/images/team/malak-ashraf.webp",
+    "role": {
+      "en": "Head of the Organizing Committee",
+      "ar": "رئيس اللجنة التنظيمية"
+    },
+    "track": "events"
   }
 ]

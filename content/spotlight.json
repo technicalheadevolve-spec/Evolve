@@ -1,0 +1,8 @@
+{
+  "_comment": "Best member spotlight on the Team page. Leave name null to show the placeholder.",
+  "name": null,
+  "photo": null,
+  "role": null,
+  "period": null,
+  "reason": null
+}

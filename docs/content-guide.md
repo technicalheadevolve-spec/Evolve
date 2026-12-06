@@ -104,22 +104,41 @@ Without an `.ar.mdx`, the Arabic site shows the English text with a "not transla
 
 ## Update the team
 
-Edit `content/team.json`. For each member, fill in `name`, and optionally:
+Edit `content/team.json`. Each board member is one entry. `group` decides the section they appear in
+(`supervisors`, `advisors`, `leadership` or `heads`); members show in the order of the file.
 
 ```json
 {
-  "role": { "en": "AI/ML Lead", "ar": "قائد الذكاء الاصطناعي وتعلم الآلة" },
-  "group": "technical",
-  "track": "ai-ml",
+  "group": "heads",
   "name": "Full Name",
   "photo": "/images/team/full-name.webp",
+  "role": { "en": "PR Head", "ar": "رئيس لجنة العلاقات العامة" },
+  "title": { "en": "Teaching Assistant", "ar": "مساعد تدريس" },
+  "track": "pr",
   "github": "https://github.com/username",
   "linkedin": "https://www.linkedin.com/in/username"
 }
 ```
 
-Put photos in `public/images/team/`: square, at least 400×400, `.webp` or `.jpg`, under 200 KB.
-**Only publish a photo with the person's consent.**
+`title` (academic position), `track` (links the card to that committee's page), `github` and
+`linkedin` are optional. Put photos in `public/images/team/`: square, at least 320×320, `.webp`,
+under 50 KB. **Only publish a photo with the person's consent.**
+
+### Best member spotlight
+
+The top of the Team page features the best member. Fill in `content/spotlight.json`:
+
+```json
+{
+  "name": "Full Name",
+  "photo": "/images/team/full-name.webp",
+  "role": { "en": "Media Co-Head", "ar": "الرئيس المشارك للميديا" },
+  "period": { "en": "December 2026", "ar": "ديسمبر 2026" },
+  "reason": { "en": "One or two sentences on why.", "ar": "جملة أو جملتان عن السبب." }
+}
+```
+
+Set `name` back to `null` to show the "coming soon" placeholder again.
 
 ## Committees
 
