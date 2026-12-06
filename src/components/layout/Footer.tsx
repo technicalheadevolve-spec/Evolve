@@ -10,6 +10,7 @@ export async function Footer() {
   const contact = await getTranslations("Contact.channels");
 
   const socials = [
+    { href: site.links.facebook, icon: "facebook", label: "Facebook" },
     { href: site.links.instagram, icon: "instagram", label: "Instagram" },
     { href: site.links.github, icon: "github", label: "GitHub" },
     { href: site.links.whatsapp, icon: "chat", label: "WhatsApp" },

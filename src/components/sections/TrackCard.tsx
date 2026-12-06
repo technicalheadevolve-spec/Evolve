@@ -9,7 +9,7 @@ export async function TrackCard({ track }: { track: Track }) {
   return (
     <Link
       href={`/tracks/${track.slug}`}
-      className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-secondary hover:shadow-md"
+      className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition hover:border-secondary hover:shadow-md motion-safe:hover:-translate-y-0.5"
     >
       <div className="flex items-center justify-between">
         <span
@@ -29,7 +29,7 @@ export async function TrackCard({ track }: { track: Track }) {
       <p className="mt-2 flex-1 text-primary/70">{pick(track.summary, locale)}</p>
       <Icon
         name="arrow"
-        className="mt-4 size-5 text-secondary transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+        className="mt-4 size-5 text-secondary motion-safe:transition motion-safe:group-hover:translate-x-1 rtl:rotate-180 motion-safe:rtl:group-hover:-translate-x-1"
       />
     </Link>
   );

@@ -3,11 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { ThreeScene } from "@/components/three/ThreeScene";
 
 export async function Hero() {
   const t = await getTranslations("Home");
   return (
     <section className="relative overflow-hidden bg-white">
+      <ThreeScene variant="light" orb />
       <div
         aria-hidden="true"
         className="absolute -start-32 -top-32 size-96 rounded-full bg-secondary/10 blur-3xl"
@@ -19,7 +21,10 @@ export async function Hero() {
       <div className="relative container-page grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-neutral px-4 py-1.5 text-xs font-semibold text-primary/80">
-            <span className="size-2 animate-pulse rounded-full bg-green-500" aria-hidden="true" />
+            <span
+              className="size-2 rounded-full bg-green-500 motion-safe:animate-pulse"
+              aria-hidden="true"
+            />
             {t("badge", { members: site.members })}
           </p>
           <h1 className="mt-6 text-4xl leading-tight font-extrabold text-primary sm:text-5xl lg:text-6xl">

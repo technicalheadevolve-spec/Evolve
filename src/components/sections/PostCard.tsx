@@ -19,7 +19,7 @@ export async function PostCard({
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-secondary hover:shadow-md"
+      className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition hover:border-secondary hover:shadow-md motion-safe:hover:-translate-y-0.5"
     >
       <p className="text-xs text-primary/50">
         {formatDate(meta.date, locale)}

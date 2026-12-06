@@ -16,6 +16,27 @@ export default async function ContactPage({ params }: LocaleParams) {
   const t = await getTranslations("Contact");
   const channels = [
     {
+      key: "facebook",
+      icon: "facebook",
+      label: "Facebook",
+      handle: "Evolve HUE",
+      href: site.links.facebook,
+    },
+    {
+      key: "email",
+      icon: "mail",
+      label: "Email",
+      handle: site.contact.email,
+      href: `mailto:${site.contact.email}`,
+    },
+    {
+      key: "phone",
+      icon: "phone",
+      label: "Phone / WhatsApp",
+      handle: site.contact.phone,
+      href: site.contact.phoneHref,
+    },
+    {
       key: "instagram",
       icon: "instagram",
       label: "Instagram",
@@ -44,14 +65,16 @@ export default async function ContactPage({ params }: LocaleParams) {
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <section className="py-20">
         <div className="container-page">
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {channels.map((c) => (
               <li key={c.key}>
                 <a
                   href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  {...(c.href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="group flex h-full flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
                 >
                   <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-secondary">
                     <Icon name={c.icon} className="size-7" />

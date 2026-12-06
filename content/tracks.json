@@ -4,16 +4,31 @@
     "code": "TRK-01",
     "group": "technical",
     "icon": "brain",
-    "name": { "en": "AI / ML", "ar": "الذكاء الاصطناعي وتعلم الآلة" },
+    "name": {
+      "en": "AI / ML",
+      "ar": "الذكاء الاصطناعي وتعلم الآلة"
+    },
     "summary": {
       "en": "Machine learning, deep learning and NLP: from the maths to models that ship.",
       "ar": "تعلم الآلة والتعلم العميق ومعالجة اللغات الطبيعية: من الرياضيات إلى نماذج تعمل فعلياً."
     },
     "topics": [
-      { "en": "Machine Learning", "ar": "تعلم الآلة" },
-      { "en": "Deep Learning", "ar": "التعلم العميق" },
-      { "en": "Natural Language Processing", "ar": "معالجة اللغات الطبيعية" },
-      { "en": "Data Science", "ar": "علم البيانات" }
+      {
+        "en": "Machine Learning",
+        "ar": "تعلم الآلة"
+      },
+      {
+        "en": "Deep Learning",
+        "ar": "التعلم العميق"
+      },
+      {
+        "en": "Natural Language Processing",
+        "ar": "معالجة اللغات الطبيعية"
+      },
+      {
+        "en": "Data Science",
+        "ar": "علم البيانات"
+      }
     ],
     "tools": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "Pandas"]
   },
@@ -22,16 +37,31 @@
     "code": "TRK-02",
     "group": "technical",
     "icon": "shield",
-    "name": { "en": "Cybersecurity / CTFs", "ar": "الأمن السيبراني ومسابقات CTF" },
+    "name": {
+      "en": "Cybersecurity / CTFs",
+      "ar": "الأمن السيبراني ومسابقات CTF"
+    },
     "summary": {
       "en": "Ethical hacking, network security and Capture The Flag competitions.",
       "ar": "الاختراق الأخلاقي وأمن الشبكات ومسابقات Capture The Flag."
     },
     "topics": [
-      { "en": "Ethical Hacking", "ar": "الاختراق الأخلاقي" },
-      { "en": "Network Security", "ar": "أمن الشبكات" },
-      { "en": "CTF Competitions", "ar": "مسابقات CTF" },
-      { "en": "Web Security", "ar": "أمن تطبيقات الويب" }
+      {
+        "en": "Ethical Hacking",
+        "ar": "الاختراق الأخلاقي"
+      },
+      {
+        "en": "Network Security",
+        "ar": "أمن الشبكات"
+      },
+      {
+        "en": "CTF Competitions",
+        "ar": "مسابقات CTF"
+      },
+      {
+        "en": "Web Security",
+        "ar": "أمن تطبيقات الويب"
+      }
     ],
     "tools": ["Linux", "Burp Suite", "Wireshark", "Nmap", "Python"]
   },
@@ -40,33 +70,64 @@
     "code": "TRK-03",
     "group": "technical",
     "icon": "code",
-    "name": { "en": "Technology & Software", "ar": "التكنولوجيا والبرمجيات" },
+    "name": {
+      "en": "Technology & Software",
+      "ar": "التكنولوجيا والبرمجيات"
+    },
     "summary": {
-      "en": "Web, mobile, data analysis and robotics: building real products together.",
-      "ar": "الويب والموبايل وتحليل البيانات والروبوتات: نبني منتجات حقيقية معاً."
+      "en": "Web, mobile, game development, data analysis and robotics: building real products together.",
+      "ar": "الويب والموبايل وتطوير الألعاب وتحليل البيانات والروبوتات: نبني منتجات حقيقية معاً."
     },
     "topics": [
-      { "en": "Web Development", "ar": "تطوير الويب" },
-      { "en": "Mobile Development", "ar": "تطوير تطبيقات الموبايل" },
-      { "en": "Data Analysis", "ar": "تحليل البيانات" },
-      { "en": "Robotics", "ar": "الروبوتات" }
+      {
+        "en": "Web Development",
+        "ar": "تطوير الويب"
+      },
+      {
+        "en": "Mobile Development",
+        "ar": "تطوير تطبيقات الموبايل"
+      },
+      {
+        "en": "Game Development (Godot)",
+        "ar": "تطوير الألعاب (Godot)"
+      },
+      {
+        "en": "Data Analysis",
+        "ar": "تحليل البيانات"
+      },
+      {
+        "en": "Robotics",
+        "ar": "الروبوتات"
+      }
     ],
-    "tools": ["JavaScript", "React", "Flutter", "Git", "SQL"]
+    "tools": ["JavaScript", "React", "Flutter", "Git", "SQL", "Godot"]
   },
   {
     "slug": "hr",
     "code": "SEC-01",
     "group": "non-technical",
     "icon": "users",
-    "name": { "en": "Human Resources", "ar": "الموارد البشرية" },
+    "name": {
+      "en": "Human Resources",
+      "ar": "الموارد البشرية"
+    },
     "summary": {
       "en": "Recruiting, onboarding and caring for every member of the community.",
       "ar": "استقطاب الأعضاء وتأهيلهم ورعاية كل فرد في المجتمع."
     },
     "topics": [
-      { "en": "Recruitment", "ar": "الاستقطاب" },
-      { "en": "Onboarding", "ar": "التأهيل" },
-      { "en": "Member Engagement", "ar": "تفاعل الأعضاء" }
+      {
+        "en": "Recruitment",
+        "ar": "الاستقطاب"
+      },
+      {
+        "en": "Onboarding",
+        "ar": "التأهيل"
+      },
+      {
+        "en": "Member Engagement",
+        "ar": "تفاعل الأعضاء"
+      }
     ],
     "tools": []
   },
@@ -75,15 +136,27 @@
     "code": "SEC-02",
     "group": "non-technical",
     "icon": "megaphone",
-    "name": { "en": "Public Relations", "ar": "العلاقات العامة" },
+    "name": {
+      "en": "Public Relations",
+      "ar": "العلاقات العامة"
+    },
     "summary": {
       "en": "Partnerships, sponsors and the bridge between EVOLVE and the outside world.",
       "ar": "الشراكات والرعاة وحلقة الوصل بين EVOLVE والعالم الخارجي."
     },
     "topics": [
-      { "en": "Partnerships", "ar": "الشراكات" },
-      { "en": "Sponsorships", "ar": "الرعاية" },
-      { "en": "Outreach", "ar": "التواصل الخارجي" }
+      {
+        "en": "Partnerships",
+        "ar": "الشراكات"
+      },
+      {
+        "en": "Sponsorships",
+        "ar": "الرعاية"
+      },
+      {
+        "en": "Outreach",
+        "ar": "التواصل الخارجي"
+      }
     ],
     "tools": []
   },
@@ -92,15 +165,27 @@
     "code": "SEC-03",
     "group": "non-technical",
     "icon": "calendar",
-    "name": { "en": "Events & Operations", "ar": "الفعاليات والعمليات" },
+    "name": {
+      "en": "Events & Operations",
+      "ar": "الفعاليات والعمليات"
+    },
     "summary": {
       "en": "Planning and running workshops, sessions, hackathons and CTFs.",
       "ar": "تخطيط وتنفيذ الورش والجلسات والهاكاثونات ومسابقات CTF."
     },
     "topics": [
-      { "en": "Event Planning", "ar": "تخطيط الفعاليات" },
-      { "en": "Logistics", "ar": "الخدمات اللوجستية" },
-      { "en": "Operations", "ar": "العمليات" }
+      {
+        "en": "Event Planning",
+        "ar": "تخطيط الفعاليات"
+      },
+      {
+        "en": "Logistics",
+        "ar": "الخدمات اللوجستية"
+      },
+      {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
     ],
     "tools": []
   },
@@ -109,15 +194,27 @@
     "code": "SEC-04",
     "group": "non-technical",
     "icon": "camera",
-    "name": { "en": "Media", "ar": "الميديا" },
+    "name": {
+      "en": "Media",
+      "ar": "الميديا"
+    },
     "summary": {
       "en": "Design, photography and video that tell the EVOLVE story.",
       "ar": "التصميم والتصوير والفيديو التي تحكي قصة EVOLVE."
     },
     "topics": [
-      { "en": "Graphic Design", "ar": "التصميم الجرافيكي" },
-      { "en": "Photography", "ar": "التصوير" },
-      { "en": "Video Editing", "ar": "مونتاج الفيديو" }
+      {
+        "en": "Graphic Design",
+        "ar": "التصميم الجرافيكي"
+      },
+      {
+        "en": "Photography",
+        "ar": "التصوير"
+      },
+      {
+        "en": "Video Editing",
+        "ar": "مونتاج الفيديو"
+      }
     ],
     "tools": ["Figma", "Photoshop", "Premiere Pro"]
   },
@@ -126,15 +223,27 @@
     "code": "SEC-05",
     "group": "non-technical",
     "icon": "pen",
-    "name": { "en": "Content Creation", "ar": "صناعة المحتوى" },
+    "name": {
+      "en": "Content Creation",
+      "ar": "صناعة المحتوى"
+    },
     "summary": {
       "en": "Articles, posts and educational content for our community and beyond.",
       "ar": "المقالات والمنشورات والمحتوى التعليمي لمجتمعنا وما بعده."
     },
     "topics": [
-      { "en": "Copywriting", "ar": "كتابة المحتوى" },
-      { "en": "Social Media", "ar": "وسائل التواصل الاجتماعي" },
-      { "en": "Technical Writing", "ar": "الكتابة التقنية" }
+      {
+        "en": "Copywriting",
+        "ar": "كتابة المحتوى"
+      },
+      {
+        "en": "Social Media",
+        "ar": "وسائل التواصل الاجتماعي"
+      },
+      {
+        "en": "Technical Writing",
+        "ar": "الكتابة التقنية"
+      }
     ],
     "tools": []
   }

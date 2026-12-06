@@ -47,9 +47,18 @@
         "title": "Learn",
         "text": "Workshops, sessions and study circles led by students, for students."
       },
-      "build": { "title": "Build", "text": "Real projects, shipped in the open on GitHub." },
-      "create": { "title": "Create", "text": "Design, media and content that tell our story." },
-      "evolve": { "title": "Evolve", "text": "Grow your skills, your network and your impact." }
+      "build": {
+        "title": "Build",
+        "text": "Real projects, shipped in the open on GitHub."
+      },
+      "create": {
+        "title": "Create",
+        "text": "Design, media and content that tell our story."
+      },
+      "evolve": {
+        "title": "Evolve",
+        "text": "Grow your skills, your network and your impact."
+      }
     },
     "tracksTitle": "Our committees",
     "tracksSubtitle": "Three technical tracks and five creative and operations committees.",
@@ -79,8 +88,27 @@
         "text": "We grow Egypt's tech capability one student, one project at a time."
       }
     },
-    "identityTitle": "Our identity",
-    "identityText": "Our logo combines the ibis of Thoth, the ancient Egyptian symbol of knowledge and writing, with the code symbol and an idea spark: knowledge, technology and evolution in one mark."
+    "team": {
+      "title": "Who we are",
+      "intro": "EVOLVE is the student team behind AISU (AI Student Universe) at Horus University Egypt in New Damietta. AISU isn't just a club: it's an open-source engine designed to bridge the gap between what students learn in lectures and what the tech industry expects.",
+      "mission": "We run hands-on courses, technical tracks and creative committees, and we make sure the community feels like a family: we learn together, build together and celebrate together.",
+      "supervision": "EVOLVE is run by students, under the supervision of the faculty.",
+      "highlightsTitle": "What EVOLVE looks like",
+      "highlights": {
+        "community": {
+          "title": "A real community",
+          "text": "Hundreds of students following, joining and growing with us."
+        },
+        "learning": {
+          "title": "Learning by building",
+          "text": "Courses like Game Development with Godot, from the first session to finished projects."
+        },
+        "experiences": {
+          "title": "More than study",
+          "text": "Trips and activities like our Alexandria trip, because memories matter too."
+        }
+      }
+    }
   },
   "Tracks": {
     "title": "Committees & tracks",
@@ -104,7 +132,8 @@
       "hackathon": "Hackathon",
       "meetup": "Meetup",
       "competition": "Competition",
-      "other": "Event"
+      "other": "Event",
+      "trip": "Trip"
     }
   },
   "Projects": {
@@ -155,7 +184,10 @@
       "instagram": "Follow our updates",
       "github": "Explore our code",
       "whatsapp": "Chat with the community",
-      "form": "Apply for membership"
+      "form": "Apply for membership",
+      "facebook": "News, photos and events",
+      "email": "Write to the team",
+      "phone": "Call or WhatsApp"
     },
     "partnerTitle": "Partner with us",
     "partnerText": "Companies and organisations interested in workshops, sponsorship or collaboration can contact our Public Relations committee through Instagram."

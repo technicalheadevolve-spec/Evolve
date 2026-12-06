@@ -7,6 +7,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Pillars } from "@/components/sections/Pillars";
 import { CallToAction } from "@/components/sections/CallToAction";
+import { Icon } from "@/components/ui/Icon";
+import { ThreeScene } from "@/components/three/ThreeScene";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const t = await getTranslations({ locale: await paramLocale(params), namespace: "About" });
@@ -14,6 +16,12 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 const framework = ["open", "applied", "ecosystem"] as const;
+
+const highlights = [
+  { key: "community", icon: "users" },
+  { key: "learning", icon: "code" },
+  { key: "experiences", icon: "rocket" },
+] as const;
 
 export default async function AboutPage({ params }: LocaleParams) {
   await initLocale(params);
@@ -60,31 +68,35 @@ export default async function AboutPage({ params }: LocaleParams) {
 
       <Pillars />
 
-      <section className="bg-primary py-20 text-white">
-        <div className="container-page grid items-center gap-10 md:grid-cols-[1fr_1.2fr]">
-          <Image
-            src="/brand/brand-board.jpg"
-            alt=""
-            width={1377}
-            height={1536}
-            className="w-full rounded-2xl shadow-2xl"
-          />
+      <section
+        aria-labelledby="who-we-are"
+        className="relative overflow-hidden bg-primary py-20 text-white"
+      >
+        <ThreeScene variant="dark" />
+        <div className="relative container-page grid gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <SectionHeading title={t("identityTitle")} align="start" light />
-            <p className="text-lg leading-relaxed text-white/75">{t("identityText")}</p>
-            <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[
-                ["#0D1B2A", "Primary", "bg-primary border border-white/20"],
-                ["#F5A623", "Secondary", "bg-secondary"],
-                ["#E74C3C", "Accent", "bg-accent"],
-                ["#F7F7F7", "Neutral", "bg-neutral"],
-              ].map(([hex, name, cls]) => (
-                <li key={hex} className="text-center text-xs">
-                  <span className={`block h-14 rounded-xl ${cls}`} />
-                  <span className="mt-2 block font-mono" dir="ltr">
-                    {hex}
+            <SectionHeading id="who-we-are" title={t("team.title")} align="start" light />
+            <p className="text-lg leading-relaxed text-white/80">{t("team.intro")}</p>
+            <p className="mt-4 text-lg leading-relaxed text-white/80">{t("team.mission")}</p>
+            <p className="mt-4 leading-relaxed text-white/60">{t("team.supervision")}</p>
+          </div>
+          <div>
+            <h3 className="mb-5 text-sm font-bold tracking-widest text-secondary uppercase">
+              {t("team.highlightsTitle")}
+            </h3>
+            <ul className="space-y-4">
+              {highlights.map((h) => (
+                <li
+                  key={h.key}
+                  className="flex gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"
+                >
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                    <Icon name={h.icon} className="size-5" />
                   </span>
-                  <span className="text-white/60">{name}</span>
+                  <div>
+                    <p className="font-bold">{t(`team.highlights.${h.key}.title`)}</p>
+                    <p className="text-sm text-white/70">{t(`team.highlights.${h.key}.text`)}</p>
+                  </div>
                 </li>
               ))}
             </ul>

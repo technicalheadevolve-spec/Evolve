@@ -2,11 +2,13 @@ import { cn } from "@/lib/utils";
 
 /** Centered title with the red underline used on the brand board. */
 export function SectionHeading({
+  id,
   title,
   subtitle,
   align = "center",
   light = false,
 }: {
+  id?: string;
   title: string;
   subtitle?: string;
   align?: "center" | "start";
@@ -15,6 +17,7 @@ export function SectionHeading({
   return (
     <div className={cn("mb-10", align === "center" ? "text-center" : "text-start")}>
       <h2
+        id={id}
         className={cn("text-3xl font-extrabold sm:text-4xl", light ? "text-white" : "text-primary")}
       >
         {title}

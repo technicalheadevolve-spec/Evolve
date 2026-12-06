@@ -13,6 +13,13 @@ export const site = {
     github: "https://github.com/A-I-S-U",
     instagram: "https://www.instagram.com/evolve_hue",
     whatsapp: "https://chat.whatsapp.com/BqktAXW5zgv1pUH0UgRROd",
+    facebook: "https://www.facebook.com/profile.php?id=61590078096233",
+  },
+  contact: {
+    email: "aisuhue@gmail.com",
+    phone: "+20 12 02710928",
+    phoneHref: "tel:+201202710928",
+    location: "Horus University Egypt, New Damietta",
   },
 } as const;
 

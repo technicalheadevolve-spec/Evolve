@@ -1,4 +1,5 @@
 import { Container } from "./Container";
+import { ThreeScene } from "@/components/three/ThreeScene";
 
 /** Navy banner at the top of every inner page. */
 export function PageHeader({
@@ -12,6 +13,7 @@ export function PageHeader({
 }) {
   return (
     <section className="relative overflow-hidden bg-primary py-16 text-white sm:py-20">
+      <ThreeScene variant="dark" />
       <div
         aria-hidden="true"
         className="absolute end-[-6rem] -top-24 size-72 rounded-full border-[18px] border-secondary/20"
