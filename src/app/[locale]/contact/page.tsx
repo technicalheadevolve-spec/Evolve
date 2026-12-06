@@ -74,14 +74,14 @@ export default async function ContactPage({ params }: LocaleParams) {
                     target: "_blank",
                     rel: "noopener noreferrer",
                   })}
-                  className="group flex h-full flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
+                  className="group flex h-full flex-col items-center rounded-2xl bg-surface p-8 text-center shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
                 >
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-secondary">
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-band text-secondary">
                     <Icon name={c.icon} className="size-7" />
                   </span>
                   <h2 className="mt-4 text-lg font-bold">{c.label}</h2>
-                  <p className="text-sm text-primary/70">{t(`channels.${c.key}`)}</p>
-                  <p className="mt-3 font-mono text-sm text-secondary-600" dir="ltr">
+                  <p className="text-sm text-ink/70">{t(`channels.${c.key}`)}</p>
+                  <p className="mt-3 font-mono text-sm text-gold-ink" dir="ltr">
                     {c.handle}
                   </p>
                 </a>
@@ -89,7 +89,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             ))}
           </ul>
 
-          <div className="mt-16 rounded-3xl bg-primary p-10 text-white">
+          <div className="mt-16 rounded-3xl bg-band p-10 text-white">
             <SectionHeading title={t("partnerTitle")} align="start" light />
             <p className="max-w-3xl text-white/75">{t("partnerText")}</p>
           </div>

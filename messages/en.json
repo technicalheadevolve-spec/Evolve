@@ -15,7 +15,9 @@
     "join": "Join us",
     "menu": "Menu",
     "skip": "Skip to content",
-    "language": "العربية"
+    "language": "العربية",
+    "themeDark": "Switch to dark mode",
+    "themeLight": "Switch to light mode"
   },
   "Common": {
     "readMore": "Read more",

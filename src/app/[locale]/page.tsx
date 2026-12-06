@@ -22,7 +22,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <StatsBar />
       <Pillars />
 
-      <section className="bg-white py-20">
+      <section className="bg-surface py-20">
         <div className="container-page">
           <SectionHeading title={t("tracksTitle")} subtitle={t("tracksSubtitle")} />
           <TracksGrid tracks={getTracks()} />
@@ -39,7 +39,7 @@ export default async function HomePage({ params }: LocaleParams) {
               ))}
             </div>
           ) : (
-            <p className="text-center text-primary/60">{t("noUpcoming")}</p>
+            <p className="text-center text-ink/60">{t("noUpcoming")}</p>
           )}
           <div className="mt-10 text-center">
             <Button href="/events" variant="outline">

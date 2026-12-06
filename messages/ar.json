@@ -15,7 +15,9 @@
     "join": "انضم إلينا",
     "menu": "القائمة",
     "skip": "انتقل إلى المحتوى",
-    "language": "English"
+    "language": "English",
+    "themeDark": "التبديل إلى الوضع الداكن",
+    "themeLight": "التبديل إلى الوضع الفاتح"
   },
   "Common": {
     "readMore": "اقرأ المزيد",

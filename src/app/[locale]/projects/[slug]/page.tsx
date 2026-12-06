@@ -42,10 +42,10 @@ export default async function ProjectPage({ params }: SlugParams) {
             <TranslationNotice translated={project.translated} />
             <Mdx source={project.body} />
           </article>
-          <aside className="h-fit space-y-6 rounded-2xl bg-white p-6 shadow-sm">
+          <aside className="h-fit space-y-6 rounded-2xl bg-surface p-6 shadow-sm">
             {project.meta.tech.length > 0 && (
               <div>
-                <h2 className="mb-3 text-sm font-bold tracking-widest text-primary/60 uppercase">
+                <h2 className="mb-3 text-sm font-bold tracking-widest text-ink/60 uppercase">
                   {t("Projects.tech")}
                 </h2>
                 <div className="flex flex-wrap gap-2" dir="ltr">
@@ -57,10 +57,10 @@ export default async function ProjectPage({ params }: SlugParams) {
             )}
             {project.meta.members.length > 0 && (
               <div>
-                <h2 className="mb-3 text-sm font-bold tracking-widest text-primary/60 uppercase">
+                <h2 className="mb-3 text-sm font-bold tracking-widest text-ink/60 uppercase">
                   {t("Projects.members")}
                 </h2>
-                <ul className="space-y-1 text-primary/80">
+                <ul className="space-y-1 text-ink/80">
                   {project.meta.members.map((m) => (
                     <li key={m}>{m}</li>
                   ))}

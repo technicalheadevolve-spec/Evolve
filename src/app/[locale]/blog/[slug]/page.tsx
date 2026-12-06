@@ -39,7 +39,7 @@ export default async function PostPage({ params }: SlugParams) {
         <article className="container-page max-w-3xl">
           <TranslationNotice translated={post.translated} />
           <Mdx source={post.body} />
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-primary/10 pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6">
             <div className="flex flex-wrap gap-2">
               {post.meta.tags.map((tag) => (
                 <Badge key={tag} tone="muted">

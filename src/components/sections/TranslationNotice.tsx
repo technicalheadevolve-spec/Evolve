@@ -6,7 +6,7 @@ export async function TranslationNotice({ translated }: { translated: boolean })
   if (locale === "en" || translated) return null;
   const t = await getTranslations("Common");
   return (
-    <p className="mb-8 rounded-xl border border-secondary/40 bg-secondary/10 px-4 py-3 text-sm text-primary/80">
+    <p className="mb-8 rounded-xl border border-secondary/40 bg-secondary/10 px-4 py-3 text-sm text-ink/80">
       {t("translationPending")}
     </p>
   );

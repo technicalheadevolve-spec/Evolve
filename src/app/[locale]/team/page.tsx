@@ -39,7 +39,7 @@ export default async function TeamPage({ params }: LocaleParams) {
                   .map((m) => (
                     <li
                       key={m.role.en}
-                      className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm"
+                      className="flex items-center gap-4 rounded-2xl bg-surface p-5 shadow-sm"
                     >
                       {m.photo ? (
                         <Image
@@ -50,14 +50,14 @@ export default async function TeamPage({ params }: LocaleParams) {
                           className="size-16 rounded-full object-cover"
                         />
                       ) : (
-                        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-secondary">
+                        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-band text-secondary">
                           <Icon name="users" className="size-7" />
                         </span>
                       )}
                       <div className="min-w-0">
                         <p className="font-bold">{m.name ?? t("Common.comingSoon")}</p>
-                        <p className="text-sm text-primary/70">{pick(m.role, locale)}</p>
-                        <div className="mt-1 flex gap-2 text-primary/50">
+                        <p className="text-sm text-ink/70">{pick(m.role, locale)}</p>
+                        <div className="mt-1 flex gap-2 text-ink/50">
                           {m.github && (
                             <a
                               href={m.github}

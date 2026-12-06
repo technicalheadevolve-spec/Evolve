@@ -29,7 +29,7 @@ Thank you for helping EVOLVE evolve! 🎉 This guide covers everything from fixi
 - **Server components by default**. Add `"use client"` only for interactivity (state, events).
 - **No hard-coded UI text**. Put every string in `messages/en.json` **and** `messages/ar.json`.
 - **RTL-safe styling**: use logical Tailwind classes (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) instead of `ml-*`, `mr-*`, `left-*`, `right-*`. Flip directional icons with `rtl:rotate-180`.
-- **Brand colours only**: `primary`, `secondary`, `accent`, `neutral`. See [docs/brand.md](docs/brand.md).
+- **Theme-aware colours**: use `text-ink`, `bg-canvas`, `bg-surface`, `bg-band` and `text-gold-ink`, so pages work in light **and** dark mode. Use the fixed brand colours (`secondary`, `accent`) only for accents. Check every change in both themes. See [docs/brand.md](docs/brand.md#dark-mode).
 - **Internal links**: import `Link` from `@/i18n/navigation`, never from `next/link`, so the locale is kept.
 - **Accessibility**: images need `alt` text (`alt=""` for decorative ones), interactive elements need to be reachable by keyboard, and colour contrast must stay readable.
 - Keep components small and reusable. Put a new UI primitive in `components/ui`, and a page block in `components/sections`.

@@ -9,7 +9,7 @@ export async function CallToAction() {
   return (
     <section className="py-20">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-3xl bg-primary px-8 py-14 text-center text-white sm:px-16">
+        <div className="relative overflow-hidden rounded-3xl bg-band px-8 py-14 text-center text-white sm:px-16">
           <div
             aria-hidden="true"
             className="absolute -end-16 -top-16 size-56 rounded-full border-[16px] border-secondary/25"

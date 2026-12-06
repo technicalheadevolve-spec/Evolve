@@ -43,14 +43,14 @@ export default async function EventPage({ params }: SlugParams) {
             <TranslationNotice translated={event.translated} />
             <Mdx source={event.body} />
           </article>
-          <aside className="h-fit space-y-4 rounded-2xl bg-white p-6 shadow-sm">
+          <aside className="h-fit space-y-4 rounded-2xl bg-surface p-6 shadow-sm">
             <p className="flex items-center gap-3">
-              <Icon name="calendar" className="size-5 text-secondary" />
+              <Icon name="calendar" className="size-5 text-gold-ink" />
               {formatDate(event.meta.date, locale)}
               {event.meta.endDate && ` – ${formatDate(event.meta.endDate, locale)}`}
             </p>
             <p className="flex items-center gap-3">
-              <Icon name="pin" className="size-5 text-secondary" />
+              <Icon name="pin" className="size-5 text-gold-ink" />
               {event.meta.location}
             </p>
             {track && <Badge tone="navy">{pick(track.name, locale)}</Badge>}

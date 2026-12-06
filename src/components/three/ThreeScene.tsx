@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useIsDark } from "@/lib/theme";
 
 /**
  * Decorative three.js background: a slowly drifting "knowledge network" of particles joined by
@@ -17,10 +18,22 @@ import { cn } from "@/lib/utils";
 
 type Variant = "light" | "dark";
 
-const palette: Record<Variant, { bg: number; point: number; accent: number; line: number }> = {
-  light: { bg: 0xffffff, point: 0xf5a623, accent: 0xe74c3c, line: 0x0d1b2a },
-  dark: { bg: 0x0d1b2a, point: 0xf5a623, accent: 0xe74c3c, line: 0xf5a623 },
-};
+const GOLD = 0xf5a623;
+const RED = 0xe74c3c;
+const NAVY = 0x0d1b2a;
+
+/**
+ * Colours follow the site theme. The background colour is read from the CSS theme tokens so
+ * fading lines blend exactly into the section behind the canvas.
+ *   light variant -> sits on --surface (white in light mode, dark card colour in dark mode)
+ *   dark variant  -> sits on --band (the navy sections)
+ */
+function themeColors(variant: Variant, isDark: boolean) {
+  const css = getComputedStyle(document.documentElement);
+  const bg = css.getPropertyValue(variant === "light" ? "--surface" : "--band").trim() || "#0d1b2a";
+  const navyLines = variant === "light" && !isDark;
+  return { bg, point: GOLD, accent: RED, line: navyLines ? NAVY : GOLD, soft: navyLines };
+}
 
 function hasWebGL() {
   try {
@@ -42,6 +55,7 @@ export function ThreeScene({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const isDark = useIsDark();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -54,7 +68,7 @@ export function ThreeScene({
       if (disposed) return;
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const colors = palette[variant];
+      const colors = themeColors(variant, isDark);
       const bg = new THREE.Color(colors.bg);
       const lineColor = new THREE.Color(colors.line);
 
@@ -114,7 +128,7 @@ export function ThreeScene({
         vertexColors: true,
         transparent: true,
         depthWrite: false,
-        opacity: variant === "light" ? 0.85 : 1,
+        opacity: colors.soft ? 0.85 : 1,
       });
       group.add(new THREE.Points(pointGeometry, pointMaterial));
 
@@ -128,7 +142,7 @@ export function ThreeScene({
       const lineMaterial = new THREE.LineBasicMaterial({
         vertexColors: true,
         transparent: true,
-        opacity: variant === "light" ? 0.5 : 0.6,
+        opacity: colors.soft ? 0.5 : 0.6,
       });
       group.add(new THREE.LineSegments(lineGeometry, lineMaterial));
 
@@ -262,7 +276,7 @@ export function ThreeScene({
       disposed = true;
       cleanup();
     };
-  }, [variant, orb]);
+  }, [variant, orb, isDark]);
 
   return (
     <div

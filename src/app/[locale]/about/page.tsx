@@ -35,7 +35,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         <div className="container-page grid items-center gap-12 md:grid-cols-2">
           <div>
             <SectionHeading title={t("whatTitle")} align="start" />
-            <p className="text-lg leading-relaxed text-primary/75">
+            <p className="text-lg leading-relaxed text-ink/75">
               {t("whatText", { members: site.members, committees: site.committees })}
             </p>
           </div>
@@ -44,22 +44,29 @@ export default async function AboutPage({ params }: LocaleParams) {
             alt=""
             width={290}
             height={360}
-            className="mx-auto w-56"
+            className="mx-auto w-56 dark:hidden"
+          />
+          <Image
+            src="/brand/logo-icon-on-dark.png"
+            alt=""
+            width={290}
+            height={360}
+            className="mx-auto hidden w-56 dark:block"
           />
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-surface py-20">
         <div className="container-page">
           <SectionHeading title={t("frameworkTitle")} />
           <div className="grid gap-6 md:grid-cols-3">
             {framework.map((key, i) => (
-              <div key={key} className="rounded-2xl border border-primary/10 p-6">
+              <div key={key} className="rounded-2xl border border-ink/10 p-6">
                 <span className="font-mono text-sm font-bold text-accent" dir="ltr">
                   0{i + 1}
                 </span>
                 <h3 className="mt-3 text-xl font-bold">{t(`framework.${key}.title`)}</h3>
-                <p className="mt-2 text-primary/70">{t(`framework.${key}.text`)}</p>
+                <p className="mt-2 text-ink/70">{t(`framework.${key}.text`)}</p>
               </div>
             ))}
           </div>
@@ -70,7 +77,7 @@ export default async function AboutPage({ params }: LocaleParams) {
 
       <section
         aria-labelledby="who-we-are"
-        className="relative overflow-hidden bg-primary py-20 text-white"
+        className="relative overflow-hidden bg-band py-20 text-white"
       >
         <ThreeScene variant="dark" />
         <div className="relative container-page grid gap-12 lg:grid-cols-[1.3fr_1fr]">

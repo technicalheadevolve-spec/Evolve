@@ -5,15 +5,13 @@ import "@/styles/globals.css";
 export default function GlobalNotFound() {
   return (
     <html lang="en">
-      <body className="flex min-h-screen items-center justify-center bg-neutral p-8 text-center font-sans">
+      <body className="flex min-h-screen items-center justify-center bg-canvas p-8 text-center font-sans">
         <div>
-          <p className="font-display text-7xl font-extrabold text-secondary">404</p>
-          <h1 className="mt-4 text-2xl font-bold text-primary">
-            Page not found · الصفحة غير موجودة
-          </h1>
+          <p className="font-display text-7xl font-extrabold text-gold-ink">404</p>
+          <h1 className="mt-4 text-2xl font-bold text-ink">Page not found · الصفحة غير موجودة</h1>
           <Link
             href="/en/"
-            className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-semibold text-white"
+            className="mt-6 inline-block rounded-full bg-band px-6 py-3 font-semibold text-white"
           >
             Back to home
           </Link>

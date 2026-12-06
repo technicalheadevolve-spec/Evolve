@@ -45,9 +45,9 @@ export default async function TrackPage({ params }: SlugParams) {
                 {track.topics.map((topic) => (
                   <li
                     key={topic.en}
-                    className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm"
+                    className="flex items-center gap-3 rounded-xl bg-surface p-4 shadow-sm"
                   >
-                    <Icon name={track.icon} className="size-5 shrink-0 text-secondary" />
+                    <Icon name={track.icon} className="size-5 shrink-0 text-gold-ink" />
                     {pick(topic, locale)}
                   </li>
                 ))}
@@ -64,10 +64,10 @@ export default async function TrackPage({ params }: SlugParams) {
               </div>
             )}
           </div>
-          <aside className="h-fit space-y-6 rounded-2xl bg-white p-6 shadow-sm">
+          <aside className="h-fit space-y-6 rounded-2xl bg-surface p-6 shadow-sm">
             {track.tools.length > 0 && (
               <div>
-                <h2 className="mb-3 text-sm font-bold tracking-widest text-primary/60 uppercase">
+                <h2 className="mb-3 text-sm font-bold tracking-widest text-ink/60 uppercase">
                   {t("tools")}
                 </h2>
                 <div className="flex flex-wrap gap-2" dir="ltr">

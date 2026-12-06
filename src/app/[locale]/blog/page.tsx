@@ -27,7 +27,7 @@ export default async function BlogPage({ params }: LocaleParams) {
               ))}
             </div>
           ) : (
-            <p className="text-primary/60">{t("Common.empty")}</p>
+            <p className="text-ink/60">{t("Common.empty")}</p>
           )}
         </div>
       </section>

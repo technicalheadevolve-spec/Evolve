@@ -10,10 +10,10 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    gold: "bg-secondary/15 text-secondary-600",
+    gold: "bg-secondary/15 text-gold-ink",
     red: "bg-accent/10 text-accent",
-    navy: "bg-primary text-white",
-    muted: "bg-primary/5 text-primary/70",
+    navy: "bg-ink text-canvas",
+    muted: "bg-ink/5 text-ink/70",
   };
   return (
     <span

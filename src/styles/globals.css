@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Dark mode is driven by a .dark class on <html> (set before paint by the theme script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * EVOLVE brand tokens, from the visual identity board (docs/brand.md).
  * Use these utilities (bg-primary, text-secondary, border-accent...) instead of raw hex values.
@@ -18,6 +21,39 @@
   --font-display: var(--font-montserrat), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Theme-aware semantic colours. Components use these, so they switch automatically:
+ *   ink      body text            canvas   page background
+ *   surface  cards, light bands   band     navy sections (stats, footer, page headers)
+ *   gold-ink gold text on light backgrounds (darker in light mode for WCAG AA contrast)
+ * Brand colours (primary, secondary, accent) stay fixed in both themes.
+ */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-band: var(--band);
+  --color-gold-ink: var(--gold-ink);
+}
+
+:root {
+  --ink: #0d1b2a;
+  --canvas: #f7f7f7;
+  --surface: #ffffff;
+  --band: #0d1b2a;
+  --gold-ink: #9a5f00;
+  color-scheme: light;
+}
+
+:root.dark {
+  --ink: #e6ebf1;
+  --canvas: #07111b;
+  --surface: #0e1c2b;
+  --band: #112538;
+  --gold-ink: #f5a623;
+  color-scheme: dark;
+}
+
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -30,7 +66,7 @@
   }
 
   body {
-    @apply bg-neutral text-primary antialiased;
+    @apply bg-canvas text-ink antialiased;
   }
 
   h1,

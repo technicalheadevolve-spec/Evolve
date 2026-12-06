@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo, Inter, Montserrat } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing, isRtl } from "@/i18n/routing";
 import { initLocale, paramLocale, type LocaleParams } from "@/lib/page";
 import { site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
@@ -15,6 +16,13 @@ const montserrat = Montserrat({
 });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap" });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#07111b" },
+  ],
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -50,7 +58,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
       className={`${montserrat.variable} ${inter.variable} ${cairo.variable}`}
+      // the theme script adds "dark" before React hydrates
+      suppressHydrationWarning
     >
+      <head>
+        {/*
+          Must be a plain inline script so it runs before first paint (next/script queues
+          beforeInteractive until the runtime loads, which flashes the light theme).
+          React logs a dev-only warning for script tags here; it is harmless.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <Header />

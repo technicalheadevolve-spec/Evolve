@@ -31,7 +31,7 @@ export default async function EventsPage({ params }: LocaleParams) {
                 ))}
               </div>
             ) : (
-              <p className="text-primary/60">{common("empty")}</p>
+              <p className="text-ink/60">{common("empty")}</p>
             )}
           </div>
           {past.length > 0 && (

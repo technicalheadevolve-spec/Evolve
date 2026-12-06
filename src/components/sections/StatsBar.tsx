@@ -10,7 +10,7 @@ export async function StatsBar() {
     { value: "100%", label: t("openSource") },
   ];
   return (
-    <section className="bg-primary text-white">
+    <section className="bg-band text-white">
       <dl className="container-page grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label}>

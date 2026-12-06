@@ -8,7 +8,7 @@ import { ThreeScene } from "@/components/three/ThreeScene";
 export async function Hero() {
   const t = await getTranslations("Home");
   return (
-    <section className="relative overflow-hidden bg-white">
+    <section className="relative overflow-hidden bg-surface">
       <ThreeScene variant="light" orb />
       <div
         aria-hidden="true"
@@ -20,18 +20,18 @@ export async function Hero() {
       />
       <div className="relative container-page grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-neutral px-4 py-1.5 text-xs font-semibold text-primary/80">
+          <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-canvas px-4 py-1.5 text-xs font-semibold text-ink/80">
             <span
               className="size-2 rounded-full bg-green-500 motion-safe:animate-pulse"
               aria-hidden="true"
             />
             {t("badge", { members: site.members })}
           </p>
-          <h1 className="mt-6 text-4xl leading-tight font-extrabold text-primary sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 text-4xl leading-tight font-extrabold text-ink sm:text-5xl lg:text-6xl">
             {t("title")}
           </h1>
           <span className="mt-6 block h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
-          <p className="mt-6 max-w-xl text-lg text-primary/70">{t("subtitle")}</p>
+          <p className="mt-6 max-w-xl text-lg text-ink/70">{t("subtitle")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/join">
               {t("ctaJoin")}
@@ -50,7 +50,14 @@ export async function Hero() {
             width={890}
             height={360}
             priority
-            className="w-full max-w-lg"
+            className="w-full max-w-lg dark:hidden"
+          />
+          <Image
+            src="/brand/logo-primary-on-dark.png"
+            alt={site.fullName}
+            width={890}
+            height={360}
+            className="hidden w-full max-w-lg dark:block"
           />
         </div>
       </div>

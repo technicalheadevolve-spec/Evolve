@@ -12,7 +12,7 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-primary py-16 text-white sm:py-20">
+    <section className="relative overflow-hidden bg-band py-16 text-white sm:py-20">
       <ThreeScene variant="dark" />
       <div
         aria-hidden="true"

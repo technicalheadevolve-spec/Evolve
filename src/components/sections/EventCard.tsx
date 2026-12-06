@@ -12,9 +12,9 @@ export async function EventCard({ event }: { event: Entry<"events"> }) {
   return (
     <Link
       href={`/events/${event.slug}`}
-      className="group flex gap-5 rounded-2xl border border-primary/10 bg-white p-5 shadow-sm transition hover:border-secondary hover:shadow-md"
+      className="group flex gap-5 rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm transition hover:border-secondary hover:shadow-md"
     >
-      <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-primary py-3 text-white">
+      <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-band py-3 text-white">
         <span className="font-display text-2xl font-extrabold text-secondary">
           {d.getUTCDate()}
         </span>
@@ -24,11 +24,9 @@ export async function EventCard({ event }: { event: Entry<"events"> }) {
       </div>
       <div className="min-w-0">
         <Badge tone="red">{t(event.meta.type)}</Badge>
-        <h3 className="mt-2 text-lg font-bold group-hover:text-secondary-600">
-          {event.meta.title}
-        </h3>
-        <p className="mt-1 line-clamp-2 text-sm text-primary/70">{event.meta.summary}</p>
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-primary/60">
+        <h3 className="mt-2 text-lg font-bold group-hover:text-gold-ink">{event.meta.title}</h3>
+        <p className="mt-1 line-clamp-2 text-sm text-ink/70">{event.meta.summary}</p>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-ink/60">
           <Icon name="pin" className="size-3.5" />
           {event.meta.location} · {formatDate(event.meta.date, locale)}
         </p>

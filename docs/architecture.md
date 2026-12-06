@@ -37,6 +37,15 @@ messages/*.json    ──► next-intl                                 ──►
 - Brand colours are tokens: `bg-primary`, `text-secondary`, `border-accent`, `bg-neutral`.
 - Fonts come from `next/font/google`: Montserrat (headings), Inter (body), Cairo (Arabic).
 
+## Dark mode
+
+- A `.dark` class on `<html>` switches the theme (`@custom-variant dark` in `globals.css`).
+- `themeScript` in `src/lib/theme.ts` runs inline in `<head>` before paint: saved choice
+  (localStorage `evolve-theme`) or the OS preference. No flash of the wrong theme.
+- `ThemeToggle` saves the visitor's choice. `useIsDark()` lets client components react to changes
+  (the three.js scene rebuilds with the new colours).
+- Prefer the semantic colour tokens (`ink`, `canvas`, `surface`, `band`, `gold-ink`) over `dark:` classes.
+
 ## Components
 
 | Folder                | Contains                                                                                                  |

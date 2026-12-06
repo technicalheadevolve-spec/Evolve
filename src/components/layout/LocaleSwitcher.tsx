@@ -18,7 +18,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
       locale={other}
       hrefLang={other}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-primary/80 hover:text-primary",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-ink/80 hover:text-ink",
         className,
       )}
     >

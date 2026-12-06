@@ -18,7 +18,7 @@ export function SectionHeading({
     <div className={cn("mb-10", align === "center" ? "text-center" : "text-start")}>
       <h2
         id={id}
-        className={cn("text-3xl font-extrabold sm:text-4xl", light ? "text-white" : "text-primary")}
+        className={cn("text-3xl font-extrabold sm:text-4xl", light ? "text-white" : "text-ink")}
       >
         {title}
       </h2>
@@ -33,7 +33,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-lg",
-            light ? "text-white/70" : "text-primary/70",
+            light ? "text-white/70" : "text-ink/70",
             align === "center" && "mx-auto max-w-2xl",
           )}
         >

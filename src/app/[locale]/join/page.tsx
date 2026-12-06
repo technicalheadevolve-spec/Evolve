@@ -26,12 +26,12 @@ export default async function JoinPage({ params }: LocaleParams) {
           <SectionHeading title={t("stepsTitle")} />
           <ol className="grid gap-6 md:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s} className="relative rounded-2xl bg-white p-8 shadow-sm">
+              <li key={s} className="relative rounded-2xl bg-surface p-8 shadow-sm">
                 <span className="flex size-12 items-center justify-center rounded-full bg-secondary font-display text-xl font-extrabold text-primary">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-xl font-bold">{t(`steps.${s}.title`)}</h3>
-                <p className="mt-2 text-primary/70">{t(`steps.${s}.text`)}</p>
+                <p className="mt-2 text-ink/70">{t(`steps.${s}.text`)}</p>
               </li>
             ))}
           </ol>
