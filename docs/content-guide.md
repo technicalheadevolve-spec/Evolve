@@ -45,7 +45,7 @@ add their size so the thumbnail is not cropped:
 
 ```yaml
 gallery:
-  - src: "/images/events/2026-11-godot-game-dev-session-1/2-editor-tour.webp"
+  - src: "/images/events/2026-11-godot-game-dev-workshop/2-editor-tour.webp"
     alt: "A labelled diagram of the Godot editor panels"
     width: 1200
     height: 1200
@@ -53,6 +53,19 @@ gallery:
 
 Blur or crop out anything private before publishing, such as names, student IDs or phone numbers
 in screenshots.
+
+### Session recordings
+
+To show YouTube recordings on the event page, list them under `videos`. Use the 11-character id
+from the link: for `https://youtu.be/DTAxG1QWq2A` it is `DTAxG1QWq2A`.
+
+```yaml
+videos:
+  - youtube: "DTAxG1QWq2A"
+    title: "Session 2: Learn how to build your first game"
+```
+
+Each video shows as its thumbnail; the YouTube player only loads when someone presses play.
 
 Events move from "Upcoming" to "Past" automatically after their date, on the next deploy.
 

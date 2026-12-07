@@ -221,5 +221,10 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "counter": "Photo {current} of {total}"
+  },
+  "Videos": {
+    "title": "Recordings",
+    "play": "Play video: {title}",
+    "youtube": "Watch on YouTube"
   }
 }

@@ -108,6 +108,16 @@ const eventSchema = z.object({
       }),
     )
     .default([]),
+  /** session recordings on YouTube, shown as players on the event page */
+  videos: z
+    .array(
+      z.object({
+        /** the 11-character id from the link: youtu.be/<id> or youtube.com/watch?v=<id> */
+        youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/, "use the 11-character YouTube video id"),
+        title: z.string().min(3),
+      }),
+    )
+    .default([]),
 });
 
 const blogSchema = z.object({

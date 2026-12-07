@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TranslationNotice } from "@/components/sections/TranslationNotice";
 import { Gallery } from "@/components/sections/Gallery";
+import { Videos } from "@/components/sections/Videos";
 
 export const dynamicParams = false;
 
@@ -49,6 +50,7 @@ export default async function EventPage({ params }: SlugParams) {
           <article>
             <TranslationNotice translated={event.translated} />
             <Mdx source={event.body} />
+            <Videos videos={event.meta.videos} />
             <Gallery images={event.meta.gallery} title={t("Gallery.title")} />
           </article>
           <aside className="h-fit space-y-4 rounded-2xl bg-surface p-6 shadow-sm">
