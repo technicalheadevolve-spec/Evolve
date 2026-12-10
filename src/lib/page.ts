@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 
 export type LocaleParams = { params: Promise<{ locale: string }> };
@@ -23,4 +24,13 @@ export function localizedSlugParams(slugs: string[]) {
 export async function paramLocale(params: Promise<{ locale: string }>): Promise<Locale> {
   const { locale } = await params;
   return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+}
+
+/** Metadata for private pages (sign-in, dashboard): titled, but kept out of search engines. */
+export async function privatePageMetadata(
+  params: Promise<{ locale: string }>,
+  key: "signin.title" | "signup.title" | "forgot.title" | "reset.title" | "dashboardTitle",
+): Promise<Metadata> {
+  const t = await getTranslations({ locale: await paramLocale(params), namespace: "Account" });
+  return { title: t(key), robots: { index: false, follow: false } };
 }

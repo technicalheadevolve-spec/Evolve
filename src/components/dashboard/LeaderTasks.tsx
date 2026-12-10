@@ -1,0 +1,233 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { getSupabase } from "@/lib/supabase";
+import type { Task } from "@/lib/accounts";
+import { Field, Notice, inputClass } from "@/components/account/Field";
+import { Empty, formatDay } from "./shared";
+
+/** Leaders create, edit and delete the tasks of a workshop. */
+export function LeaderTasks({ workshop }: { workshop: string }) {
+  const t = useTranslations("Dashboard");
+  const locale = useLocale();
+  const [tasks, setTasks] = useState<Task[] | null>(null);
+  const [editing, setEditing] = useState<Task | null>(null);
+  const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+
+  const load = useCallback(async () => {
+    const { data, error } = await getSupabase()!
+      .from("tasks")
+      .select("*")
+      .eq("event_slug", workshop)
+      .order("due_on", { ascending: true, nullsFirst: false })
+      .order("created_at");
+    if (error) setMessage({ tone: "error", text: t("loadFailed") });
+    else setTasks((data ?? []) as Task[]);
+  }, [workshop, t]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load();
+  }, [load]);
+
+  async function remove(task: Task) {
+    if (!window.confirm(t("confirmDelete", { title: task.title }))) return;
+    const { error } = await getSupabase()!.from("tasks").delete().eq("id", task.id);
+    setMessage(
+      error ? { tone: "error", text: t("saveFailed") } : { tone: "success", text: t("deleted") },
+    );
+    if (editing?.id === task.id) setEditing(null);
+    await load();
+  }
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
+      <section aria-labelledby="task-list-title">
+        <h2 id="task-list-title" className="mb-4 text-xl font-bold">
+          {t("tasksTitle")}
+        </h2>
+        {message && (
+          <div className="mb-4">
+            <Notice tone={message.tone}>{message.text}</Notice>
+          </div>
+        )}
+        {!tasks ? (
+          <p role="status">{t("loading")}</p>
+        ) : tasks.length === 0 ? (
+          <Empty>{t("noTasksLeader")}</Empty>
+        ) : (
+          <ul className="space-y-3">
+            {tasks.map((task) => (
+              <li
+                key={task.id}
+                className="rounded-2xl border border-ink/10 bg-surface p-4 shadow-sm"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-bold">{task.title}</h3>
+                    {task.due_on && (
+                      <p className="text-sm text-ink/60">
+                        {t("due", { date: formatDay(task.due_on, locale) ?? "" })}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditing(task)}
+                      aria-label={t("editTask", { title: task.title })}
+                      className="rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
+                    >
+                      {t("edit")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => remove(task)}
+                      aria-label={t("deleteTask", { title: task.title })}
+                      className="rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
+                    >
+                      {t("delete")}
+                    </button>
+                  </div>
+                </div>
+                {task.description && (
+                  <p className="mt-2 line-clamp-3 text-sm whitespace-pre-line text-ink/70">
+                    {task.description}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <TaskEditor
+        key={editing?.id ?? "new"}
+        workshop={workshop}
+        task={editing}
+        onCancel={() => setEditing(null)}
+        onSaved={async (text) => {
+          setEditing(null);
+          setMessage({ tone: "success", text });
+          await load();
+        }}
+      />
+    </div>
+  );
+}
+
+function TaskEditor({
+  workshop,
+  task,
+  onCancel,
+  onSaved,
+}: {
+  workshop: string;
+  task: Task | null;
+  onCancel: () => void;
+  onSaved: (message: string) => Promise<void>;
+}) {
+  const t = useTranslations("Dashboard");
+  const [titleError, setTitleError] = useState<string>();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
+    const title = String(form.get("title") ?? "").trim();
+    const description = String(form.get("description") ?? "").trim();
+    const due_on = String(form.get("due") ?? "") || null;
+    if (title.length < 3) {
+      setTitleError(t("errors.title"));
+      formEl.querySelector<HTMLElement>('[name="title"]')?.focus();
+      return;
+    }
+    setTitleError(undefined);
+    setBusy(true);
+    const supabase = getSupabase()!;
+    const { error: err } = task
+      ? await supabase.from("tasks").update({ title, description, due_on }).eq("id", task.id)
+      : await supabase.from("tasks").insert({ event_slug: workshop, title, description, due_on });
+    setBusy(false);
+    if (err) {
+      setError(t("saveFailed"));
+      return;
+    }
+    if (!task) formEl.reset();
+    await onSaved(task ? t("taskUpdated") : t("taskCreated"));
+  }
+
+  return (
+    <section
+      aria-labelledby="task-editor-title"
+      className="h-fit rounded-2xl bg-surface p-5 shadow-sm"
+    >
+      <h2 id="task-editor-title" className="mb-4 text-xl font-bold">
+        {task ? t("editTaskTitle") : t("newTask")}
+      </h2>
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
+        {error && <Notice tone="error">{error}</Notice>}
+        <Field label={t("taskTitle")} error={titleError} required>
+          {({ id, describedBy, invalid }) => (
+            <input
+              id={id}
+              name="title"
+              defaultValue={task?.title}
+              maxLength={200}
+              required
+              aria-required="true"
+              aria-invalid={invalid}
+              aria-describedby={describedBy}
+              className={inputClass}
+            />
+          )}
+        </Field>
+        <Field label={t("taskDescription")}>
+          {({ id }) => (
+            <textarea
+              id={id}
+              name="description"
+              rows={4}
+              maxLength={4000}
+              defaultValue={task?.description}
+              className={inputClass}
+            />
+          )}
+        </Field>
+        <Field label={t("dueDate")}>
+          {({ id }) => (
+            <input
+              id={id}
+              name="due"
+              type="date"
+              defaultValue={task?.due_on ?? ""}
+              className={inputClass}
+            />
+          )}
+        </Field>
+        <div className="flex gap-2">
+          <button
+            type="submit"
+            disabled={busy}
+            aria-busy={busy}
+            className="rounded-full bg-secondary px-5 py-2 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
+          >
+            {busy ? t("saving") : task ? t("save") : t("addTask")}
+          </button>
+          {task && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="rounded-full border border-ink/20 px-5 py-2 text-sm hover:bg-ink/5"
+            >
+              {t("cancel")}
+            </button>
+          )}
+        </div>
+      </form>
+    </section>
+  );
+}

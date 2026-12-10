@@ -1,0 +1,77 @@
+# Accounts and the dashboard
+
+Members sign in to follow their workshop tasks; leaders (Supervision, Executive Board Advisors and
+the Board) create tasks and follow every member's progress.
+
+The website is static files on GitHub Pages, so accounts live in [Supabase](https://supabase.com)
+(free tier). The browser talks to Supabase directly; **all security is in the database**
+(Row Level Security), in [`supabase/migrations/0001_accounts.sql`](../supabase/migrations/0001_accounts.sql).
+
+## Who gets which account
+
+| Email                                                          | Account                                |
+| -------------------------------------------------------------- | -------------------------------------- |
+| `82` + 5 or 6 digits `@horus.edu.eg` (students)                | **Member**                             |
+| A student email on the **Board list**                          | **Leader** (Board)                     |
+| Any other `@horus.edu.eg` email (staff, name-style)            | **Leader** (Supervision / Advisors)    |
+| Anything else (`@gmail.com`, a mistyped number like `821234@`) | Can't sign up: the database rejects it |
+
+Leaders manage the Board list from **Dashboard → Leaders**. Adding an email works before or after
+that person signs up; removing a student email turns the account back into a member.
+
+What each account can see:
+
+- **Members**: their own profile, the workshop tasks, and only their own progress.
+- **Leaders**: everything above plus every member's profile and progress, task editing, and the
+  Board list.
+
+## Set it up (once)
+
+1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in
+   the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
+2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
+   `supabase/migrations/0001_accounts.sql` and click **Run**. (With the Supabase CLI:
+   `supabase link` then `supabase db push`.)
+3. **Allow the site's links.** **Authentication → URL Configuration**:
+   - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
+   - Redirect URLs: `https://technicalheadevolve-spec.github.io/Evolve/**` and, for local work,
+     `http://localhost:3000/**`. Add `https://evolve-hue.me/**` when the domain moves.
+4. **Email sending.** Supabase's built-in sender allows only a few emails per hour, enough to
+   test but not for 150+ members signing up. In **Authentication → Emails → SMTP Settings**
+   connect a real sender, for example [Resend](https://resend.com) (free tier) or the community
+   Gmail with an app password. Keep **Confirm email** turned on: it proves people own their
+   university address.
+5. **Connect the website.** In **Project Settings → API keys** copy the Project URL and the
+   publishable (or `anon`) key. Both are public by design. On GitHub open
+   **Settings → Secrets and variables → Actions → Variables** and add:
+   - `SUPABASE_URL` = the Project URL
+   - `SUPABASE_ANON_KEY` = the publishable / anon key
+
+   Then re-run the **Deploy to GitHub Pages** workflow. Until these exist the site builds with
+   accounts switched off (the Sign in link is hidden and the account pages say so).
+
+6. **First leaders.** Supervision and advisors are leaders as soon as they sign up with their
+   staff email. To add the first Board members before any leader exists, run in the SQL editor:
+
+   ```sql
+   insert into public.leader_allowlist (email, title) values ('8212345@horus.edu.eg', 'board');
+   ```
+
+Never put the **service role** (secret) key in the website or the repository.
+
+## Local development
+
+Copy `.env.example` to `.env.local`, fill in the two values and run `npm run dev`. Pages:
+`/en/account/signup/`, `/en/account/signin/`, `/en/dashboard/`.
+
+## Workshops and tasks
+
+Tasks belong to a workshop: any event in `content/events/` with `type: "workshop"`. Add the event
+file first, then leaders pick it in the dashboard and add tasks. Members mark each task
+_To do_ / _In progress_ / _Done_ and can attach a link (GitHub, Drive, itch.io) and a note.
+
+## Changing the database
+
+Never edit a migration that has already run. Add a new file, e.g.
+`supabase/migrations/0002_attendance.sql`, run it the same way, and update the types in
+`src/lib/accounts.ts`.
