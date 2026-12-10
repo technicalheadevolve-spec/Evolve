@@ -40,7 +40,7 @@
     "stats": {
       "members": "Members",
       "committees": "Committees",
-      "tracks": "Technical tracks",
+      "tracks": "Technical committees",
       "openSource": "Open source"
     },
     "pillarsTitle": "What we do",
@@ -63,7 +63,7 @@
       }
     },
     "tracksTitle": "Our committees",
-    "tracksSubtitle": "Three technical tracks and five creative and operations committees.",
+    "tracksSubtitle": "Four technical committees and four creative and operations committees.",
     "eventsTitle": "Upcoming events",
     "eventsSubtitle": "Workshops, CTFs, hackathons and meetups.",
     "noUpcoming": "No upcoming events right now. Follow us on Instagram for announcements.",
@@ -241,7 +241,7 @@
       "email": "University email",
       "emailHint": "Your @horus.edu.eg email, for example 8212345@horus.edu.eg.",
       "track": "Committee",
-      "trackHint": "Optional. You can change it later.",
+      "trackHint": "Optional. After you choose, changing it needs your new committee head's approval.",
       "trackNone": "Not chosen yet",
       "password": "Password",
       "passwordHint": "At least {min} characters.",
@@ -307,7 +307,8 @@
       "tasks": "Tasks",
       "leaders": "Leaders",
       "profile": "My profile",
-      "myTasks": "My tasks"
+      "myTasks": "My tasks",
+      "requests": "Requests"
     },
     "workshop": "Workshop",
     "noWorkshops": "There are no workshops yet.",
@@ -376,7 +377,8 @@
       "supervisor": "Supervision",
       "advisor": "Executive Board Advisor",
       "board": "Board",
-      "none": "No role set"
+      "none": "No role set",
+      "head_of_tech": "Head of Technology"
     },
     "errors": {
       "link": "Enter a full link starting with https://",
@@ -400,6 +402,34 @@
     "myTasksText": "Update each task as you go and share a link to your work.",
     "membersText": "Open a name to see each task, link and note.",
     "leadersText": "Who leads EVOLVE on the dashboard, and which committees they see.",
-    "progressOf": "Progress of {name}"
+    "progressOf": "Progress of {name}",
+    "committee": "Committee",
+    "chooseOnce": "You can choose your committee once. After that, a change needs approval from the head of the committee you want to join.",
+    "changeTitle": "Change committee",
+    "changeText": "Your request goes to the head of the committee you want to join.",
+    "moveTo": "Move to",
+    "reason": "Why? (optional)",
+    "sendRequest": "Send request",
+    "requestSent": "Request sent. You will see the answer here.",
+    "requestPending": "Waiting for approval: move to {committee}.",
+    "cancelRequest": "Cancel request",
+    "requestCancelled": "Request cancelled.",
+    "requestApproved": "Your move to {committee} was approved.",
+    "requestRejected": "Your request to move to {committee} was not approved.",
+    "requestsTitle": "Committee change requests",
+    "requestsText": "Members asking to join your committee. Approving moves them right away.",
+    "noRequests": "No open requests.",
+    "fromTo": "{from} → {to}",
+    "noCommittee": "No committee",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveFor": "Approve {name}",
+    "rejectFor": "Reject {name}",
+    "approved": "Approved. {name} is now in {committee}.",
+    "rejected": "Request rejected.",
+    "leavingNote": "Leaving your committee: the head of {committee} decides.",
+    "history": "Decided",
+    "statusApproved": "Approved",
+    "statusRejected": "Rejected"
   }
 }

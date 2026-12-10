@@ -35,10 +35,25 @@ export const studentIdFromEmail = (email: string) =>
 export const MIN_PASSWORD = 8;
 
 export type Role = "leader" | "member";
-export type LeaderTitle = "supervisor" | "advisor" | "board";
+export type LeaderTitle = "supervisor" | "advisor" | "head_of_tech" | "board";
 export type TaskStatus = "todo" | "in_progress" | "done";
 export const taskStatuses: TaskStatus[] = ["todo", "in_progress", "done"];
-export const leaderTitles: LeaderTitle[] = ["supervisor", "advisor", "board"];
+export const leaderTitles: LeaderTitle[] = ["supervisor", "advisor", "head_of_tech", "board"];
+
+/** A member's request to move to another committee, decided by that committee's head. */
+export type TrackRequest = {
+  id: string;
+  member_id: string;
+  member_name: string | null;
+  member_email: string | null;
+  student_id: string | null;
+  from_track: string | null;
+  to_track: string;
+  reason: string | null;
+  status: "pending" | "approved" | "rejected";
+  decided_at: string | null;
+  created_at: string;
+};
 
 export type Profile = {
   id: string;

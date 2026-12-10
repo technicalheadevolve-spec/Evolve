@@ -1,12 +1,16 @@
 import { getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
+import { getTracks } from "@/lib/content";
 
 export async function StatsBar() {
   const t = await getTranslations("Home.stats");
   const stats = [
     { value: site.members, label: t("members") },
     { value: String(site.committees), label: t("committees") },
-    { value: "3", label: t("tracks") },
+    {
+      value: String(getTracks().filter((tr) => tr.group === "technical").length),
+      label: t("tracks"),
+    },
     { value: "100%", label: t("openSource") },
   ];
   return (

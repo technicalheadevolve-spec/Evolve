@@ -16,8 +16,9 @@ import { MemberTasks } from "./MemberTasks";
 import { LeaderTasks } from "./LeaderTasks";
 import { LeaderMembers } from "./LeaderMembers";
 import { LeaderAccess } from "./LeaderAccess";
+import { LeaderRequests } from "./LeaderRequests";
 
-type LeaderTab = "members" | "tasks" | "leaders" | "profile";
+type LeaderTab = "members" | "tasks" | "requests" | "leaders" | "profile";
 type MemberTab = "tasks" | "profile";
 
 export function Dashboard({
@@ -113,6 +114,7 @@ export function Dashboard({
               tabs={[
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
+                { key: "requests", label: t("tabs.requests"), icon: "arrow" },
                 ...(scope
                   ? []
                   : [{ key: "leaders" as const, label: t("tabs.leaders"), icon: "shield" }]),
@@ -133,6 +135,7 @@ export function Dashboard({
                 needsWorkshop(
                   <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
                 )}
+              {leaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
               {leaderTab === "leaders" && !scope && (
                 <LeaderAccess selfId={profile.id} tracks={tracks} />
               )}
