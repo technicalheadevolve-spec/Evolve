@@ -192,6 +192,13 @@ alter table public.submissions enable row level security;
 -- Signed-out visitors (the anon key) get nothing.
 revoke all on public.profiles, public.leader_allowlist, public.tasks, public.submissions from anon;
 
+-- Signed-in users reach the tables through the Data API; the policies below decide which rows.
+-- Granted explicitly so it works even when "Grant API access to new tables automatically" is off.
+grant select, insert, update, delete
+  on public.profiles, public.leader_allowlist, public.tasks, public.submissions to authenticated;
+grant execute on function public.is_leader(), public.is_horus_email(text), public.is_student_email(text)
+  to authenticated;
+
 -- profiles
 create policy "read own profile" on public.profiles
   for select to authenticated using (id = auth.uid());
