@@ -5,10 +5,21 @@ import { useLocale, useTranslations } from "next-intl";
 import { getSupabase } from "@/lib/supabase";
 import type { Task } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
-import { Empty, formatDay } from "./shared";
+import { Empty, formatDay, type TrackOption } from "./shared";
 
-/** Leaders create, edit and delete the tasks of a workshop. */
-export function LeaderTasks({ workshop }: { workshop: string }) {
+/**
+ * Leaders create, edit and delete the tasks of a workshop. A committee head sees the tasks for
+ * everyone too, but manages only the ones for their committee (the database enforces this).
+ */
+export function LeaderTasks({
+  workshop,
+  tracks,
+  scope,
+}: {
+  workshop: string;
+  tracks: TrackOption[];
+  scope: string | null;
+}) {
   const t = useTranslations("Dashboard");
   const locale = useLocale();
   const [tasks, setTasks] = useState<Task[] | null>(null);
@@ -30,6 +41,9 @@ export function LeaderTasks({ workshop }: { workshop: string }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
+
+  const trackName = (slug: string) => tracks.find((x) => x.slug === slug)?.name ?? slug;
+  const canManage = (task: Task) => !scope || task.track === scope;
 
   async function remove(task: Task) {
     if (!window.confirm(t("confirmDelete", { title: task.title }))) return;
@@ -66,30 +80,39 @@ export function LeaderTasks({ workshop }: { workshop: string }) {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="font-bold">{task.title}</h3>
+                    <p className="text-sm text-ink/60">
+                      {t("taskFor")}: {task.track ? trackName(task.track) : t("everyone")}
+                    </p>
                     {task.due_on && (
                       <p className="text-sm text-ink/60">
                         {t("due", { date: formatDay(task.due_on, locale) ?? "" })}
                       </p>
                     )}
                   </div>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setEditing(task)}
-                      aria-label={t("editTask", { title: task.title })}
-                      className="rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
-                    >
-                      {t("edit")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => remove(task)}
-                      aria-label={t("deleteTask", { title: task.title })}
-                      className="rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
-                    >
-                      {t("delete")}
-                    </button>
-                  </div>
+                  {canManage(task) ? (
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditing(task)}
+                        aria-label={t("editTask", { title: task.title })}
+                        className="rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
+                      >
+                        {t("edit")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => remove(task)}
+                        aria-label={t("deleteTask", { title: task.title })}
+                        className="rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
+                      >
+                        {t("delete")}
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="rounded-full bg-ink/5 px-3 py-1 text-xs text-ink/60">
+                      {t("leadershipTask")}
+                    </span>
+                  )}
                 </div>
                 {task.description && (
                   <p className="mt-2 line-clamp-3 text-sm whitespace-pre-line text-ink/70">
@@ -105,6 +128,8 @@ export function LeaderTasks({ workshop }: { workshop: string }) {
       <TaskEditor
         key={editing?.id ?? "new"}
         workshop={workshop}
+        tracks={tracks}
+        scope={scope}
         task={editing}
         onCancel={() => setEditing(null)}
         onSaved={async (text) => {
@@ -119,11 +144,15 @@ export function LeaderTasks({ workshop }: { workshop: string }) {
 
 function TaskEditor({
   workshop,
+  tracks,
+  scope,
   task,
   onCancel,
   onSaved,
 }: {
   workshop: string;
+  tracks: TrackOption[];
+  scope: string | null;
   task: Task | null;
   onCancel: () => void;
   onSaved: (message: string) => Promise<void>;
@@ -140,6 +169,8 @@ function TaskEditor({
     const title = String(form.get("title") ?? "").trim();
     const description = String(form.get("description") ?? "").trim();
     const due_on = String(form.get("due") ?? "") || null;
+    // A committee head's tasks are always for their committee.
+    const track = scope ?? (String(form.get("track") ?? "") || null);
     if (title.length < 3) {
       setTitleError(t("errors.title"));
       formEl.querySelector<HTMLElement>('[name="title"]')?.focus();
@@ -149,8 +180,10 @@ function TaskEditor({
     setBusy(true);
     const supabase = getSupabase()!;
     const { error: err } = task
-      ? await supabase.from("tasks").update({ title, description, due_on }).eq("id", task.id)
-      : await supabase.from("tasks").insert({ event_slug: workshop, title, description, due_on });
+      ? await supabase.from("tasks").update({ title, description, due_on, track }).eq("id", task.id)
+      : await supabase
+          .from("tasks")
+          .insert({ event_slug: workshop, title, description, due_on, track });
     setBusy(false);
     if (err) {
       setError(t("saveFailed"));
@@ -197,6 +230,26 @@ function TaskEditor({
             />
           )}
         </Field>
+        {scope ? (
+          <p className="text-sm text-ink/70">
+            {t("taskForScoped", {
+              committee: tracks.find((x) => x.slug === scope)?.name ?? scope,
+            })}
+          </p>
+        ) : (
+          <Field label={t("taskFor")}>
+            {({ id }) => (
+              <select id={id} name="track" defaultValue={task?.track ?? ""} className={inputClass}>
+                <option value="">{t("everyone")}</option>
+                {tracks.map((tr) => (
+                  <option key={tr.slug} value={tr.slug}>
+                    {tr.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        )}
         <Field label={t("dueDate")}>
           {({ id }) => (
             <input

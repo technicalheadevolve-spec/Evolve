@@ -54,6 +54,9 @@ export function Dashboard({
     const needsWorkshop = (node: React.ReactNode) =>
       workshop ? node : <Empty>{t("noWorkshops")}</Empty>;
     const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
+    // A committee head leads one committee; everyone else with a leader account leads them all.
+    const scope = profile.committee_scope;
+    const scopeName = scope ? (tracks.find((x) => x.slug === scope)?.name ?? scope) : null;
 
     body = (
       <>
@@ -66,7 +69,7 @@ export function Dashboard({
               {profile.role === "leader"
                 ? t("leaderAccount", {
                     title: profile.title ? t(`titles.${profile.title}`) : t("leader"),
-                  })
+                  }) + (scopeName ? ` · ${t("headOf", { committee: scopeName })}` : "")
                 : t("memberAccount")}
             </p>
           </div>
@@ -87,7 +90,7 @@ export function Dashboard({
             tabs={[
               { key: "members", label: t("tabs.members") },
               { key: "tasks", label: t("tabs.tasks") },
-              { key: "leaders", label: t("tabs.leaders") },
+              ...(scope ? [] : [{ key: "leaders" as const, label: t("tabs.leaders") }]),
               { key: "profile", label: t("tabs.profile") },
             ]}
           >
@@ -95,10 +98,16 @@ export function Dashboard({
               <div className="mb-6">{picker}</div>
             )}
             {leaderTab === "members" &&
-              needsWorkshop(<LeaderMembers key={workshop} workshop={workshop} tracks={tracks} />)}
+              needsWorkshop(
+                <LeaderMembers key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
+              )}
             {leaderTab === "tasks" &&
-              needsWorkshop(<LeaderTasks key={workshop} workshop={workshop} />)}
-            {leaderTab === "leaders" && <LeaderAccess selfId={profile.id} />}
+              needsWorkshop(
+                <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
+              )}
+            {leaderTab === "leaders" && !scope && (
+              <LeaderAccess selfId={profile.id} tracks={tracks} />
+            )}
             {leaderTab === "profile" && profileForm}
           </Tabs>
         ) : (

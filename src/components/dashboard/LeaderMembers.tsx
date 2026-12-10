@@ -7,10 +7,31 @@ import type { Profile, Submission, Task } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Empty, StatusBadge, formatDay, type TrackOption } from "./shared";
 
-type Row = { profile: Profile; done: number; last: string | null; subs: Map<string, Submission> };
+type Row = {
+  profile: Profile;
+  tasks: Task[];
+  done: number;
+  last: string | null;
+  subs: Map<string, Submission>;
+};
 
-/** Every member with their progress in the selected workshop. */
-export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: TrackOption[] }) {
+/** The tasks a member has: the ones for everyone plus the ones for their committee. */
+const tasksFor = (tasks: Task[], track: string | null) =>
+  tasks.filter((x) => !x.track || x.track === track);
+
+/**
+ * Members with their progress in the selected workshop. The database only returns the members a
+ * leader may see, so a committee head gets their own committee only.
+ */
+export function LeaderMembers({
+  workshop,
+  tracks,
+  scope,
+}: {
+  workshop: string;
+  tracks: TrackOption[];
+  scope: string | null;
+}) {
   const t = useTranslations("Dashboard");
   const locale = useLocale();
   const [data, setData] = useState<{
@@ -69,13 +90,16 @@ export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: 
           (p.student_id ?? "").includes(q),
       )
       .map((profile) => {
-        const mine = data.subs.filter((s) => s.member_id === profile.id);
+        const tasks = tasksFor(data.tasks, profile.track);
+        const ids = new Set(tasks.map((x) => x.id));
+        const mine = data.subs.filter((s) => s.member_id === profile.id && ids.has(s.task_id));
         const last = mine.reduce<string | null>(
           (acc, s) => (!acc || s.updated_at > acc ? s.updated_at : acc),
           null,
         );
         return {
           profile,
+          tasks,
           done: mine.filter((s) => s.status === "done").length,
           last,
           subs: new Map(mine.map((s) => [s.task_id, s])),
@@ -87,7 +111,6 @@ export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: 
   if (!data) return <p role="status">{t("loading")}</p>;
 
   const trackName = (slug: string | null) => tracks.find((x) => x.slug === slug)?.name ?? "—";
-  const total = data.tasks.length;
 
   return (
     <div className="space-y-5">
@@ -104,23 +127,25 @@ export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: 
             />
           )}
         </Field>
-        <Field label={t("filterTrack")} className="min-w-56">
-          {({ id }) => (
-            <select
-              id={id}
-              value={track}
-              onChange={(e) => setTrack(e.target.value)}
-              className={inputClass}
-            >
-              <option value="">{t("allTracks")}</option>
-              {tracks.map((tr) => (
-                <option key={tr.slug} value={tr.slug}>
-                  {tr.name}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
+        {!scope && (
+          <Field label={t("filterTrack")} className="min-w-56">
+            {({ id }) => (
+              <select
+                id={id}
+                value={track}
+                onChange={(e) => setTrack(e.target.value)}
+                className={inputClass}
+              >
+                <option value="">{t("allTracks")}</option>
+                {tracks.map((tr) => (
+                  <option key={tr.slug} value={tr.slug}>
+                    {tr.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        )}
       </div>
 
       <p role="status" className="text-sm text-ink/60">
@@ -153,7 +178,7 @@ export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: 
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ profile, done, last, subs }) => {
+              {rows.map(({ profile, tasks, done, last, subs }) => {
                 const expanded = open === profile.id;
                 const detailsId = `member-${profile.id}`;
                 return (
@@ -175,18 +200,18 @@ export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: 
                       </td>
                       <td className="px-4 py-3">{trackName(profile.track)}</td>
                       <td className="px-4 py-3">
-                        {done}/{total}
+                        {done}/{tasks.length}
                       </td>
                       <td className="px-4 py-3 text-ink/70">{formatDay(last, locale) ?? "—"}</td>
                     </tr>
                     {expanded && (
                       <tr id={detailsId} className="bg-ink/[0.03]">
                         <td colSpan={5} className="px-4 py-4">
-                          {total === 0 ? (
+                          {tasks.length === 0 ? (
                             <p className="text-ink/60">{t("noTasksLeader")}</p>
                           ) : (
                             <ul className="space-y-3">
-                              {data.tasks.map((task) => {
+                              {tasks.map((task) => {
                                 const s = subs.get(task.id);
                                 return (
                                   <li
