@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { MIN_PASSWORD, isHorusEmail, normalizeEmail } from "@/lib/accounts";
-import { Field, Notice, SubmitButton, inputClass } from "./Field";
+import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
 import { authRedirect } from "./redirect";
 
@@ -16,6 +16,16 @@ export function SignUpForm({ tracks }: { tracks: Option[] }) {
   const t = useTranslations("Account");
   const locale = useLocale();
   const [errors, setErrors] = useState<Errors>({});
+  // Drop a field's error as soon as it is edited, so a fixed field stops showing it.
+  const clearError = (e: React.FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLInputElement).name as keyof Errors;
+    if (!errors[name]) return;
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  };
   const [formError, setFormError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -78,7 +88,7 @@ export function SignUpForm({ tracks }: { tracks: Option[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} onInput={clearError} noValidate className="space-y-5">
       {formError && <Notice tone="error">{formError}</Notice>}
       <Field label={t("fields.fullName")} error={errors.fullName} required>
         {({ id, describedBy, invalid }) => (
@@ -137,32 +147,28 @@ export function SignUpForm({ tracks }: { tracks: Option[] }) {
         required
       >
         {({ id, describedBy, invalid }) => (
-          <input
+          <PasswordInput
             id={id}
             name="password"
-            type="password"
             autoComplete="new-password"
             minLength={MIN_PASSWORD}
             required
             aria-required="true"
             aria-invalid={invalid}
             aria-describedby={describedBy}
-            className={inputClass}
           />
         )}
       </Field>
       <Field label={t("fields.confirm")} error={errors.confirm} required>
         {({ id, describedBy, invalid }) => (
-          <input
+          <PasswordInput
             id={id}
             name="confirm"
-            type="password"
             autoComplete="new-password"
             required
             aria-required="true"
             aria-invalid={invalid}
             aria-describedby={describedBy}
-            className={inputClass}
           />
         )}
       </Field>
