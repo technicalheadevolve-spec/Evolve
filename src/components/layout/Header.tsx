@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
+import { AccountLink } from "@/components/account/AccountLink";
 
 export function Header() {
   const t = useTranslations("Nav");
@@ -26,7 +27,7 @@ export function Header() {
         {t("skip")}
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2" aria-label={site.fullName}>
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={site.fullName}>
           <Image
             src="/brand/logo-icon-sm.webp"
             alt=""
@@ -48,14 +49,14 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center xl:gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                    "rounded-full px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
                     isActive(item.href) ? "bg-ink text-canvas" : "text-ink/75 hover:text-ink",
                   )}
                 >
@@ -66,10 +67,11 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-2">
           <ThemeToggle />
           <LocaleSwitcher />
-          <Button href="/join" className="px-5 py-2">
+          <AccountLink compact />
+          <Button href="/join" className="px-5 py-2 whitespace-nowrap">
             {t("join")}
           </Button>
         </div>
@@ -114,6 +116,7 @@ export function Header() {
             ))}
             <li className="mt-2 flex items-center justify-between gap-2 border-t border-ink/10 pt-4">
               <LocaleSwitcher />
+              <AccountLink onClick={() => setOpen(false)} />
               <Button href="/join" className="px-5 py-2">
                 {t("join")}
               </Button>

@@ -28,6 +28,7 @@
     ]
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "next": "^16.5.0",

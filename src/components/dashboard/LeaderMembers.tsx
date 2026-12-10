@@ -1,0 +1,230 @@
+"use client";
+
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { getSupabase } from "@/lib/supabase";
+import type { Profile, Submission, Task } from "@/lib/accounts";
+import { Field, Notice, inputClass } from "@/components/account/Field";
+import { Empty, StatusBadge, formatDay, type TrackOption } from "./shared";
+
+type Row = { profile: Profile; done: number; last: string | null; subs: Map<string, Submission> };
+
+/** Every member with their progress in the selected workshop. */
+export function LeaderMembers({ workshop, tracks }: { workshop: string; tracks: TrackOption[] }) {
+  const t = useTranslations("Dashboard");
+  const locale = useLocale();
+  const [data, setData] = useState<{
+    profiles: Profile[];
+    tasks: Task[];
+    subs: Submission[];
+  } | null>(null);
+  const [error, setError] = useState(false);
+  const [query, setQuery] = useState("");
+  const [track, setTrack] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const supabase = getSupabase()!;
+    const [p, tk] = await Promise.all([
+      supabase.from("profiles").select("*").eq("role", "member").order("full_name"),
+      supabase.from("tasks").select("*").eq("event_slug", workshop).order("created_at"),
+    ]);
+    if (p.error || tk.error) {
+      setError(true);
+      return;
+    }
+    const tasks = (tk.data ?? []) as Task[];
+    const s = tasks.length
+      ? await supabase
+          .from("submissions")
+          .select("*")
+          .in(
+            "task_id",
+            tasks.map((x) => x.id),
+          )
+      : { data: [], error: null };
+    if (s.error) {
+      setError(true);
+      return;
+    }
+    setError(false);
+    setData({ profiles: (p.data ?? []) as Profile[], tasks, subs: (s.data ?? []) as Submission[] });
+  }, [workshop]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load();
+  }, [load]);
+
+  const rows = useMemo<Row[]>(() => {
+    if (!data) return [];
+    const q = query.trim().toLowerCase();
+    return data.profiles
+      .filter((p) => !track || p.track === track)
+      .filter(
+        (p) =>
+          !q ||
+          p.full_name.toLowerCase().includes(q) ||
+          p.email.includes(q) ||
+          (p.student_id ?? "").includes(q),
+      )
+      .map((profile) => {
+        const mine = data.subs.filter((s) => s.member_id === profile.id);
+        const last = mine.reduce<string | null>(
+          (acc, s) => (!acc || s.updated_at > acc ? s.updated_at : acc),
+          null,
+        );
+        return {
+          profile,
+          done: mine.filter((s) => s.status === "done").length,
+          last,
+          subs: new Map(mine.map((s) => [s.task_id, s])),
+        };
+      });
+  }, [data, query, track]);
+
+  if (error) return <Notice tone="error">{t("loadFailed")}</Notice>;
+  if (!data) return <p role="status">{t("loading")}</p>;
+
+  const trackName = (slug: string | null) => tracks.find((x) => x.slug === slug)?.name ?? "—";
+  const total = data.tasks.length;
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end gap-4">
+        <Field label={t("search")} className="min-w-56 flex-1">
+          {({ id }) => (
+            <input
+              id={id}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("searchPlaceholder")}
+              className={inputClass}
+            />
+          )}
+        </Field>
+        <Field label={t("filterTrack")} className="min-w-56">
+          {({ id }) => (
+            <select
+              id={id}
+              value={track}
+              onChange={(e) => setTrack(e.target.value)}
+              className={inputClass}
+            >
+              <option value="">{t("allTracks")}</option>
+              {tracks.map((tr) => (
+                <option key={tr.slug} value={tr.slug}>
+                  {tr.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
+      </div>
+
+      <p role="status" className="text-sm text-ink/60">
+        {t("membersCount", { shown: rows.length, total: data.profiles.length })}
+      </p>
+
+      {rows.length === 0 ? (
+        <Empty>{t("noMembers")}</Empty>
+      ) : (
+        <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-surface shadow-sm">
+          <table className="w-full min-w-[40rem] text-start text-sm">
+            <caption className="sr-only">{t("membersTitle")}</caption>
+            <thead className="bg-ink/5 text-xs tracking-wide text-ink/70 uppercase">
+              <tr>
+                <th scope="col" className="px-4 py-3 text-start">
+                  {t("colName")}
+                </th>
+                <th scope="col" className="px-4 py-3 text-start">
+                  {t("studentId")}
+                </th>
+                <th scope="col" className="px-4 py-3 text-start">
+                  {t("colTrack")}
+                </th>
+                <th scope="col" className="px-4 py-3 text-start">
+                  {t("colProgress")}
+                </th>
+                <th scope="col" className="px-4 py-3 text-start">
+                  {t("colLastUpdate")}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ profile, done, last, subs }) => {
+                const expanded = open === profile.id;
+                const detailsId = `member-${profile.id}`;
+                return (
+                  <Fragment key={profile.id}>
+                    <tr className="border-t border-ink/10">
+                      <th scope="row" className="px-4 py-3 text-start font-semibold">
+                        <button
+                          type="button"
+                          aria-expanded={expanded}
+                          aria-controls={detailsId}
+                          onClick={() => setOpen(expanded ? null : profile.id)}
+                          className="text-start underline-offset-4 hover:underline"
+                        >
+                          {profile.full_name || profile.email}
+                        </button>
+                      </th>
+                      <td className="px-4 py-3" dir="ltr">
+                        {profile.student_id ?? "—"}
+                      </td>
+                      <td className="px-4 py-3">{trackName(profile.track)}</td>
+                      <td className="px-4 py-3">
+                        {done}/{total}
+                      </td>
+                      <td className="px-4 py-3 text-ink/70">{formatDay(last, locale) ?? "—"}</td>
+                    </tr>
+                    {expanded && (
+                      <tr id={detailsId} className="bg-ink/[0.03]">
+                        <td colSpan={5} className="px-4 py-4">
+                          {total === 0 ? (
+                            <p className="text-ink/60">{t("noTasksLeader")}</p>
+                          ) : (
+                            <ul className="space-y-3">
+                              {data.tasks.map((task) => {
+                                const s = subs.get(task.id);
+                                return (
+                                  <li
+                                    key={task.id}
+                                    className="flex flex-wrap items-start gap-x-3 gap-y-1"
+                                  >
+                                    <StatusBadge status={s?.status ?? "todo"} />
+                                    <span className="font-medium">{task.title}</span>
+                                    {s?.link && (
+                                      <a
+                                        href={s.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer nofollow"
+                                        className="text-gold-ink underline"
+                                      >
+                                        {t("openLink")}
+                                      </a>
+                                    )}
+                                    {s?.note && (
+                                      <p className="w-full whitespace-pre-line text-ink/70">
+                                        {s.note}
+                                      </p>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

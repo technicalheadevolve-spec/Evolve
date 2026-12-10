@@ -1,0 +1,76 @@
+/**
+ * Account rules shared by the sign-up form and the dashboard.
+ * The database enforces the same rules (supabase/migrations/0001_accounts.sql): keep them in sync.
+ */
+
+export const UNIVERSITY_DOMAIN = "horus.edu.eg";
+
+const horusEmail = /^[a-z0-9._%+-]+@horus\.edu\.eg$/;
+const studentEmail = /^82[0-9]{5,6}@horus\.edu\.eg$/;
+
+export const normalizeEmail = (email: string) => email.trim().toLowerCase();
+
+/** Student address: 82 followed by 5 or 6 digits. */
+export const isStudentEmail = (email: string) => studentEmail.test(normalizeEmail(email));
+
+/**
+ * An address that can sign up: a student address, or a staff-style @horus.edu.eg address
+ * (one with letters, like name@horus.edu.eg). A mistyped student number such as 821234@ is
+ * refused instead of being treated as staff.
+ */
+export const isHorusEmail = (email: string) => {
+  const e = normalizeEmail(email);
+  return isStudentEmail(e) || (horusEmail.test(e) && /[a-z]/.test(e.split("@")[0]));
+};
+
+/**
+ * The account a new sign-up gets. Staff-style addresses are leaders (Supervision, Executive
+ * Board Advisors); students are members unless a leader adds them to the Board list.
+ */
+export const defaultRole = (email: string): Role => (isStudentEmail(email) ? "member" : "leader");
+
+export const studentIdFromEmail = (email: string) =>
+  isStudentEmail(email) ? normalizeEmail(email).split("@")[0] : null;
+
+export const MIN_PASSWORD = 8;
+
+export type Role = "leader" | "member";
+export type LeaderTitle = "supervisor" | "advisor" | "board";
+export type TaskStatus = "todo" | "in_progress" | "done";
+export const taskStatuses: TaskStatus[] = ["todo", "in_progress", "done"];
+export const leaderTitles: LeaderTitle[] = ["supervisor", "advisor", "board"];
+
+export type Profile = {
+  id: string;
+  email: string;
+  full_name: string;
+  student_id: string | null;
+  track: string | null;
+  role: Role;
+  title: LeaderTitle | null;
+  created_at: string;
+};
+
+export type Task = {
+  id: string;
+  event_slug: string;
+  title: string;
+  description: string;
+  due_on: string | null;
+  created_by: string | null;
+  created_at: string;
+};
+
+export type Submission = {
+  task_id: string;
+  member_id: string;
+  status: TaskStatus;
+  link: string | null;
+  note: string | null;
+  updated_at: string;
+};
+
+export type AllowlistEntry = { email: string; title: LeaderTitle; added_at: string };
+
+/** A workshop that tasks can belong to: events of type "workshop" from content/events. */
+export type WorkshopOption = { slug: string; title: string; date: string };
