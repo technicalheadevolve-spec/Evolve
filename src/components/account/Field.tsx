@@ -1,7 +1,9 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { Icon } from "@/components/ui/Icon";
 
 export const inputClass =
   "w-full rounded-xl border border-ink/20 bg-canvas px-4 py-3 text-ink placeholder:text-ink/40 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/40 aria-[invalid=true]:border-accent";
@@ -91,6 +93,27 @@ export function Notice({
       className={cn("rounded-xl border px-4 py-3 text-sm", tones[tone])}
     >
       {children}
+    </div>
+  );
+}
+
+/** A password input with a button that shows or hides what was typed. */
+export function PasswordInput(props: Omit<React.InputHTMLAttributes<HTMLInputElement>, "type">) {
+  const t = useTranslations("Account");
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="relative">
+      <input {...props} type={visible ? "text" : "password"} className={cn(inputClass, "pe-12")} />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        aria-label={t("showPassword")}
+        aria-pressed={visible}
+        aria-controls={props.id}
+        className="absolute inset-y-0 end-0 flex w-12 items-center justify-center rounded-e-xl text-ink/60 hover:text-ink focus-visible:ring-2 focus-visible:ring-secondary/40 focus-visible:outline-none"
+      >
+        <Icon name={visible ? "eye-off" : "eye"} aria-hidden="true" className="size-5" />
+      </button>
     </div>
   );
 }

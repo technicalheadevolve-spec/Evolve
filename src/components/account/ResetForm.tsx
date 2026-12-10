@@ -6,15 +6,27 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { MIN_PASSWORD } from "@/lib/accounts";
 import { useAuth } from "./AuthProvider";
-import { Field, Notice, SubmitButton, inputClass } from "./Field";
+import { Field, Notice, SubmitButton, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
+
+type Errors = { password?: string; confirm?: string };
 
 /** Opened from the password-reset email: Supabase signs the person in from the link. */
 export function ResetForm() {
   const t = useTranslations("Account");
   const router = useRouter();
   const { ready, session } = useAuth();
-  const [errors, setErrors] = useState<{ password?: string; confirm?: string }>({});
+  const [errors, setErrors] = useState<Errors>({});
+  // Drop a field's error as soon as it is edited, so a fixed field stops showing it.
+  const clearError = (e: React.FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLInputElement).name as keyof Errors;
+    if (!errors[name]) return;
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  };
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -66,7 +78,7 @@ export function ResetForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} onInput={clearError} noValidate className="space-y-5">
       {error && <Notice tone="error">{error}</Notice>}
       <Field
         label={t("fields.newPassword")}
@@ -75,31 +87,27 @@ export function ResetForm() {
         required
       >
         {({ id, describedBy, invalid }) => (
-          <input
+          <PasswordInput
             id={id}
             name="password"
-            type="password"
             autoComplete="new-password"
             required
             aria-required="true"
             aria-invalid={invalid}
             aria-describedby={describedBy}
-            className={inputClass}
           />
         )}
       </Field>
       <Field label={t("fields.confirm")} error={errors.confirm} required>
         {({ id, describedBy, invalid }) => (
-          <input
+          <PasswordInput
             id={id}
             name="confirm"
-            type="password"
             autoComplete="new-password"
             required
             aria-required="true"
             aria-invalid={invalid}
             aria-describedby={describedBy}
-            className={inputClass}
           />
         )}
       </Field>

@@ -6,7 +6,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { normalizeEmail } from "@/lib/accounts";
 import { useAuth } from "./AuthProvider";
-import { Field, Notice, SubmitButton, inputClass } from "./Field";
+import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
 
 export function SignInForm() {
@@ -63,15 +63,13 @@ export function SignInForm() {
       </Field>
       <Field label={t("fields.password")} required>
         {({ id, describedBy }) => (
-          <input
+          <PasswordInput
             id={id}
             name="password"
-            type="password"
             autoComplete="current-password"
             required
             aria-required="true"
             aria-describedby={describedBy}
-            className={inputClass}
           />
         )}
       </Field>

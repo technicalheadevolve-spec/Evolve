@@ -7,10 +7,9 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { navItems, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
-import { Button } from "@/components/ui/Button";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
-import { AccountLink } from "@/components/account/AccountLink";
+import { AccountButton } from "@/components/account/AccountButton";
 
 export function Header() {
   const t = useTranslations("Nav");
@@ -70,10 +69,7 @@ export function Header() {
         <div className="hidden items-center gap-1 lg:flex xl:gap-2">
           <ThemeToggle />
           <LocaleSwitcher />
-          <AccountLink compact />
-          <Button href="/join" className="px-5 py-2 whitespace-nowrap">
-            {t("join")}
-          </Button>
+          <AccountButton className="px-5 py-2 whitespace-nowrap" />
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
@@ -116,10 +112,7 @@ export function Header() {
             ))}
             <li className="mt-2 flex items-center justify-between gap-2 border-t border-ink/10 pt-4">
               <LocaleSwitcher />
-              <AccountLink onClick={() => setOpen(false)} />
-              <Button href="/join" className="px-5 py-2">
-                {t("join")}
-              </Button>
+              <AccountButton className="px-5 py-2" onClick={() => setOpen(false)} />
             </li>
           </ul>
         </nav>
