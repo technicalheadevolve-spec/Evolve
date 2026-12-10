@@ -86,6 +86,99 @@
   }
 }
 
+/*
+ * Dropdown menus (<select>) styled like the site's cards: rounded, white/navy surface, gold
+ * hover and a gold check on the chosen option. Uses the customizable select of Chromium-based
+ * browsers (Chrome, Edge, Brave 135+); other browsers keep their own native menu, so every
+ * select stays fully usable, keyboard and screen-reader behaviour included.
+ */
+@supports (appearance: base-select) {
+  @layer base {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    select::picker-icon {
+      color: var(--gold-ink);
+      transition: rotate 0.2s;
+    }
+
+    select:open::picker-icon {
+      rotate: 180deg;
+    }
+
+    ::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.375rem;
+      max-height: 20rem;
+      overflow-y: auto;
+      border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+      border-radius: 1rem;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 18px 40px -12px rgb(13 27 42 / 0.35);
+    }
+
+    select option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: 0.625rem;
+      cursor: pointer;
+    }
+
+    select option:hover,
+    select option:focus-visible {
+      background: color-mix(in oklab, var(--color-secondary) 16%, transparent);
+      outline: none;
+    }
+
+    select option:checked {
+      font-weight: 600;
+      color: var(--gold-ink);
+    }
+
+    /* the check mark sits at the end of the row, in both reading directions */
+    select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--color-secondary);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      ::picker(select) {
+        transition:
+          opacity 0.15s,
+          translate 0.15s,
+          display 0.15s allow-discrete,
+          overlay 0.15s allow-discrete;
+      }
+
+      select:not(:open)::picker(select) {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+
+      @starting-style {
+        select:open::picker(select) {
+          opacity: 0;
+          translate: 0 -0.25rem;
+        }
+      }
+    }
+  }
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
