@@ -54,10 +54,13 @@ export function SubmitButton({
   busy,
   children,
   className,
+  fullWidth = true,
 }: {
   busy?: boolean;
   children: React.ReactNode;
   className?: string;
+  /** stretch across the form (sign-in style); false for a normal-size button */
+  fullWidth?: boolean;
 }) {
   return (
     <button
@@ -65,7 +68,8 @@ export function SubmitButton({
       disabled={busy}
       aria-busy={busy}
       className={cn(
-        "inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:cursor-wait disabled:opacity-70",
+        "inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:cursor-wait disabled:opacity-70",
+        fullWidth && "w-full",
         className,
       )}
     >

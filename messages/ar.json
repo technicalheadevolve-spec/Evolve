@@ -40,7 +40,7 @@
     "stats": {
       "members": "عضو",
       "committees": "لجان",
-      "tracks": "مسارات تقنية",
+      "tracks": "لجان تقنية",
       "openSource": "مفتوح المصدر"
     },
     "pillarsTitle": "ماذا نفعل",
@@ -63,7 +63,7 @@
       }
     },
     "tracksTitle": "لجاننا",
-    "tracksSubtitle": "ثلاثة مسارات تقنية وخمس لجان إبداعية وتنظيمية.",
+    "tracksSubtitle": "أربع لجان تقنية وأربع لجان إبداعية وتنظيمية.",
     "eventsTitle": "الفعاليات القادمة",
     "eventsSubtitle": "ورش عمل ومسابقات CTF وهاكاثونات ولقاءات.",
     "noUpcoming": "لا توجد فعاليات قادمة حالياً. تابعنا على إنستجرام لمعرفة الجديد.",
@@ -241,7 +241,7 @@
       "email": "الإيميل الجامعي",
       "emailHint": "إيميلك على ‎@horus.edu.eg، مثل 8212345@horus.edu.eg.",
       "track": "اللجنة",
-      "trackHint": "اختياري، وتقدر تغيّره بعدين.",
+      "trackHint": "اختياري. بعد ما تختار، تغييرها محتاج موافقة مسؤول اللجنة الجديدة.",
       "trackNone": "لم تُحدَّد بعد",
       "password": "كلمة المرور",
       "passwordHint": "{min} أحرف على الأقل.",
@@ -307,7 +307,8 @@
       "tasks": "المهام",
       "leaders": "القيادة",
       "profile": "ملفي",
-      "myTasks": "مهامي"
+      "myTasks": "مهامي",
+      "requests": "الطلبات"
     },
     "workshop": "الورشة",
     "noWorkshops": "لا توجد ورش حتى الآن.",
@@ -376,7 +377,8 @@
       "supervisor": "الإشراف",
       "advisor": "مستشار المجلس التنفيذي",
       "board": "البورد",
-      "none": "بدون دور"
+      "none": "بدون دور",
+      "head_of_tech": "رئيس التكنولوجيا"
     },
     "errors": {
       "link": "اكتب رابط كامل يبدأ بـ https://",
@@ -400,6 +402,34 @@
     "myTasksText": "حدّث حالة كل مهمة أول بأول وشارك لينك شغلك.",
     "membersText": "افتح أي اسم عشان تشوف كل مهمة واللينك والملاحظة.",
     "leadersText": "مين بيقود EVOLVE على لوحة التحكم، وكل واحد بيشوف أنهي لجان.",
-    "progressOf": "إنجاز {name}"
+    "progressOf": "إنجاز {name}",
+    "committee": "اللجنة",
+    "chooseOnce": "تقدر تختار لجنتك مرة واحدة. بعد كده، التغيير محتاج موافقة مسؤول اللجنة اللي عايز تنضملها.",
+    "changeTitle": "تغيير اللجنة",
+    "changeText": "طلبك هيروح لمسؤول اللجنة اللي عايز تنضملها.",
+    "moveTo": "انقلني إلى",
+    "reason": "ليه؟ (اختياري)",
+    "sendRequest": "ابعت الطلب",
+    "requestSent": "الطلب اتبعت. هتلاقي الرد هنا.",
+    "requestPending": "مستني الموافقة: النقل إلى {committee}.",
+    "cancelRequest": "إلغاء الطلب",
+    "requestCancelled": "الطلب اتلغى.",
+    "requestApproved": "تمت الموافقة على نقلك إلى {committee}.",
+    "requestRejected": "طلب نقلك إلى {committee} اترفض.",
+    "requestsTitle": "طلبات تغيير اللجنة",
+    "requestsText": "أعضاء عايزين ينضموا للجنتك. الموافقة بتنقلهم على طول.",
+    "noRequests": "مفيش طلبات مفتوحة.",
+    "fromTo": "{from} ← {to}",
+    "noCommittee": "من غير لجنة",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "approveFor": "الموافقة على {name}",
+    "rejectFor": "رفض {name}",
+    "approved": "تمت الموافقة. {name} بقى في {committee}.",
+    "rejected": "الطلب اترفض.",
+    "leavingNote": "خارج من لجنتك: مسؤول {committee} هو اللي بيقرر.",
+    "history": "اتقرر",
+    "statusApproved": "اتقبل",
+    "statusRejected": "اترفض"
   }
 }

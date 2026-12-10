@@ -75,8 +75,8 @@
       "ar": "التكنولوجيا والبرمجيات"
     },
     "summary": {
-      "en": "Web, mobile, game development, data analysis and robotics: building real products together.",
-      "ar": "الويب والموبايل وتطوير الألعاب وتحليل البيانات والروبوتات: نبني منتجات حقيقية معاً."
+      "en": "Web, mobile, data analysis and robotics: building real products together.",
+      "ar": "الويب والموبايل وتحليل البيانات والروبوتات: نبني منتجات حقيقية معاً."
     },
     "topics": [
       {
@@ -88,10 +88,6 @@
         "ar": "تطوير تطبيقات الموبايل"
       },
       {
-        "en": "Game Development (Godot)",
-        "ar": "تطوير الألعاب (Godot)"
-      },
-      {
         "en": "Data Analysis",
         "ar": "تحليل البيانات"
       },
@@ -100,7 +96,40 @@
         "ar": "الروبوتات"
       }
     ],
-    "tools": ["JavaScript", "React", "Flutter", "Git", "SQL", "Godot"]
+    "tools": ["JavaScript", "React", "Flutter", "Git", "SQL"]
+  },
+  {
+    "slug": "game-dev",
+    "code": "TRK-04",
+    "group": "technical",
+    "icon": "play",
+    "name": {
+      "en": "Game Development",
+      "ar": "تطوير الألعاب"
+    },
+    "summary": {
+      "en": "Designing and building games with Godot, from the first moving sprite to a published game.",
+      "ar": "تصميم الألعاب وبناؤها باستخدام Godot، من أول شخصية بتتحرك لحد لعبة منشورة."
+    },
+    "topics": [
+      {
+        "en": "Game Design",
+        "ar": "تصميم الألعاب"
+      },
+      {
+        "en": "Godot & GDScript",
+        "ar": "Godot وGDScript"
+      },
+      {
+        "en": "2D & Pixel Art",
+        "ar": "الرسوم ثنائية الأبعاد والبكسل آرت"
+      },
+      {
+        "en": "Publishing on itch.io",
+        "ar": "النشر على itch.io"
+      }
+    ],
+    "tools": ["Godot", "GDScript", "Aseprite", "Git"]
   },
   {
     "slug": "hr",
@@ -195,12 +224,12 @@
     "group": "non-technical",
     "icon": "camera",
     "name": {
-      "en": "Media",
-      "ar": "الميديا"
+      "en": "Media & Content",
+      "ar": "الميديا وصناعة المحتوى"
     },
     "summary": {
-      "en": "Design, photography and video that tell the EVOLVE story.",
-      "ar": "التصميم والتصوير والفيديو التي تحكي قصة EVOLVE."
+      "en": "Design, photography, video and writing that tell the EVOLVE story, on social media and beyond.",
+      "ar": "التصميم والتصوير والفيديو والكتابة اللي بتحكي قصة EVOLVE، على السوشيال ميديا وبرّه."
     },
     "topics": [
       {
@@ -214,24 +243,7 @@
       {
         "en": "Video Editing",
         "ar": "مونتاج الفيديو"
-      }
-    ],
-    "tools": ["Figma", "Photoshop", "Premiere Pro"]
-  },
-  {
-    "slug": "content",
-    "code": "SEC-05",
-    "group": "non-technical",
-    "icon": "pen",
-    "name": {
-      "en": "Content Creation",
-      "ar": "صناعة المحتوى"
-    },
-    "summary": {
-      "en": "Articles, posts and educational content for our community and beyond.",
-      "ar": "المقالات والمنشورات والمحتوى التعليمي لمجتمعنا وما بعده."
-    },
-    "topics": [
+      },
       {
         "en": "Copywriting",
         "ar": "كتابة المحتوى"
@@ -245,6 +257,6 @@
         "ar": "الكتابة التقنية"
       }
     ],
-    "tools": []
+    "tools": ["Figma", "Photoshop", "Premiere Pro"]
   }
 ]

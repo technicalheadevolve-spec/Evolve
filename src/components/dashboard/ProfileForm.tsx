@@ -4,8 +4,10 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { getSupabase } from "@/lib/supabase";
 import type { Profile } from "@/lib/accounts";
+import { Icon } from "@/components/ui/Icon";
 import { Field, Notice, SubmitButton, inputClass } from "@/components/account/Field";
 import { Avatar, PanelHeading, type TrackOption } from "./shared";
+import { CommitteeRequest } from "./CommitteeRequest";
 
 export function ProfileForm({
   profile,
@@ -26,7 +28,8 @@ export function ProfileForm({
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const fullName = String(form.get("fullName") ?? "").trim();
-    const track = String(form.get("track") ?? "") || null;
+    // the committee is chosen once here; after that it changes only through a request
+    const track = profile.track ? undefined : String(form.get("track") ?? "") || null;
     if (fullName.length < 3) {
       setNameError(ta("errors.fullName"));
       return;
@@ -35,7 +38,7 @@ export function ProfileForm({
     setBusy(true);
     const { error } = await getSupabase()!
       .from("profiles")
-      .update({ full_name: fullName, track })
+      .update(track === undefined ? { full_name: fullName } : { full_name: fullName, track })
       .eq("id", profile.id);
     setBusy(false);
     if (error) {
@@ -68,52 +71,68 @@ export function ProfileForm({
           )}
         </dl>
       </div>
-      <form
-        onSubmit={onSubmit}
-        noValidate
-        aria-labelledby="profile-title"
-        className="space-y-5 rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm sm:p-8"
-      >
-        <PanelHeading id="profile-title" title={t("tabs.profile")} />
-        {status && <Notice tone={status.tone}>{status.text}</Notice>}
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label={ta("fields.fullName")} error={nameError} required>
-            {({ id, describedBy, invalid }) => (
-              <input
-                id={id}
-                name="fullName"
-                defaultValue={profile.full_name}
-                autoComplete="name"
-                required
-                aria-required="true"
-                aria-invalid={invalid}
-                aria-describedby={describedBy}
-                className={inputClass}
-              />
+      <div className="space-y-6">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          aria-labelledby="profile-title"
+          className="space-y-5 rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm sm:p-8"
+        >
+          <PanelHeading id="profile-title" title={t("tabs.profile")} />
+          {status && <Notice tone={status.tone}>{status.text}</Notice>}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label={ta("fields.fullName")} error={nameError} required>
+              {({ id, describedBy, invalid }) => (
+                <input
+                  id={id}
+                  name="fullName"
+                  defaultValue={profile.full_name}
+                  autoComplete="name"
+                  required
+                  aria-required="true"
+                  aria-invalid={invalid}
+                  aria-describedby={describedBy}
+                  className={inputClass}
+                />
+              )}
+            </Field>
+            {profile.track ? (
+              <div>
+                <p className="mb-1.5 text-sm font-semibold">{t("committee")}</p>
+                <p className="flex items-center gap-2 rounded-xl border border-ink/10 bg-ink/[0.03] px-4 py-3 font-medium">
+                  <Icon name="shield" className="size-4 text-gold-ink" />
+                  {tracks.find((x) => x.slug === profile.track)?.name ?? profile.track}
+                </p>
+              </div>
+            ) : (
+              <Field label={ta("fields.track")} hint={t("chooseOnce")}>
+                {({ id, describedBy }) => (
+                  <select
+                    id={id}
+                    name="track"
+                    defaultValue=""
+                    aria-describedby={describedBy}
+                    className={inputClass}
+                  >
+                    <option value="">{ta("fields.trackNone")}</option>
+                    {tracks.map((tr) => (
+                      <option key={tr.slug} value={tr.slug}>
+                        {tr.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
             )}
-          </Field>
-          <Field label={ta("fields.track")}>
-            {({ id }) => (
-              <select
-                id={id}
-                name="track"
-                defaultValue={profile.track ?? ""}
-                className={inputClass}
-              >
-                <option value="">{ta("fields.trackNone")}</option>
-                {tracks.map((tr) => (
-                  <option key={tr.slug} value={tr.slug}>
-                    {tr.name}
-                  </option>
-                ))}
-              </select>
-            )}
-          </Field>
-        </div>
-        <SubmitButton busy={busy} className="w-auto">
-          {busy ? ta("working") : t("save")}
-        </SubmitButton>
-      </form>
+          </div>
+          <SubmitButton busy={busy} fullWidth={false}>
+            {busy ? ta("working") : t("save")}
+          </SubmitButton>
+        </form>
+        {profile.track && (
+          <CommitteeRequest profile={profile} tracks={tracks} onChanged={onSaved} />
+        )}
+      </div>
     </div>
   );
 }
