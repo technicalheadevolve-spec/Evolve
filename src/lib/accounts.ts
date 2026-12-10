@@ -48,6 +48,8 @@ export type Profile = {
   track: string | null;
   role: Role;
   title: LeaderTitle | null;
+  /** For a leader: the one committee they lead, or null for every committee. */
+  committee_scope: string | null;
   created_at: string;
 };
 
@@ -57,6 +59,8 @@ export type Task = {
   title: string;
   description: string;
   due_on: string | null;
+  /** The committee the task is for, or null for everyone in the workshop. */
+  track: string | null;
   created_by: string | null;
   created_at: string;
 };
@@ -70,7 +74,12 @@ export type Submission = {
   updated_at: string;
 };
 
-export type AllowlistEntry = { email: string; title: LeaderTitle; added_at: string };
+export type AllowlistEntry = {
+  email: string;
+  title: LeaderTitle;
+  committee_scope: string | null;
+  added_at: string;
+};
 
 /** A workshop that tasks can belong to: events of type "workshop" from content/events. */
 export type WorkshopOption = { slug: string; title: string; date: string };

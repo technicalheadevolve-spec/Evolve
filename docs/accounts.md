@@ -5,7 +5,8 @@ the Board) create tasks and follow every member's progress.
 
 The website is static files on GitHub Pages, so accounts live in [Supabase](https://supabase.com)
 (free tier). The browser talks to Supabase directly; **all security is in the database**
-(Row Level Security), in [`supabase/migrations/0001_accounts.sql`](../supabase/migrations/0001_accounts.sql).
+(Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`
+and `0002_committee_scope.sql`, run in that order.
 
 ## Who gets which account
 
@@ -19,18 +20,28 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 Leaders manage the Board list from **Dashboard → Leaders**. Adding an email works before or after
 that person signs up; removing a student email turns the account back into a member.
 
+Each Board entry also has a **committee access**:
+
+- **All committees** (the default): the Head of Technology and the rest of the leadership.
+  Supervision and advisors (staff emails) always have this.
+- **One committee**: a committee head. Change it at any time from the Board list.
+
 What each account can see:
 
-- **Members**: their own profile, the workshop tasks, and only their own progress.
-- **Leaders**: everything above plus every member's profile and progress, task editing, and the
-  Board list.
+- **Members**: their own profile, the workshop tasks for everyone and for their committee, and
+  only their own progress.
+- **Committee heads**: the members of their committee and their progress. They add, edit and
+  delete tasks for their committee only, and see the tasks for everyone without editing them.
+- **Leaders of all committees**: every member and their progress, every task, the Board list and
+  roles.
 
 ## Set it up (once)
 
 1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
-   `supabase/migrations/0001_accounts.sql` and click **Run**. (With the Supabase CLI:
+   `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
+   `0002_committee_scope.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -70,8 +81,11 @@ Tasks belong to a workshop: any event in `content/events/` with `type: "workshop
 file first, then leaders pick it in the dashboard and add tasks. Members mark each task
 _To do_ / _In progress_ / _Done_ and can attach a link (GitHub, Drive, itch.io) and a note.
 
+A task is for **everyone in the workshop** or for **one committee**; members see only the tasks
+for them, and a member's progress counts only those tasks.
+
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0002_attendance.sql`, run it the same way, and update the types in
+`supabase/migrations/0003_attendance.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

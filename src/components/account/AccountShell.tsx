@@ -3,8 +3,12 @@
 import { useTranslations } from "next-intl";
 import { accountsEnabled } from "@/lib/supabase";
 import { Notice } from "./Field";
+import { PageHeader } from "@/components/ui/PageHeader";
 
-/** Centered card for the sign-in / sign-up forms; explains when accounts are not set up yet. */
+/**
+ * The site's navy banner with the form in a card under it; explains when accounts are not set
+ * up yet.
+ */
 export function AccountShell({
   title,
   intro,
@@ -16,16 +20,15 @@ export function AccountShell({
 }) {
   const t = useTranslations("Account");
   return (
-    <section className="py-16">
-      <div className="container-page max-w-md">
-        <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-extrabold">{title}</h1>
-          {intro && <p className="mt-2 text-ink/70">{intro}</p>}
-          <div className="mt-6">
+    <>
+      <PageHeader title={title} subtitle={intro} />
+      <section className="pb-16">
+        <div className="container-page max-w-lg">
+          <div className="relative z-10 -mt-8 rounded-2xl border border-t-4 border-ink/10 border-t-secondary bg-surface p-6 shadow-lg sm:p-8">
             {accountsEnabled ? children : <Notice tone="info">{t("notConfigured")}</Notice>}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

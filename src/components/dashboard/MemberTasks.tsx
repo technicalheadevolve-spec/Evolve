@@ -5,7 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { getSupabase } from "@/lib/supabase";
 import { taskStatuses, type Submission, type Task, type TaskStatus } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
-import { Empty, ProgressBar, formatDay } from "./shared";
+import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/utils";
+import { Empty, PanelHeading, ProgressBar, StatTiles, formatDay, statusEdge } from "./shared";
 
 /** A member's own tasks for one workshop, with status, link and note per task. */
 export function MemberTasks({ workshop, userId }: { workshop: string; userId: string }) {
@@ -43,29 +45,44 @@ export function MemberTasks({ workshop, userId }: { workshop: string; userId: st
 
   if (error) return <Notice tone="error">{t("loadFailed")}</Notice>;
   if (!tasks) return <p role="status">{t("loading")}</p>;
-  if (tasks.length === 0) return <Empty>{t("noTasksMember")}</Empty>;
+  if (tasks.length === 0) return <Empty icon="form">{t("noTasksMember")}</Empty>;
 
-  const done = tasks.filter((task) => subs[task.id]?.status === "done").length;
+  const count = (s: TaskStatus) =>
+    tasks.filter((task) => (subs[task.id]?.status ?? "todo") === s).length;
+  const done = count("done");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
+      <StatTiles
+        stats={[
+          { label: t("status.done"), value: String(done) },
+          { label: t("status.in_progress"), value: String(count("in_progress")) },
+          { label: t("status.todo"), value: String(count("todo")) },
+          { label: t("statComplete"), value: `${Math.round((done / tasks.length) * 100)}%` },
+        ]}
+      />
       <ProgressBar done={done} total={tasks.length} label={t("yourProgress")} />
-      <ul className="space-y-4">
-        {tasks.map((task) => (
-          <li key={task.id}>
-            <TaskCard task={task} submission={subs[task.id]} onSaved={load} />
-          </li>
-        ))}
-      </ul>
+      <section aria-labelledby="my-tasks-title">
+        <PanelHeading id="my-tasks-title" title={t("myTasksTitle")} subtitle={t("myTasksText")} />
+        <ol className="space-y-5">
+          {tasks.map((task, i) => (
+            <li key={task.id}>
+              <TaskCard index={i + 1} task={task} submission={subs[task.id]} onSaved={load} />
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }
 
 function TaskCard({
+  index,
   task,
   submission,
   onSaved,
 }: {
+  index: number;
   task: Task;
   submission?: Submission;
   onSaved: () => Promise<void>;
@@ -108,14 +125,30 @@ function TaskCard({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="space-y-4 rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm"
+      className={cn(
+        "space-y-5 rounded-2xl border border-s-4 border-ink/10 bg-surface p-5 shadow-sm transition hover:shadow-md sm:p-6",
+        statusEdge[submission?.status ?? "todo"],
+      )}
       aria-labelledby={`task-${task.id}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 id={`task-${task.id}`} className="text-lg font-bold">
-          {task.title}
-        </h3>
-        {due && <span className="text-sm text-ink/60">{t("due", { date: due })}</span>}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-band font-display text-sm font-extrabold text-secondary"
+          >
+            {index}
+          </span>
+          <h3 id={`task-${task.id}`} className="pt-1 text-lg font-bold">
+            {task.title}
+          </h3>
+        </div>
+        {due && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/5 px-3 py-1 text-xs font-semibold text-ink/70">
+            <Icon name="calendar" className="size-3.5" />
+            {t("due", { date: due })}
+          </span>
+        )}
       </div>
       {task.description && <p className="whitespace-pre-line text-ink/75">{task.description}</p>}
 
@@ -125,7 +158,7 @@ function TaskCard({
           {taskStatuses.map((s) => (
             <label
               key={s}
-              className="cursor-pointer rounded-full border border-ink/20 px-4 py-1.5 text-sm has-checked:border-secondary has-checked:bg-secondary/15 has-checked:font-semibold has-focus-visible:ring-2 has-focus-visible:ring-secondary"
+              className="cursor-pointer rounded-full border border-ink/20 px-4 py-1.5 text-sm transition-colors hover:border-secondary has-checked:border-secondary has-checked:bg-secondary has-checked:font-semibold has-checked:text-primary has-focus-visible:ring-2 has-focus-visible:ring-secondary"
             >
               <input
                 type="radio"
@@ -176,7 +209,7 @@ function TaskCard({
           type="submit"
           disabled={busy}
           aria-busy={busy}
-          className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-canvas hover:bg-ink/85 disabled:opacity-70"
+          className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink/85 disabled:opacity-70"
         >
           {busy ? t("saving") : t("save")}
         </button>

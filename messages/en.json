@@ -382,6 +382,24 @@
       "link": "Enter a full link starting with https://",
       "title": "Enter a title (at least 3 characters).",
       "email": "Enter a @horus.edu.eg email."
-    }
+    },
+    "headOf": "Head of {committee}",
+    "scopeLabel": "Committee access",
+    "scopeHint": "Pick a committee for a committee head: they will see only that committee. “All committees” is for the Head of Technology, the leadership, advisors and supervision.",
+    "scopeFor": "Committee access of {email}",
+    "taskFor": "For",
+    "everyone": "Everyone in the workshop",
+    "taskForScoped": "Tasks you add are for {committee} only.",
+    "leadershipTask": "Set by the leadership",
+    "statComplete": "Complete",
+    "statMembers": "Members",
+    "statTasks": "Tasks",
+    "statAverage": "Average progress",
+    "statFinished": "Finished all tasks",
+    "myTasksTitle": "My workshop tasks",
+    "myTasksText": "Update each task as you go and share a link to your work.",
+    "membersText": "Open a name to see each task, link and note.",
+    "leadersText": "Who leads EVOLVE on the dashboard, and which committees they see.",
+    "progressOf": "Progress of {name}"
   }
 }
