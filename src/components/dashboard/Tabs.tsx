@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { Icon } from "@/components/ui/Icon";
 
 /**
  * Accessible tabs (WAI-ARIA tabs pattern): arrow keys move between tabs following the reading
@@ -15,7 +16,7 @@ export function Tabs<K extends string>({
   children,
 }: {
   label: string;
-  tabs: { key: K; label: string }[];
+  tabs: { key: K; label: string; icon?: string }[];
   selected: K;
   onSelect: (key: K) => void;
   children: React.ReactNode;
@@ -48,7 +49,7 @@ export function Tabs<K extends string>({
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="flex flex-wrap gap-2 border-b border-ink/10 pb-3"
+        className="relative z-10 -mt-7 inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface p-1.5 shadow-lg ring-1 ring-ink/10 sm:rounded-full"
       >
         {tabs.map((tab, i) => (
           <button
@@ -64,12 +65,13 @@ export function Tabs<K extends string>({
             tabIndex={tab.key === selected ? 0 : -1}
             onClick={() => onSelect(tab.key)}
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+              "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none",
               tab.key === selected
-                ? "bg-ink text-canvas"
+                ? "bg-secondary text-primary shadow-sm"
                 : "text-ink/70 hover:bg-ink/5 hover:text-ink",
             )}
           >
+            {tab.icon && <Icon name={tab.icon} className="size-4" />}
             {tab.label}
           </button>
         ))}
@@ -79,7 +81,7 @@ export function Tabs<K extends string>({
         id={`${base}-panel`}
         aria-labelledby={`${base}-tab-${selected}`}
         tabIndex={0}
-        className="pt-6 focus:outline-none"
+        className="pt-10 focus:outline-none"
       >
         {children}
       </div>

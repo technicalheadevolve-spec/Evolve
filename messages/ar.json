@@ -390,6 +390,16 @@
     "taskFor": "لمين",
     "everyone": "كل المشاركين في الورشة",
     "taskForScoped": "المهام اللي بتضيفها هتبقى للجنة {committee} بس.",
-    "leadershipTask": "من القيادة"
+    "leadershipTask": "من القيادة",
+    "statComplete": "نسبة الإنجاز",
+    "statMembers": "الأعضاء",
+    "statTasks": "المهام",
+    "statAverage": "متوسط الإنجاز",
+    "statFinished": "خلّصوا كل المهام",
+    "myTasksTitle": "مهامي في الورشة",
+    "myTasksText": "حدّث حالة كل مهمة أول بأول وشارك لينك شغلك.",
+    "membersText": "افتح أي اسم عشان تشوف كل مهمة واللينك والملاحظة.",
+    "leadersText": "مين بيقود EVOLVE على لوحة التحكم، وكل واحد بيشوف أنهي لجان.",
+    "progressOf": "إنجاز {name}"
   }
 }

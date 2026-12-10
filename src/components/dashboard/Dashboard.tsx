@@ -8,7 +8,9 @@ import type { WorkshopOption } from "@/lib/accounts";
 import { useAuth } from "@/components/account/AuthProvider";
 import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
-import { Empty, WorkshopPicker, type TrackOption } from "./shared";
+import { Avatar, Empty, WorkshopPicker, type TrackOption } from "./shared";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Icon } from "@/components/ui/Icon";
 import { ProfileForm } from "./ProfileForm";
 import { MemberTasks } from "./MemberTasks";
 import { LeaderTasks } from "./LeaderTasks";
@@ -42,105 +44,123 @@ export function Dashboard({
     router.replace("/account/signin");
   }
 
-  let body: React.ReactNode;
-  if (!accountsEnabled) body = <Notice tone="info">{ta("notConfigured")}</Notice>;
-  else if (!ready || !session) body = <p role="status">{ta("loading")}</p>;
-  else if (!profile) body = <Notice tone="error">{t("noProfile")}</Notice>;
-  else {
-    const picker =
-      workshops.length > 0 ? (
-        <WorkshopPicker workshops={workshops} value={workshop} onChange={setWorkshop} />
-      ) : null;
-    const needsWorkshop = (node: React.ReactNode) =>
-      workshop ? node : <Empty>{t("noWorkshops")}</Empty>;
-    const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
-    // A committee head leads one committee; everyone else with a leader account leads them all.
-    const scope = profile.committee_scope;
-    const scopeName = scope ? (tracks.find((x) => x.slug === scope)?.name ?? scope) : null;
+  // Before the profile is known, show the plain banner and a message under it.
+  let notice: React.ReactNode = null;
+  if (!accountsEnabled) notice = <Notice tone="info">{ta("notConfigured")}</Notice>;
+  else if (!ready || !session) notice = <p role="status">{ta("loading")}</p>;
+  else if (!profile) notice = <Notice tone="error">{t("noProfile")}</Notice>;
 
-    body = (
+  if (notice || !profile) {
+    return (
       <>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-2xl font-extrabold">
-              {t("hello", { name: profile.full_name || profile.email })}
-            </p>
-            <p className="mt-1 text-sm text-ink/70">
-              {profile.role === "leader"
-                ? t("leaderAccount", {
-                    title: profile.title ? t(`titles.${profile.title}`) : t("leader"),
-                  }) + (scopeName ? ` · ${t("headOf", { committee: scopeName })}` : "")
-                : t("memberAccount")}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={signOut}
-            className="rounded-full border-2 border-ink px-5 py-2 text-sm font-semibold hover:bg-ink hover:text-canvas"
-          >
-            {t("signOut")}
-          </button>
-        </div>
-
-        {profile.role === "leader" ? (
-          <Tabs
-            label={t("sections")}
-            selected={leaderTab}
-            onSelect={setLeaderTab}
-            tabs={[
-              { key: "members", label: t("tabs.members") },
-              { key: "tasks", label: t("tabs.tasks") },
-              ...(scope ? [] : [{ key: "leaders" as const, label: t("tabs.leaders") }]),
-              { key: "profile", label: t("tabs.profile") },
-            ]}
-          >
-            {(leaderTab === "members" || leaderTab === "tasks") && (
-              <div className="mb-6">{picker}</div>
-            )}
-            {leaderTab === "members" &&
-              needsWorkshop(
-                <LeaderMembers key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
-              )}
-            {leaderTab === "tasks" &&
-              needsWorkshop(
-                <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
-              )}
-            {leaderTab === "leaders" && !scope && (
-              <LeaderAccess selfId={profile.id} tracks={tracks} />
-            )}
-            {leaderTab === "profile" && profileForm}
-          </Tabs>
-        ) : (
-          <Tabs
-            label={t("sections")}
-            selected={memberTab}
-            onSelect={setMemberTab}
-            tabs={[
-              { key: "tasks", label: t("tabs.myTasks") },
-              { key: "profile", label: t("tabs.profile") },
-            ]}
-          >
-            {memberTab === "tasks" && (
-              <>
-                <div className="mb-6">{picker}</div>
-                {needsWorkshop(
-                  <MemberTasks key={workshop} workshop={workshop} userId={profile.id} />,
-                )}
-              </>
-            )}
-            {memberTab === "profile" && profileForm}
-          </Tabs>
-        )}
+        <PageHeader title={t("title")} />
+        <section className="py-12">
+          <div className="container-page">{notice}</div>
+        </section>
       </>
     );
   }
 
-  return (
-    <section className="py-12">
-      <div className="container-page">
-        <h1 className="sr-only">{t("title")}</h1>
-        {body}
+  const picker =
+    workshops.length > 0 ? (
+      <div className="mb-8">
+        <WorkshopPicker workshops={workshops} value={workshop} onChange={setWorkshop} />
       </div>
-    </section>
+    ) : null;
+  const needsWorkshop = (node: React.ReactNode) =>
+    workshop ? node : <Empty icon="calendar">{t("noWorkshops")}</Empty>;
+  const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
+  // A committee head leads one committee; everyone else with a leader account leads them all.
+  const scope = profile.committee_scope;
+  const scopeName = scope ? (tracks.find((x) => x.slug === scope)?.name ?? scope) : null;
+  const trackName = tracks.find((x) => x.slug === profile.track)?.name;
+  const name = profile.full_name || profile.email;
+  const accountLabel =
+    profile.role === "leader"
+      ? t("leaderAccount", {
+          title: profile.title ? t(`titles.${profile.title}`) : t("leader"),
+        }) + (scopeName ? ` · ${t("headOf", { committee: scopeName })}` : "")
+      : t("memberAccount");
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={accountLabel}
+        title={t("hello", { name })}
+        // the email is wrapped in a left-to-right isolate so Arabic pages keep it readable
+        subtitle={[`\u2066${profile.email}\u2069`, trackName].filter(Boolean).join(" · ")}
+      >
+        <div className="flex items-center gap-4">
+          <Avatar name={name} className="size-14 text-lg ring-4 ring-white/10" />
+          <button
+            type="button"
+            onClick={signOut}
+            className="inline-flex items-center gap-2 rounded-full border-2 border-white/80 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-primary"
+          >
+            <Icon name="logout" className="size-4 rtl:-scale-x-100" />
+            {t("signOut")}
+          </button>
+        </div>
+      </PageHeader>
+
+      <section className="pb-16">
+        <div className="container-page">
+          {profile.role === "leader" ? (
+            <Tabs
+              label={t("sections")}
+              selected={leaderTab}
+              onSelect={setLeaderTab}
+              tabs={[
+                { key: "members", label: t("tabs.members"), icon: "users" },
+                { key: "tasks", label: t("tabs.tasks"), icon: "form" },
+                ...(scope
+                  ? []
+                  : [{ key: "leaders" as const, label: t("tabs.leaders"), icon: "shield" }]),
+                { key: "profile", label: t("tabs.profile"), icon: "user" },
+              ]}
+            >
+              {(leaderTab === "members" || leaderTab === "tasks") && picker}
+              {leaderTab === "members" &&
+                needsWorkshop(
+                  <LeaderMembers
+                    key={workshop}
+                    workshop={workshop}
+                    tracks={tracks}
+                    scope={scope}
+                  />,
+                )}
+              {leaderTab === "tasks" &&
+                needsWorkshop(
+                  <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
+                )}
+              {leaderTab === "leaders" && !scope && (
+                <LeaderAccess selfId={profile.id} tracks={tracks} />
+              )}
+              {leaderTab === "profile" && profileForm}
+            </Tabs>
+          ) : (
+            <Tabs
+              label={t("sections")}
+              selected={memberTab}
+              onSelect={setMemberTab}
+              tabs={[
+                { key: "tasks", label: t("tabs.myTasks"), icon: "form" },
+                { key: "profile", label: t("tabs.profile"), icon: "user" },
+              ]}
+            >
+              {memberTab === "tasks" && (
+                <>
+                  {picker}
+                  {needsWorkshop(
+                    <MemberTasks key={workshop} workshop={workshop} userId={profile.id} />,
+                  )}
+                </>
+              )}
+              {memberTab === "profile" && profileForm}
+            </Tabs>
+          )}
+        </div>
+      </section>
+    </>
   );
 }

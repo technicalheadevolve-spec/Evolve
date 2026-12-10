@@ -390,6 +390,16 @@
     "taskFor": "For",
     "everyone": "Everyone in the workshop",
     "taskForScoped": "Tasks you add are for {committee} only.",
-    "leadershipTask": "Set by the leadership"
+    "leadershipTask": "Set by the leadership",
+    "statComplete": "Complete",
+    "statMembers": "Members",
+    "statTasks": "Tasks",
+    "statAverage": "Average progress",
+    "statFinished": "Finished all tasks",
+    "myTasksTitle": "My workshop tasks",
+    "myTasksText": "Update each task as you go and share a link to your work.",
+    "membersText": "Open a name to see each task, link and note.",
+    "leadersText": "Who leads EVOLVE on the dashboard, and which committees they see.",
+    "progressOf": "Progress of {name}"
   }
 }

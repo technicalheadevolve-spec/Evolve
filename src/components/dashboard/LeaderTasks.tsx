@@ -5,7 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { getSupabase } from "@/lib/supabase";
 import type { Task } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
-import { Empty, formatDay, type TrackOption } from "./shared";
+import { Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
+import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
 
 /**
  * Leaders create, edit and delete the tasks of a workshop. A committee head sees the tasks for
@@ -58,9 +60,7 @@ export function LeaderTasks({
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
       <section aria-labelledby="task-list-title">
-        <h2 id="task-list-title" className="mb-4 text-xl font-bold">
-          {t("tasksTitle")}
-        </h2>
+        <PanelHeading id="task-list-title" title={t("tasksTitle")} />
         {message && (
           <div className="mb-4">
             <Notice tone={message.tone}>{message.text}</Notice>
@@ -69,25 +69,28 @@ export function LeaderTasks({
         {!tasks ? (
           <p role="status">{t("loading")}</p>
         ) : tasks.length === 0 ? (
-          <Empty>{t("noTasksLeader")}</Empty>
+          <Empty icon="form">{t("noTasksLeader")}</Empty>
         ) : (
           <ul className="space-y-3">
             {tasks.map((task) => (
               <li
                 key={task.id}
-                className="rounded-2xl border border-ink/10 bg-surface p-4 shadow-sm"
+                className="rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm transition hover:shadow-md"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="font-bold">{task.title}</h3>
-                    <p className="text-sm text-ink/60">
-                      {t("taskFor")}: {task.track ? trackName(task.track) : t("everyone")}
-                    </p>
-                    {task.due_on && (
-                      <p className="text-sm text-ink/60">
-                        {t("due", { date: formatDay(task.due_on, locale) ?? "" })}
-                      </p>
-                    )}
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Badge tone={task.track ? "gold" : "navy"}>
+                        {task.track ? trackName(task.track) : t("everyone")}
+                      </Badge>
+                      {task.due_on && (
+                        <Badge tone="muted" className="gap-1.5">
+                          <Icon name="calendar" className="size-3.5" />
+                          {t("due", { date: formatDay(task.due_on, locale) ?? "" })}
+                        </Badge>
+                      )}
+                    </div>
                   </div>
                   {canManage(task) ? (
                     <div className="flex gap-2">
@@ -196,9 +199,10 @@ function TaskEditor({
   return (
     <section
       aria-labelledby="task-editor-title"
-      className="h-fit rounded-2xl bg-surface p-5 shadow-sm"
+      className="h-fit rounded-2xl border border-t-4 border-ink/10 border-t-secondary bg-surface p-6 shadow-sm lg:sticky lg:top-24"
     >
-      <h2 id="task-editor-title" className="mb-4 text-xl font-bold">
+      <h2 id="task-editor-title" className="mb-5 flex items-center gap-2 text-xl font-extrabold">
+        <Icon name={task ? "pen" : "form"} className="size-5 text-gold-ink" />
         {task ? t("editTaskTitle") : t("newTask")}
       </h2>
       <form onSubmit={onSubmit} noValidate className="space-y-4">
@@ -266,7 +270,7 @@ function TaskEditor({
             type="submit"
             disabled={busy}
             aria-busy={busy}
-            className="rounded-full bg-secondary px-5 py-2 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
+            className="rounded-full bg-secondary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:opacity-70"
           >
             {busy ? t("saving") : task ? t("save") : t("addTask")}
           </button>
