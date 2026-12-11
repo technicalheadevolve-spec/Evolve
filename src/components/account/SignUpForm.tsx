@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { MIN_PASSWORD, isHorusEmail, normalizeEmail } from "@/lib/accounts";
 import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
 import { authRedirect } from "./redirect";
+import { CodeForm } from "./CodeForm";
 
 type Option = { slug: string; name: string };
 type Errors = Partial<Record<"fullName" | "email" | "password" | "confirm", string>>;
@@ -15,6 +16,7 @@ type Errors = Partial<Record<"fullName" | "email" | "password" | "confirm", stri
 export function SignUpForm({ tracks }: { tracks: Option[] }) {
   const t = useTranslations("Account");
   const locale = useLocale();
+  const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   // Drop a field's error as soon as it is edited, so a fixed field stops showing it.
   const clearError = (e: React.FormEvent<HTMLFormElement>) => {
@@ -78,12 +80,16 @@ export function SignUpForm({ tracks }: { tracks: Option[] }) {
     setSentTo(email);
   }
 
+  // the account exists; the emailed code activates it and signs the person in
   if (sentTo) {
     return (
-      <Notice tone="success">
-        <p className="font-semibold">{t("signup.checkEmailTitle")}</p>
-        <p className="mt-1">{t("signup.checkEmailText", { email: sentTo })}</p>
-      </Notice>
+      <div className="space-y-5">
+        <Notice tone="success">
+          <p className="font-semibold">{t("signup.checkEmailTitle")}</p>
+          <p className="mt-1">{t("signup.checkEmailText", { email: `\u2066${sentTo}\u2069` })}</p>
+        </Notice>
+        <CodeForm email={sentTo} type="signup" onVerified={() => router.replace("/dashboard")} />
+      </div>
     );
   }
 

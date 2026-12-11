@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { isHorusEmail, normalizeEmail } from "@/lib/accounts";
 import { Field, Notice, SubmitButton, inputClass } from "./Field";
 import { authErrorKey } from "./errors";
 import { authRedirect } from "./redirect";
+import { CodeForm } from "./CodeForm";
 
 export function ForgotForm() {
   const t = useTranslations("Account");
   const locale = useLocale();
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<string | undefined>();
-  const [sent, setSent] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,10 +40,22 @@ export function ForgotForm() {
       return;
     }
     // Same answer whether or not the account exists, so the form can't be used to look up emails
-    setSent(true);
+    setSentTo(email);
   }
 
-  if (sent) return <Notice tone="success">{t("forgot.sent")}</Notice>;
+  // the emailed code signs the person in, then they choose a new password
+  if (sentTo) {
+    return (
+      <div className="space-y-5">
+        <Notice tone="success">{t("forgot.sent")}</Notice>
+        <CodeForm
+          email={sentTo}
+          type="recovery"
+          onVerified={() => router.replace("/account/reset")}
+        />
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
