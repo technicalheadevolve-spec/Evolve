@@ -8,6 +8,7 @@ import { normalizeEmail } from "@/lib/accounts";
 import { useAuth } from "./AuthProvider";
 import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
+import { CodeForm } from "./CodeForm";
 
 export function SignInForm() {
   const t = useTranslations("Account");
@@ -15,6 +16,8 @@ export function SignInForm() {
   const { ready, session } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // set when the account exists but its email was never confirmed
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
 
   // already signed in: go straight to the dashboard
   useEffect(() => {
@@ -36,10 +39,30 @@ export function SignInForm() {
     const { error: err } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (err) {
-      setError(t(`errors.${authErrorKey(err)}`));
+      const key = authErrorKey(err);
+      if (key === "notConfirmed") {
+        // send a fresh code so they can confirm right here
+        await supabase.auth.resend({ type: "signup", email });
+        setUnconfirmed(email);
+        return;
+      }
+      setError(t(`errors.${key}`));
       return;
     }
     router.replace("/dashboard");
+  }
+
+  if (unconfirmed) {
+    return (
+      <div className="space-y-5">
+        <Notice tone="info">{t("errors.notConfirmed")}</Notice>
+        <CodeForm
+          email={unconfirmed}
+          type="signup"
+          onVerified={() => router.replace("/dashboard")}
+        />
+      </div>
+    );
   }
 
   return (

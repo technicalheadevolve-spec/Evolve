@@ -59,10 +59,15 @@ leaving sees the request too, without deciding it.
      `http://localhost:3000/**`. Add `https://evolve-hue.me/**` when the domain moves.
 4. **Email sending.** Supabase's built-in sender allows only a few emails per hour, enough to
    test but not for 150+ members signing up. In **Authentication → Emails → SMTP Settings**
-   connect a real sender, for example [Resend](https://resend.com) (free tier) or the community
-   Gmail with an app password. Keep **Confirm email** turned on: it proves people own their
-   university address.
-5. **Connect the website.** In **Project Settings → API keys** copy the Project URL and the
+   connect a real sender. We use the community Gmail `evolvehue@gmail.com` with an
+   [app password](https://myaccount.google.com/apppasswords): host `smtp.gmail.com`, port
+   `465`, username and sender `evolvehue@gmail.com`, sender name `EVOLVE`. Keep
+   **Confirm email** turned on: it proves people own their university address.
+5. **Send a code, not a link.** In **Authentication → Emails → Templates**, in both
+   **Confirm signup** and **Reset password**, put `{{ .Token }}` (the code) where the message
+   has `{{ .ConfirmationURL }}` (the link). The site asks for the code after sign-up, on
+   sign-in when the email isn't confirmed yet, and on Forgot password.
+6. **Connect the website.** In **Project Settings → API keys** copy the Project URL and the
    publishable (or `anon`) key. Both are public by design. On GitHub open
    **Settings → Secrets and variables → Actions → Variables** and add:
    - `SUPABASE_URL` = the Project URL
@@ -71,7 +76,7 @@ leaving sees the request too, without deciding it.
    Then re-run the **Deploy to GitHub Pages** workflow. Until these exist the site builds with
    accounts switched off (the Sign in link is hidden and the account pages say so).
 
-6. **First leaders.** Supervision and advisors are leaders as soon as they sign up with their
+7. **First leaders.** Supervision and advisors are leaders as soon as they sign up with their
    staff email. To add the first Board members before any leader exists, run in the SQL editor:
 
    ```sql

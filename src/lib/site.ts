@@ -20,7 +20,7 @@ export const site = {
     facebook: "https://www.facebook.com/profile.php?id=61590078096233",
   },
   contact: {
-    email: "aisuhue@gmail.com",
+    email: "evolvehue@gmail.com",
     phone: "+20 12 02710928",
     phoneHref: "tel:+201202710928",
     location: "Horus University Egypt, New Damietta",

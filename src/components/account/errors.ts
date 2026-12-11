@@ -8,6 +8,7 @@ export type AuthErrorKey =
   | "rateLimited"
   | "samePassword"
   | "notUniversityEmail"
+  | "badCode"
   | "generic";
 
 /** Maps a Supabase auth error to a key in the Account.errors messages. */
@@ -22,6 +23,8 @@ export function authErrorKey(error: AuthError | Error | null | undefined): AuthE
   if (code === "weak_password" || msg.includes("password should")) return "weakPassword";
   if (code?.startsWith("over_") || msg.includes("rate limit")) return "rateLimited";
   if (code === "same_password") return "samePassword";
+  // a wrong or expired emailed code
+  if (code === "otp_expired" || msg.includes("token has expired or is invalid")) return "badCode";
   // the database trigger rejects non-university emails; Supabase reports it as a save error
   if (msg.includes("database error saving new user") || msg.includes("horus.edu.eg"))
     return "notUniversityEmail";

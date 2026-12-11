@@ -261,13 +261,13 @@
       "submit": "Create account",
       "haveAccount": "Already have an account?",
       "checkEmailTitle": "Check your email",
-      "checkEmailText": "We sent a confirmation link to {email}. Open it to activate your account, then sign in."
+      "checkEmailText": "We sent a code to {email}. Enter it below to activate your account."
     },
     "forgot": {
       "title": "Reset your password",
-      "intro": "We will email you a link to choose a new password.",
-      "submit": "Send reset link",
-      "sent": "If an account exists for that email, a reset link is on its way. Check your inbox and spam folder."
+      "intro": "We will email you a code to choose a new password.",
+      "submit": "Send code",
+      "sent": "If an account exists for that email, we sent it a code. Enter it below."
     },
     "reset": {
       "title": "Choose a new password",
@@ -283,14 +283,24 @@
       "passwordShort": "Use at least {min} characters.",
       "passwordMismatch": "The passwords do not match.",
       "invalidCredentials": "Wrong email or password.",
-      "notConfirmed": "Confirm your email first: open the link we sent you.",
+      "notConfirmed": "Your email is not confirmed yet. We sent you a new code: enter it below.",
       "alreadyRegistered": "An account with this email already exists. Sign in instead.",
       "weakPassword": "This password is too weak. Choose a longer one.",
       "rateLimited": "Too many attempts. Wait a few minutes and try again.",
       "samePassword": "Choose a password different from your current one.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "badCode": "This code is wrong or has expired. Check it, or send a new one."
     },
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "code": {
+      "label": "Code from the email",
+      "hint": "Sent to {email}. Check your spam folder too.",
+      "submit": "Confirm",
+      "resend": "Send a new code",
+      "resendIn": "You can ask for a new code in {s} s",
+      "resent": "A new code is on its way.",
+      "badFormat": "Enter the numbers from the email."
+    }
   },
   "Dashboard": {
     "title": "Dashboard",
