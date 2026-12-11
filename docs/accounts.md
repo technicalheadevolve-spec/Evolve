@@ -6,7 +6,8 @@ the Board) create tasks and follow every member's progress.
 The website is static files on GitHub Pages, so accounts live in [Supabase](https://supabase.com)
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
-`0002_committee_scope.sql` and `0003_committee_requests.sql`, run in that order.
+`0002_committee_scope.sql`, `0003_committee_requests.sql` and `0004_confirmed_profiles.sql`, run in
+that order.
 
 ## Who gets which account
 
@@ -16,6 +17,9 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 | A student email on the **Board list**                          | **Leader** (Board)                     |
 | Any other `@horus.edu.eg` email (staff, name-style)            | **Leader** (Supervision / Advisors)    |
 | Anything else (`@gmail.com`, a mistyped number like `821234@`) | Can't sign up: the database rejects it |
+
+An account only appears in the dashboard (and keeps its committee choice) once its email is
+confirmed with the emailed code, so an account made with someone else's email never shows up.
 
 Leaders manage the Board list from **Dashboard → Leaders**. Adding an email works before or after
 that person signs up; removing a student email turns the account back into a member.
@@ -51,7 +55,7 @@ leaving sees the request too, without deciding it.
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql` and then `0003_committee_requests.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql` and `0004_confirmed_profiles.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -102,5 +106,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0004_attendance.sql`, run it the same way, and update the types in
+`supabase/migrations/0005_attendance.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.
