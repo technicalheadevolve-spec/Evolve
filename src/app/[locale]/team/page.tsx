@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { getTeam, getTrack, pick, teamGroups, type Member } from "@/lib/content";
+import { memberHref } from "@/lib/points";
 import { initLocale, paramLocale, type LocaleParams } from "@/lib/page";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -38,7 +39,13 @@ export default async function TeamPage({ params }: LocaleParams) {
           </span>
         )}
         <h3 className="mt-5 text-lg font-bold" dir="auto">
-          {m.name}
+          {m.account ? (
+            <Link href={memberHref(m.account)} className="underline-offset-4 hover:underline">
+              {m.name}
+            </Link>
+          ) : (
+            m.name
+          )}
         </h3>
         <p className="mt-1 text-sm font-semibold text-gold-ink">{pick(m.role, locale)}</p>
         {m.title && <p className="mt-1 text-sm text-ink/60">{pick(m.title, locale)}</p>}

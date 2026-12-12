@@ -29,7 +29,13 @@ export async function paramLocale(params: Promise<{ locale: string }>): Promise<
 /** Metadata for private pages (sign-in, dashboard): titled, but kept out of search engines. */
 export async function privatePageMetadata(
   params: Promise<{ locale: string }>,
-  key: "signin.title" | "signup.title" | "forgot.title" | "reset.title" | "dashboardTitle",
+  key:
+    | "signin.title"
+    | "signup.title"
+    | "forgot.title"
+    | "reset.title"
+    | "dashboardTitle"
+    | "memberTitle",
 ): Promise<Metadata> {
   const t = await getTranslations({ locale: await paramLocale(params), namespace: "Account" });
   return { title: t(key), robots: { index: false, follow: false } };

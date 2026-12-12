@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { cairoToday, cn } from "@/lib/utils";
 import { hasStoredSession, subscribeToSession } from "@/lib/session";
 import { site } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
@@ -11,8 +11,6 @@ import { Icon } from "@/components/ui/Icon";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const noSubscription = () => () => {};
-const cairoToday = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
 
 // The Supabase library is loaded only for people who are signed in, so visitors don't download it.
 const supabase = async () => (await import("@/lib/supabase")).getSupabase()!;

@@ -4,11 +4,14 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getSupabase } from "@/lib/supabase";
 import type { Profile, Submission, Task } from "@/lib/accounts";
+import { activeAwards, pointsErrorKey, type PointEntry } from "@/lib/points";
 import { Field, Notice, inputClass } from "@/components/account/Field";
+import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import {
   Avatar,
   Empty,
+  MemberLink,
   PanelHeading,
   ProgressBar,
   StatTiles,
@@ -24,6 +27,8 @@ type Row = {
   last: string | null;
   subs: Map<string, Submission>;
 };
+
+type Award = Pick<PointEntry, "id" | "member_id" | "source_id" | "amount" | "reverses">;
 
 /** The tasks a member has: the ones for everyone plus the ones for their committee. */
 const tasksFor = (tasks: Task[], track: string | null) =>
@@ -43,16 +48,20 @@ export function LeaderMembers({
   scope: string | null;
 }) {
   const t = useTranslations("Dashboard");
+  const tp = useTranslations("Points");
   const locale = useLocale();
   const [data, setData] = useState<{
     profiles: Profile[];
     tasks: Task[];
     subs: Submission[];
+    awards: Award[];
   } | null>(null);
   const [error, setError] = useState(false);
   const [query, setQuery] = useState("");
   const [track, setTrack] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const supabase = getSupabase()!;
@@ -65,27 +74,43 @@ export function LeaderMembers({
       return;
     }
     const tasks = (tk.data ?? []) as Task[];
-    const s = tasks.length
-      ? await supabase
-          .from("submissions")
-          .select("*")
-          .in(
-            "task_id",
-            tasks.map((x) => x.id),
-          )
-      : { data: [], error: null };
-    if (s.error) {
+    const ids = tasks.map((x) => x.id);
+    const none = { data: [], error: null };
+    const [s, a] = await Promise.all([
+      ids.length ? supabase.from("submissions").select("*").in("task_id", ids) : none,
+      ids.length
+        ? supabase
+            .from("points_ledger")
+            .select("id, member_id, source_id, amount, reverses")
+            .eq("kind", "task_approved")
+            .in("source_id", ids)
+        : none,
+    ]);
+    if (s.error || a.error) {
       setError(true);
       return;
     }
     setError(false);
-    setData({ profiles: (p.data ?? []) as Profile[], tasks, subs: (s.data ?? []) as Submission[] });
+    setData({
+      profiles: (p.data ?? []) as Profile[],
+      tasks,
+      subs: (s.data ?? []) as Submission[],
+      awards: activeAwards((a.data ?? []) as Award[]),
+    });
   }, [workshop]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
+
+  async function review(task: string, person: string, approved: boolean) {
+    setBusy(task + person);
+    const { error } = await getSupabase()!.rpc("review_task", { task, person, approved });
+    setProblem(error ? tp(`errors.${pointsErrorKey(error)}`) : null);
+    await load();
+    setBusy(null);
+  }
 
   const rows = useMemo<Row[]>(() => {
     if (!data) return [];
@@ -184,13 +209,16 @@ export function LeaderMembers({
         {rows.length === 0 ? (
           <Empty icon="users">{t("noMembers")}</Empty>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-surface shadow-sm">
-            <table className="w-full min-w-[40rem] text-start text-sm">
+          <div className="relative overflow-x-auto rounded-2xl border border-ink/10 bg-surface shadow-sm">
+            <table className="w-full min-w-[46rem] text-start text-sm">
               <caption className="sr-only">{t("membersTitle")}</caption>
               <thead className="bg-band text-xs tracking-wider text-white/80 uppercase">
                 <tr>
                   <th scope="col" className="px-4 py-3 text-start">
                     {t("colName")}
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    <span className="sr-only">{t("tabs.tasks")}</span>
                   </th>
                   <th scope="col" className="px-4 py-3 text-start">
                     {t("studentId")}
@@ -210,30 +238,37 @@ export function LeaderMembers({
                 {rows.map(({ profile, tasks, done, last, subs }) => {
                   const expanded = open === profile.id;
                   const detailsId = `member-${profile.id}`;
+                  const name = profile.full_name || profile.email;
                   return (
                     <Fragment key={profile.id}>
                       <tr className="border-t border-ink/10 transition-colors hover:bg-secondary/5">
                         <th scope="row" className="px-4 py-3 text-start font-semibold">
+                          <span className="inline-flex items-center gap-3">
+                            <Avatar name={name} className="size-8 text-xs" />
+                            <MemberLink id={profile.id} name={name} />
+                          </span>
+                        </th>
+                        <td className="px-4 py-3">
                           <button
                             type="button"
                             aria-expanded={expanded}
                             aria-controls={detailsId}
-                            onClick={() => setOpen(expanded ? null : profile.id)}
-                            className="inline-flex items-center gap-3 text-start underline-offset-4 hover:underline"
+                            aria-label={tp("review.tasksOf", { name })}
+                            onClick={() => {
+                              setOpen(expanded ? null : profile.id);
+                              setProblem(null);
+                            }}
+                            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-3 py-1.5 font-semibold whitespace-nowrap hover:border-secondary hover:bg-secondary/10"
                           >
-                            <Avatar
-                              name={profile.full_name || profile.email}
-                              className="size-8 text-xs"
-                            />
-                            {profile.full_name || profile.email}
+                            {t("tabs.tasks")}
                             <Icon
                               name="arrow"
-                              className={`size-4 text-ink/40 transition-transform ${expanded ? "rotate-90" : "rtl:-scale-x-100"}`}
+                              className={`size-4 transition-transform ${expanded ? "-rotate-90" : "rotate-90"}`}
                             />
                           </button>
-                        </th>
-                        <td className="px-4 py-3" dir="ltr">
-                          {profile.student_id ?? "—"}
+                        </td>
+                        <td className="px-4 py-3">
+                          <bdi dir="ltr">{profile.student_id ?? "—"}</bdi>
                         </td>
                         <td className="px-4 py-3">{trackName(profile.track)}</td>
                         <td className="px-4 py-3">
@@ -243,9 +278,7 @@ export function LeaderMembers({
                                 compact
                                 done={done}
                                 total={tasks.length}
-                                label={t("progressOf", {
-                                  name: profile.full_name || profile.email,
-                                })}
+                                label={t("progressOf", { name })}
                               />
                             </div>
                             <span className="font-semibold tabular-nums">
@@ -257,40 +290,73 @@ export function LeaderMembers({
                       </tr>
                       {expanded && (
                         <tr id={detailsId} className="bg-ink/[0.03]">
-                          <td colSpan={5} className="px-4 py-4">
-                            {tasks.length === 0 ? (
-                              <p className="text-ink/60">{t("noTasksLeader")}</p>
-                            ) : (
-                              <ul className="space-y-3">
-                                {tasks.map((task) => {
-                                  const s = subs.get(task.id);
-                                  return (
-                                    <li
-                                      key={task.id}
-                                      className="flex flex-wrap items-start gap-x-3 gap-y-1"
-                                    >
-                                      <StatusBadge status={s?.status ?? "todo"} />
-                                      <span className="font-medium">{task.title}</span>
-                                      {s?.link && (
-                                        <a
-                                          href={s.link}
-                                          target="_blank"
-                                          rel="noopener noreferrer nofollow"
-                                          className="text-gold-ink underline"
-                                        >
-                                          {t("openLink")}
-                                        </a>
-                                      )}
-                                      {s?.note && (
-                                        <p className="w-full whitespace-pre-line text-ink/70">
-                                          {s.note}
-                                        </p>
-                                      )}
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            )}
+                          <td colSpan={6} className="px-4 py-4">
+                            <div className="sticky start-4 w-fit max-w-[calc(100vw-5.5rem)]">
+                              {problem && (
+                                <div className="mb-4">
+                                  <Notice tone="error">{problem}</Notice>
+                                </div>
+                              )}
+                              {tasks.length === 0 ? (
+                                <p className="text-ink/60">{t("noTasksLeader")}</p>
+                              ) : (
+                                <ul className="space-y-3">
+                                  {tasks.map((task) => {
+                                    const s = subs.get(task.id);
+                                    const award = data.awards.find(
+                                      (a) => a.source_id === task.id && a.member_id === profile.id,
+                                    );
+                                    return (
+                                      <li
+                                        key={task.id}
+                                        className="flex flex-wrap items-center gap-x-3 gap-y-1.5"
+                                      >
+                                        <StatusBadge status={s?.status ?? "todo"} />
+                                        <span className="font-medium">{task.title}</span>
+                                        {s?.link && (
+                                          <a
+                                            href={s.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer nofollow"
+                                            className="text-gold-ink underline"
+                                          >
+                                            {t("openLink")}
+                                          </a>
+                                        )}
+                                        {award && (
+                                          <Badge tone="gold">
+                                            {tp("review.approved", { amount: award.amount })}
+                                          </Badge>
+                                        )}
+                                        {(award || s?.status === "done") && (
+                                          <button
+                                            type="button"
+                                            disabled={busy === task.id + profile.id}
+                                            aria-label={tp(
+                                              award ? "review.undoFor" : "review.approveFor",
+                                              { task: task.title, name },
+                                            )}
+                                            onClick={() => review(task.id, profile.id, !award)}
+                                            className={
+                                              award
+                                                ? "rounded-full border border-accent/40 px-3 py-1 text-accent hover:bg-accent/10 disabled:opacity-70"
+                                                : "rounded-full bg-secondary px-4 py-1 font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
+                                            }
+                                          >
+                                            {tp(award ? "review.undo" : "review.approve")}
+                                          </button>
+                                        )}
+                                        {s?.note && (
+                                          <p className="w-full whitespace-pre-line text-ink/70">
+                                            {s.note}
+                                          </p>
+                                        )}
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              )}
+                            </div>
                           </td>
                         </tr>
                       )}

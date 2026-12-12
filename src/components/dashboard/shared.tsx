@@ -1,12 +1,37 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { TaskStatus, WorkshopOption } from "@/lib/accounts";
+import { Link } from "@/i18n/navigation";
+import type { Profile, TaskStatus, WorkshopOption } from "@/lib/accounts";
+import { memberHref } from "@/lib/points";
 import { cn } from "@/lib/utils";
 import { Field, inputClass } from "@/components/account/Field";
 import { Icon } from "@/components/ui/Icon";
 
 export type TrackOption = { slug: string; name: string };
+export type Message = { tone: "success" | "error"; text: string } | null;
+
+/** A person's name that opens their page. */
+export function MemberLink({ id, name }: { id: string; name: string }) {
+  return (
+    <Link href={memberHref(id)} className="underline-offset-4 hover:underline">
+      <bdi>{name}</bdi>
+    </Link>
+  );
+}
+
+/** "Head of HR", "Head of Technology", "Member"… for anyone with an account. */
+export function useRoleLabel(tracks: TrackOption[]) {
+  const t = useTranslations("Dashboard");
+  return (p: Pick<Profile, "role" | "title" | "committee_scope">) => {
+    if (p.role === "member") return t("roleMember");
+    if (p.committee_scope) {
+      const committee = tracks.find((x) => x.slug === p.committee_scope)?.name ?? p.committee_scope;
+      return t(p.title === "co_head" ? "coHeadOf" : "headOf", { committee });
+    }
+    return p.title ? t(`titles.${p.title}`) : t("leader");
+  };
+}
 
 /** The workshop the tab shows, in a card with the event icon. */
 export function WorkshopPicker({
@@ -73,7 +98,7 @@ export function PanelHeading({
 /** Navy strip of big gold numbers, like the stats bar on the home page. */
 export function StatTiles({ stats }: { stats: { label: string; value: string }[] }) {
   return (
-    <dl className="relative grid grid-cols-2 gap-6 overflow-hidden rounded-2xl bg-band px-6 py-7 text-center text-white sm:grid-cols-4">
+    <dl className="relative grid grid-cols-2 gap-6 overflow-hidden rounded-2xl bg-band px-6 py-7 text-center text-white sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
       <div
         aria-hidden="true"
         className="absolute -end-10 -top-16 size-40 rounded-full border-[14px] border-secondary/15"

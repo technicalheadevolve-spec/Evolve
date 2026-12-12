@@ -63,6 +63,8 @@ const memberSchema = z.object({
   oversees: z.array(z.string()).optional(),
   linkedin: z.string().url().optional(),
   github: z.string().url().optional(),
+  /** id of their account on the site: the name then opens their member page */
+  account: z.uuid().optional(),
 });
 export type Member = z.infer<typeof memberSchema>;
 

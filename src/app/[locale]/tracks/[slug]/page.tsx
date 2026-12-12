@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getCommitteeLeaders, getEntries, getTrack, getTracks, pick } from "@/lib/content";
+import { Link } from "@/i18n/navigation";
+import { memberHref } from "@/lib/points";
 import { initLocale, localizedSlugParams, type SlugParams } from "@/lib/page";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -94,7 +96,16 @@ export default async function TrackPage({ params }: SlugParams) {
                       )}
                       <div className="min-w-0">
                         <p className="font-bold">
-                          <bdi>{m.name}</bdi>
+                          {m.account ? (
+                            <Link
+                              href={memberHref(m.account)}
+                              className="underline-offset-4 hover:underline"
+                            >
+                              <bdi>{m.name}</bdi>
+                            </Link>
+                          ) : (
+                            <bdi>{m.name}</bdi>
+                          )}
                         </p>
                         <p className="text-sm font-semibold text-gold-ink">
                           {pick(m.role, locale)}

@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getSupabase } from "@/lib/supabase";
 import { taskStatuses, type Submission, type Task, type TaskStatus } from "@/lib/accounts";
+import { activeAwards, type PointEntry } from "@/lib/points";
 import { Field, Notice, inputClass } from "@/components/account/Field";
+import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 import { Empty, PanelHeading, ProgressBar, StatTiles, formatDay, statusEdge } from "./shared";
@@ -14,6 +16,8 @@ export function MemberTasks({ workshop, userId }: { workshop: string; userId: st
   const t = useTranslations("Dashboard");
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [subs, setSubs] = useState<Record<string, Submission>>({});
+  /** points received per approved task */
+  const [awards, setAwards] = useState<Record<string, number>>({});
   const [error, setError] = useState(false);
 
   const load = useCallback(async () => {
@@ -28,6 +32,12 @@ export function MemberTasks({ workshop, userId }: { workshop: string; userId: st
       .from("submissions")
       .select("*")
       .eq("member_id", userId);
+    // a badge only: if this fails, the tasks still work
+    const { data: awardRows } = await supabase
+      .from("points_ledger")
+      .select("id, source_id, amount, reverses")
+      .eq("member_id", userId)
+      .eq("kind", "task_approved");
     if (e1 || e2) {
       setError(true);
       return;
@@ -35,6 +45,11 @@ export function MemberTasks({ workshop, userId }: { workshop: string; userId: st
     setError(false);
     setTasks((taskRows ?? []) as Task[]);
     setSubs(Object.fromEntries(((subRows ?? []) as Submission[]).map((s) => [s.task_id, s])));
+    setAwards(
+      Object.fromEntries(
+        activeAwards((awardRows ?? []) as PointEntry[]).map((a) => [a.source_id, a.amount]),
+      ),
+    );
   }, [workshop, userId]);
 
   useEffect(() => {
@@ -67,7 +82,13 @@ export function MemberTasks({ workshop, userId }: { workshop: string; userId: st
         <ol className="space-y-5">
           {tasks.map((task, i) => (
             <li key={task.id}>
-              <TaskCard index={i + 1} task={task} submission={subs[task.id]} onSaved={load} />
+              <TaskCard
+                index={i + 1}
+                task={task}
+                submission={subs[task.id]}
+                points={awards[task.id]}
+                onSaved={load}
+              />
             </li>
           ))}
         </ol>
@@ -80,14 +101,18 @@ function TaskCard({
   index,
   task,
   submission,
+  points,
   onSaved,
 }: {
   index: number;
   task: Task;
   submission?: Submission;
+  /** set once the committee head approved the task */
+  points?: number;
   onSaved: () => Promise<void>;
 }) {
   const t = useTranslations("Dashboard");
+  const tp = useTranslations("Points");
   const locale = useLocale();
   const [status, setStatus] = useState<TaskStatus>(submission?.status ?? "todo");
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -143,6 +168,7 @@ function TaskCard({
             {task.title}
           </h3>
         </div>
+        {points && <Badge tone="gold">{tp("review.approved", { amount: points })}</Badge>}
         {due && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/5 px-3 py-1 text-xs font-semibold text-ink/70">
             <Icon name="calendar" className="size-3.5" />

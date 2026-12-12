@@ -41,11 +41,12 @@ export const taskStatuses: TaskStatus[] = ["todo", "in_progress", "done"];
 /** Roles set on the Leaders tab. Co-heads belong to a committee: the Committees tab assigns them. */
 export const leaderTitles: LeaderTitle[] = ["supervisor", "advisor", "head_of_tech", "board"];
 
-/** A head or co-head of one committee, from the committee_leaders() database function. */
+/** A head or co-head of one committee, from the committee_team() database function. */
 export type CommitteeLeader = {
   committee: string;
   email: string;
   /** null until they sign up */
+  member_id: string | null;
   full_name: string | null;
   title: LeaderTitle;
 };
@@ -90,6 +91,8 @@ export type Profile = {
   title: LeaderTitle | null;
   /** For a leader: the one committee they lead, or null for every committee. */
   committee_scope: string | null;
+  /** false when they hid their page from other members */
+  public_profile?: boolean;
   created_at: string;
 };
 
@@ -126,12 +129,3 @@ export type EventOption = { slug: string; title: string; date: string };
 
 /** A workshop that tasks can belong to: events of type "workshop". */
 export type WorkshopOption = EventOption;
-
-/** Someone who said they are going to an event, from the event_attendees() database function. */
-export type Attendee = {
-  full_name: string | null;
-  email: string;
-  student_id: string | null;
-  track: string | null;
-  created_at: string;
-};

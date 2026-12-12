@@ -12,7 +12,7 @@ import {
   type Profile,
 } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
-import { Avatar, Empty, PanelHeading, type TrackOption } from "./shared";
+import { MemberLink, Avatar, Empty, PanelHeading, type TrackOption } from "./shared";
 import { Badge } from "@/components/ui/Badge";
 
 /**
@@ -238,7 +238,9 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
               <span className="flex items-center gap-3">
                 <Avatar name={p.full_name || p.email} className="size-11" />
                 <span>
-                  <span className="font-semibold">{p.full_name || p.email}</span>
+                  <span className="font-semibold">
+                    <MemberLink id={p.id} name={p.full_name || p.email} />
+                  </span>
                   {p.id === selfId && (
                     <span className="ms-2 text-xs text-ink/60">({t("you")})</span>
                   )}

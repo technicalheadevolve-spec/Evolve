@@ -6,7 +6,7 @@ import { getSupabase } from "@/lib/supabase";
 import type { TrackRequest } from "@/lib/accounts";
 import { Notice } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
-import { Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
+import { MemberLink, Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
 
 /**
  * Committee change requests a leader can see: members asking to join their committee (which they
@@ -83,7 +83,9 @@ export function LeaderRequests({ tracks, scope }: { tracks: TrackOption[]; scope
                   <div className="flex items-start gap-3">
                     <Avatar name={who} className="size-11" />
                     <div className="min-w-0">
-                      <p className="font-bold">{who}</p>
+                      <p className="font-bold">
+                        <MemberLink id={r.member_id} name={who} />
+                      </p>
                       <p dir="ltr" className="text-start text-sm break-all text-ink/60">
                         {[r.student_id, r.member_email].filter(Boolean).join(" · ")}
                       </p>
@@ -150,7 +152,9 @@ export function LeaderRequests({ tracks, scope }: { tracks: TrackOption[]; scope
                 key={r.id}
                 className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm"
               >
-                <span className="font-semibold">{r.member_name || r.member_email}</span>
+                <span className="font-semibold">
+                  <MemberLink id={r.member_id} name={r.member_name || r.member_email || "—"} />
+                </span>
                 <span className="text-ink/60">
                   {name(r.from_track)} <span className="rtl:hidden">→</span>
                   <span className="hidden rtl:inline">←</span> {name(r.to_track)}

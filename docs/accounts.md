@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql` and `0006_event_rsvps.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql` and `0007_points.sql`, run in that order.
 
 ## Who gets which account
 
@@ -72,13 +72,45 @@ for the head and co-heads of the Events committee, and only their own committee 
 
 The button stays hidden until `0006_event_rsvps.sql` has run. "Add to calendar" needs no account.
 
+## Points
+
+| For                                 | Points    | Who gives them                                                                |
+| ----------------------------------- | --------- | ----------------------------------------------------------------------------- |
+| Coming to an event                  | 15        | Leaders of all committees, and the head and co-heads of the Events committee  |
+| A workshop task, once approved      | 10        | The head or co-heads of the member's committee, or a leader of all committees |
+| Winning or placing in a competition | 50 to 100 | Leaders of all committees                                                     |
+| Anything else                       | 1 to 100  | Leaders of all committees                                                     |
+
+- **Attendance:** **Dashboard → Attendance** lists who pressed "I'm going". From the day of the event,
+  press **Came** for each person who was there, or add someone by student ID. Pressing "I'm going"
+  alone gives nothing.
+- **Tasks:** **Dashboard → Members → Tasks**, then **Approve** next to a task the member marked done.
+- **By hand:** **Dashboard → Points → Give points**, always with a reason the member can read.
+- **Mistakes:** undo the attendance or the approval, or press **Cancel** in the points history.
+- **Values:** change them at the bottom of **Dashboard → Points**. Points already given don't change.
+
+Points live in `points_ledger`. A row is never edited or deleted, not even from the Supabase
+dashboard: cancelling adds a second row that takes the points back. A total is always the sum of the
+rows. The same thing is never rewarded twice, nobody can give points to themselves, and only student
+accounts collect points.
+
+## Member pages
+
+A person's name in the dashboard opens their page (`/member?id=…`): role, committee, points,
+workshops and events. It is for signed-in people only and never shows their email, student ID or
+tasks. Anyone can hide theirs in **My points → Who sees my page**; then only they, the head of their
+committee and the leaders of all committees can open it.
+
+To link a card on the public Team page to the person's page, put their account id in
+`content/team.json` as `account`.
+
 ## Set it up (once)
 
 1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql` and `0006_event_rsvps.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql` and `0007_points.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -129,5 +161,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0007_points.sql`, run it the same way, and update the types in
+`supabase/migrations/0008_leaderboard.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

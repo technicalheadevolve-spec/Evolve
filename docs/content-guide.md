@@ -145,7 +145,9 @@ committee's page, the head first. `oversees` (a list of committee slugs) also sh
 committees' pages, like the Technology Head on the technical ones.
 
 `title` (academic position), `track` (links the card to that committee's page), `github` and
-`linkedin` are optional. Put photos in `public/images/team/`: square, at least 320×320, `.webp`,
+`linkedin` are optional. So is `account`: the id of the person's account, which makes their name open
+their member page. It is the part after `?id=` in that page's address (see
+[accounts.md](accounts.md#member-pages)). Put photos in `public/images/team/`: square, at least 320×320, `.webp`,
 under 50 KB. **Only publish a photo with the person's consent.**
 
 ### Best member spotlight

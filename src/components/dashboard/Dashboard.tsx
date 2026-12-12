@@ -19,10 +19,20 @@ import { LeaderAccess } from "./LeaderAccess";
 import { LeaderRequests } from "./LeaderRequests";
 import { Committees } from "./Committees";
 import { Attendance } from "./Attendance";
+import { LeaderPoints } from "./LeaderPoints";
+import { MyPoints } from "./MyPoints";
 
 type LeaderTab =
-  "members" | "tasks" | "attendance" | "requests" | "committees" | "leaders" | "profile";
-type MemberTab = "tasks" | "profile";
+  | "members"
+  | "tasks"
+  | "attendance"
+  | "points"
+  | "requests"
+  | "committees"
+  | "leaders"
+  | "myPoints"
+  | "profile";
+type MemberTab = "tasks" | "points" | "profile";
 
 export function Dashboard({
   workshops,
@@ -76,6 +86,7 @@ export function Dashboard({
   const needsWorkshop = (node: React.ReactNode) =>
     workshop ? node : <Empty icon="calendar">{t("noWorkshops")}</Empty>;
   const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
+  const myPoints = <MyPoints profile={profile} events={events} onSaved={reloadProfile} />;
   // A committee head leads one committee; everyone else with a leader account leads them all.
   const scope = profile.committee_scope;
   const scopeName = scope ? (tracks.find((x) => x.slug === scope)?.name ?? scope) : null;
@@ -122,11 +133,16 @@ export function Dashboard({
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
                 { key: "attendance", label: t("tabs.attendance"), icon: "calendar" },
+                { key: "points", label: t("tabs.points"), icon: "star" },
                 { key: "requests", label: t("tabs.requests"), icon: "arrow" },
                 { key: "committees", label: t("tabs.committees"), icon: "spark" },
                 ...(scope
                   ? []
                   : [{ key: "leaders" as const, label: t("tabs.leaders"), icon: "shield" }]),
+                // staff accounts don't collect points
+                ...(profile.student_id
+                  ? [{ key: "myPoints" as const, label: t("tabs.myPoints"), icon: "rocket" }]
+                  : []),
                 { key: "profile", label: t("tabs.profile"), icon: "user" },
               ]}
             >
@@ -145,13 +161,17 @@ export function Dashboard({
                   <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
                 )}
               {leaderTab === "attendance" && (
-                <Attendance events={events} tracks={tracks} scope={scope} />
+                <Attendance events={events} tracks={tracks} scope={scope} selfId={profile.id} />
+              )}
+              {leaderTab === "points" && (
+                <LeaderPoints events={events} tracks={tracks} scope={scope} selfId={profile.id} />
               )}
               {leaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
               {leaderTab === "committees" && <Committees tracks={tracks} scope={scope} />}
               {leaderTab === "leaders" && !scope && (
                 <LeaderAccess selfId={profile.id} tracks={tracks} />
               )}
+              {leaderTab === "myPoints" && myPoints}
               {leaderTab === "profile" && profileForm}
             </Tabs>
           ) : (
@@ -161,6 +181,7 @@ export function Dashboard({
               onSelect={setMemberTab}
               tabs={[
                 { key: "tasks", label: t("tabs.myTasks"), icon: "form" },
+                { key: "points", label: t("tabs.myPoints"), icon: "star" },
                 { key: "profile", label: t("tabs.profile"), icon: "user" },
               ]}
             >
@@ -172,6 +193,7 @@ export function Dashboard({
                   )}
                 </>
               )}
+              {memberTab === "points" && myPoints}
               {memberTab === "profile" && profileForm}
             </Tabs>
           )}
