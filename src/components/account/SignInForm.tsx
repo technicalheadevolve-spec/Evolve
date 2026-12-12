@@ -9,6 +9,7 @@ import { useAuth } from "./AuthProvider";
 import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
 import { CodeForm } from "./CodeForm";
+import { afterSignIn } from "./redirect";
 
 export function SignInForm() {
   const t = useTranslations("Account");
@@ -19,9 +20,9 @@ export function SignInForm() {
   // set when the account exists but its email was never confirmed
   const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
 
-  // already signed in: go straight to the dashboard
+  // already signed in: go straight on
   useEffect(() => {
-    if (ready && session) router.replace("/dashboard");
+    if (ready && session) router.replace(afterSignIn());
   }, [ready, session, router]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -49,7 +50,7 @@ export function SignInForm() {
       setError(t(`errors.${key}`));
       return;
     }
-    router.replace("/dashboard");
+    router.replace(afterSignIn());
   }
 
   if (unconfirmed) {
@@ -59,7 +60,7 @@ export function SignInForm() {
         <CodeForm
           email={unconfirmed}
           type="signup"
-          onVerified={() => router.replace("/dashboard")}
+          onVerified={() => router.replace(afterSignIn())}
         />
       </div>
     );

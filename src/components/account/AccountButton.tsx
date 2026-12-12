@@ -3,17 +3,9 @@
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { accountsEnabled } from "@/lib/supabase";
+import { hasStoredSession, subscribeToSession } from "@/lib/session";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-
-// Supabase keeps the session in localStorage as sb-<project>-auth-token. Reading the key
-// directly keeps the Supabase library off the public pages.
-const hasSession = () =>
-  Object.keys(localStorage).some((k) => k.startsWith("sb-") && k.endsWith("-auth-token"));
-const subscribe = (cb: () => void) => {
-  window.addEventListener("storage", cb);
-  return () => window.removeEventListener("storage", cb);
-};
 
 /**
  * The header's main button: "Sign in" for visitors, "Dashboard" once signed in.
@@ -28,7 +20,7 @@ export function AccountButton({
 }) {
   const t = useTranslations("Account");
   const tNav = useTranslations("Nav");
-  const signedIn = useSyncExternalStore(subscribe, hasSession, () => false);
+  const signedIn = useSyncExternalStore(subscribeToSession, hasStoredSession, () => false);
 
   if (!accountsEnabled) {
     return (

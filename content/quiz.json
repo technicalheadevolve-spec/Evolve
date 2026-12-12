@@ -1,0 +1,231 @@
+[
+  {
+    "question": {
+      "en": "You have a free weekend. What do you do with it?",
+      "ar": "لديك عطلة بلا التزامات. ماذا تفعل بها؟"
+    },
+    "answers": [
+      {
+        "text": {
+          "en": "Build an app or a website for a real problem",
+          "ar": "أبني تطبيقاً أو موقعاً يحل مشكلة حقيقية"
+        },
+        "fits": {
+          "software": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Take something apart to see how it works",
+          "ar": "أفكك شيئاً لأعرف كيف يعمل"
+        },
+        "fits": {
+          "cybersecurity": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Shoot a video or design a poster",
+          "ar": "أصوّر فيديو أو أصمم ملصقاً"
+        },
+        "fits": {
+          "media": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Get people together and run something",
+          "ar": "أجمع الناس وأنظم لهم شيئاً"
+        },
+        "fits": {
+          "events": 2,
+          "hr": 2
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "What do your friends come to you for?",
+      "ar": "في أي شيء يلجأ إليك أصدقاؤك؟"
+    },
+    "answers": [
+      {
+        "text": {
+          "en": "Fixing their laptop or their code",
+          "ar": "إصلاح أجهزتهم أو أكوادهم"
+        },
+        "fits": {
+          "software": 2,
+          "cybersecurity": 1
+        }
+      },
+      {
+        "text": {
+          "en": "Advice, because I listen",
+          "ar": "النصيحة، لأنني أجيد الاستماع"
+        },
+        "fits": {
+          "hr": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Talking someone into something",
+          "ar": "إقناع شخص ما بفكرة"
+        },
+        "fits": {
+          "pr": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Ideas for games, stories or drawings",
+          "ar": "أفكار لألعاب أو قصص أو رسومات"
+        },
+        "fits": {
+          "game-dev": 2,
+          "media": 2
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which of these sounds like fun?",
+      "ar": "أي من هذه يبدو ممتعاً لك؟"
+    },
+    "answers": [
+      {
+        "text": {
+          "en": "Finding the pattern in thousands of numbers",
+          "ar": "اكتشاف النمط وسط آلاف الأرقام"
+        },
+        "fits": {
+          "ai-ml": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Making up the rules of a new game",
+          "ar": "وضع قواعد لعبة جديدة"
+        },
+        "fits": {
+          "game-dev": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Cracking a puzzle nobody has solved yet",
+          "ar": "حل لغز لم يحله أحد بعد"
+        },
+        "fits": {
+          "cybersecurity": 3
+        }
+      },
+      {
+        "text": {
+          "en": "Planning a trip for forty people",
+          "ar": "التخطيط لرحلة لأربعين شخصاً"
+        },
+        "fits": {
+          "events": 3
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "In a team project, you are usually the one who…",
+      "ar": "في مشروع جماعي، أنت غالباً من…"
+    },
+    "answers": [
+      {
+        "text": {
+          "en": "Builds most of it",
+          "ar": "يبني الجزء الأكبر منه"
+        },
+        "fits": {
+          "software": 2,
+          "game-dev": 1
+        }
+      },
+      {
+        "text": {
+          "en": "Checks the data before anyone decides",
+          "ar": "يراجع البيانات قبل أي قرار"
+        },
+        "fits": {
+          "ai-ml": 2,
+          "cybersecurity": 1
+        }
+      },
+      {
+        "text": {
+          "en": "Keeps everyone working well together",
+          "ar": "يحافظ على تعاون الجميع"
+        },
+        "fits": {
+          "hr": 2,
+          "events": 1
+        }
+      },
+      {
+        "text": {
+          "en": "Presents it to everyone else",
+          "ar": "يعرضه على الآخرين"
+        },
+        "fits": {
+          "pr": 2,
+          "media": 1
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "A year from now, what would make you proud?",
+      "ar": "بعد عام من الآن، ما الذي ستفخر به؟"
+    },
+    "answers": [
+      {
+        "text": {
+          "en": "A model I trained that really works",
+          "ar": "نموذج درّبته ويعمل فعلاً"
+        },
+        "fits": {
+          "ai-ml": 3
+        }
+      },
+      {
+        "text": {
+          "en": "An app or a game that people use",
+          "ar": "تطبيق أو لعبة يستخدمها الناس"
+        },
+        "fits": {
+          "software": 2,
+          "game-dev": 2
+        }
+      },
+      {
+        "text": {
+          "en": "A partner or sponsor I brought in",
+          "ar": "شريك أو راعٍ أحضرته"
+        },
+        "fits": {
+          "pr": 3
+        }
+      },
+      {
+        "text": {
+          "en": "An event or a video people still talk about",
+          "ar": "فعالية أو فيديو ما زال الناس يتحدثون عنه"
+        },
+        "fits": {
+          "events": 2,
+          "media": 2
+        }
+      }
+    ]
+  }
+]

@@ -63,12 +63,36 @@
       }
     },
     "tracksTitle": "Our committees",
-    "tracksSubtitle": "Four technical committees and four creative and operations committees.",
+    "tracksSubtitle": "Four technical committees and four creative and operations committees. Pick one to see what it does and who leads it.",
     "eventsTitle": "Upcoming events",
     "eventsSubtitle": "Workshops, CTFs, hackathons and meetups.",
     "noUpcoming": "No upcoming events right now. Follow us on Instagram for announcements.",
     "ctaTitle": "Ready to evolve?",
-    "ctaText": "Membership is open to every Horus University student, whatever your faculty or level."
+    "ctaText": "Membership is open to every Horus University student, whatever your faculty or level.",
+    "explorer": {
+      "label": "Committees",
+      "open": "See the committee page"
+    },
+    "quiz": {
+      "title": "Which committee fits you?",
+      "subtitle": "Five quick questions, about a minute. You get a suggestion, not a decision: you can apply to any committee.",
+      "step": "Question {current} of {total}",
+      "back": "Back",
+      "resultIntro": "A good place to start",
+      "because": "Because you chose",
+      "pathTitle": "Your first steps",
+      "comma": ", ",
+      "path": {
+        "learn": "Read up on {topics}.",
+        "apply": "Fill in the application form and choose {committee}.",
+        "meet": "Meet {name}, who leads the committee.",
+        "meetTeam": "Meet the team at a short, friendly interview."
+      },
+      "join": "Apply for membership",
+      "view": "See the committee page",
+      "second": "You could also enjoy",
+      "again": "Start again"
+    }
   },
   "About": {
     "title": "About EVOLVE",
@@ -138,6 +162,17 @@
       "competition": "Competition",
       "other": "Event",
       "trip": "Trip"
+    },
+    "attend": {
+      "going": "I'm going",
+      "signIn": "Sign in to say you're going",
+      "count": "{count, plural, =0 {Be the first to say you're going} one {# person is going} other {# people are going}}",
+      "cancelHint": "Press again if you can't make it.",
+      "failed": "That didn't save. Check your connection and try again.",
+      "calendar": "Add to your calendar",
+      "google": "Google Calendar",
+      "ics": "Apple, Outlook or phone calendar",
+      "reminder": "Tomorrow: {title}"
     }
   },
   "Projects": {
@@ -321,7 +356,8 @@
       "profile": "My profile",
       "myTasks": "My tasks",
       "requests": "Requests",
-      "committees": "Committees"
+      "committees": "Committees",
+      "attendance": "Attendance"
     },
     "workshop": "Workshop",
     "noWorkshops": "There are no workshops yet.",
@@ -474,6 +510,13 @@
       "removed": "{name}: removed from {from}"
     },
     "roleLogBy": "By {name}",
-    "roleLogAdmin": "the database admin"
+    "roleLogAdmin": "the database admin",
+    "attendanceTitle": "Who's going",
+    "attendanceText": "People who pressed “I'm going” on an event's page.",
+    "attendanceCommittee": "People from {committee} who pressed “I'm going” on an event's page.",
+    "attendanceEvent": "Event",
+    "attendanceEmpty": "Nobody has said they're going to this event yet.",
+    "attendanceNoEvents": "There are no events on the site yet.",
+    "attendanceCount": "{count, plural, one {# person} other {# people}}"
   }
 }

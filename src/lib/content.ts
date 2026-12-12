@@ -3,9 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
+import type { CalendarEvent } from "@/lib/calendar";
+import { site } from "@/lib/site";
 import tracksData from "@content/tracks.json";
 import teamData from "@content/team.json";
 import spotlightData from "@content/spotlight.json";
+import quizData from "@content/quiz.json";
 
 /**
  * Content layer.
@@ -75,16 +78,42 @@ const spotlightSchema = z.object({
 });
 export type Spotlight = z.infer<typeof spotlightSchema>;
 
+// ---------- Committee quiz ----------
+
+const quizSchema = z
+  .array(
+    z.object({
+      question: localized,
+      answers: z
+        .array(
+          z.object({
+            text: localized,
+            /** points each committee gets when this answer is picked, by slug from tracks.json */
+            fits: z.record(z.string(), z.number().int().min(1).max(3)),
+          }),
+        )
+        .min(2),
+    }),
+  )
+  .min(3);
+
 // ---------- MDX collections ----------
 
 const date = z
   .union([z.string(), z.date()])
   .transform((d) => (typeof d === "string" ? d : d.toISOString().slice(0, 10)));
 
+const time = z
+  .string()
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'use 24-hour time in quotes, like "18:00"');
+
 const eventSchema = z.object({
   title: z.string(),
   date,
   endDate: date.optional(),
+  /** Egypt time, e.g. "18:00"; used for "Add to calendar". Without it the event is all day. */
+  startTime: time.optional(),
+  endTime: time.optional(),
   location: z.string(),
   track: z.string().optional(),
   type: z.enum([
@@ -216,12 +245,32 @@ export function splitEvents(events: Entry<"events">[]) {
   return { upcoming, past };
 }
 
+export const toCalendarEvent = (e: Entry<"events">, locale: string): CalendarEvent => ({
+  slug: e.slug,
+  title: e.meta.title,
+  summary: e.meta.summary,
+  location: e.meta.location,
+  date: e.meta.date,
+  endDate: e.meta.endDate,
+  startTime: e.meta.startTime,
+  endTime: e.meta.endTime,
+  url: `${site.url}/${locale}/events/${e.slug}/`,
+});
+
 // ---------- JSON getters ----------
 
 const tracks = z.array(trackSchema).parse(tracksData);
 const team = z.array(memberSchema).parse(teamData);
 const spotlight = spotlightSchema.parse(spotlightData);
 
+const quiz = quizSchema.parse(quizData);
+for (const slug of quiz.flatMap((q) => q.answers.flatMap((a) => Object.keys(a.fits)))) {
+  if (!tracks.some((t) => t.slug === slug)) {
+    throw new Error(`content/quiz.json: "${slug}" is not a committee in content/tracks.json`);
+  }
+}
+
+export const getQuiz = () => quiz;
 export const getTracks = () => tracks;
 export const getTrack = (slug: string) => tracks.find((t) => t.slug === slug);
 export const getTeam = () => team;
