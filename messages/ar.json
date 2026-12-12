@@ -40,7 +40,8 @@
     "stats": {
       "members": "عضو",
       "committees": "لجان",
-      "tracks": "لجان تقنية",
+      "events": "فعاليات أقمناها",
+      "points": "نقطة هذا الشهر",
       "openSource": "مفتوح المصدر"
     },
     "pillarsTitle": "ماذا نفعل",

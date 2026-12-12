@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
       siteName: site.fullName,
       title: t("title"),
       description: t("description"),
-      images: ["/brand/logo-primary.png"],
+      images: [{ url: "/brand/share.png", width: 1200, height: 630, alt: site.fullName }],
       locale: locale === "ar" ? "ar_EG" : "en_US",
     },
   };

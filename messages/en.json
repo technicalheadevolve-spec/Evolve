@@ -40,7 +40,8 @@
     "stats": {
       "members": "Members",
       "committees": "Committees",
-      "tracks": "Technical committees",
+      "events": "Events held",
+      "points": "Points this month",
       "openSource": "Open source"
     },
     "pillarsTitle": "What we do",

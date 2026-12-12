@@ -123,7 +123,7 @@ export async function drawCard(facts: CardFacts): Promise<Blob> {
     `${weight} ${size}px ${/[؀-ۿ]/.test(text) ? arabic : latin}, sans-serif`;
 
   const [logo, photo] = await Promise.all([
-    loadImage(`${site.basePath}/brand/logo-icon-on-dark.webp`),
+    loadImage(`${site.basePath}/brand/logo-icon-on-dark.svg`),
     facts.photo ? loadImage(facts.photo) : null,
     // the page may not have used these weights yet, and a canvas doesn't wait for fonts
     ...[facts.name, facts.line, "EVOLVE 0123", ...facts.stats.map((s) => s.label)].flatMap((text) =>

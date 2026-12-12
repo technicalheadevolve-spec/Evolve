@@ -21,10 +21,10 @@ export async function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Image
-            src="/brand/logo-stacked-dark.webp"
+            src="/brand/logo-stacked-on-dark.svg"
             alt={site.fullName}
-            width={150}
-            height={142}
+            width={560}
+            height={531}
             className="h-28 w-auto"
           />
           <p className="mt-5 font-display text-sm font-bold tracking-[0.2em] text-secondary uppercase">

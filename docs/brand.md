@@ -59,19 +59,19 @@ token can't express the difference.
 - **Evolve to create impact** · **Knowledge. Technology. Community.**
 - Pillars: **Learn · Build · Create · Evolve**
 
-## ⚠️ Logo files needed
+## Logo files
 
-The files in `public/brand/` are **temporary crops from the brand board image**. They are
-low-resolution. The Media committee or the designer should replace them with official exports,
-**keeping the same file names** so nothing else needs to change:
+The logo is a vector drawing, so it stays sharp at any size. It was redrawn from the identity board,
+and lives in `scripts/logo.mjs`. To change it, edit the drawing there and run
+`node scripts/logo.mjs`, which writes all of these again:
 
-| File                       | Needed format                                                                                    |
-| -------------------------- | ------------------------------------------------------------------------------------------------ |
-| `logo-primary.png`         | Primary lockup, transparent background, ≥ 1800 px wide (SVG even better: add `logo-primary.svg`) |
-| `logo-primary-on-dark.png` | Same, with the navy parts in white, for dark mode                                                |
-| `logo-icon-on-dark.png`    | Icon only, navy parts in white, for dark mode                                                    |
-| `logo-icon.png`            | Icon only, transparent background, for light backgrounds                                         |
-| `logo-icon-dark.png`       | Icon only, for dark backgrounds                                                                  |
-| `logo-stacked-dark.png`    | Stacked lockup for dark backgrounds (footer)                                                     |
-| `app-icon.png`             | Square app icon (also used for `src/app/icon.png` favicon)                                       |
-| `brand-board.jpg`          | The full identity board                                                                          |
+| File                                           | Use                                       |
+| ---------------------------------------------- | ----------------------------------------- |
+| `logo-primary.svg`, `logo-primary-on-dark.svg` | Icon and wordmark, for light / dark areas |
+| `logo-icon.svg`, `logo-icon-on-dark.svg`       | Icon only, for light / dark areas         |
+| `logo-stacked-on-dark.svg`                     | Icon above the wordmark, for the footer   |
+| `share.png`                                    | The picture shown when a link is shared   |
+| `src/app/icon.png`                             | Browser tab icon                          |
+
+`brand-board.jpg` is the full identity board. If the designer has the original vector files, they can
+replace the SVGs under the same names; then remove the script.
