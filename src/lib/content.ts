@@ -263,6 +263,13 @@ export const toCalendarEvent = (e: Entry<"events">, locale: string): CalendarEve
 
 const tracks = z.array(trackSchema).parse(tracksData);
 const team = z.array(memberSchema).parse(teamData);
+for (const m of team) {
+  if (m.account && (m.group === "supervisors" || m.group === "advisors")) {
+    throw new Error(
+      `content/team.json: ${m.name} is staff, and staff pages are private: remove "account"`,
+    );
+  }
+}
 const spotlight = spotlightSchema.parse(spotlightData);
 
 const quiz = quizSchema.parse(quizData);
