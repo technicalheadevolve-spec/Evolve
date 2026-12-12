@@ -3,8 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
-import type { CalendarEvent } from "@/lib/calendar";
-import { site } from "@/lib/site";
+import { eventTypes, type SiteEvent } from "@/lib/events";
 import tracksData from "@content/tracks.json";
 import teamData from "@content/team.json";
 import spotlightData from "@content/spotlight.json";
@@ -118,16 +117,7 @@ const eventSchema = z.object({
   endTime: time.optional(),
   location: z.string(),
   track: z.string().optional(),
-  type: z.enum([
-    "workshop",
-    "session",
-    "ctf",
-    "hackathon",
-    "meetup",
-    "competition",
-    "trip",
-    "other",
-  ]),
+  type: z.enum(eventTypes),
   summary: z.string(),
   cover: z.string().optional(),
   registrationUrl: z.string().url().optional(),
@@ -238,25 +228,19 @@ export function getEntry<C extends CollectionName>(collection: C, slug: string, 
   return readEntry(collection, slug, locale);
 }
 
-export function splitEvents(events: Entry<"events">[]) {
-  const today = new Date().toISOString().slice(0, 10);
-  const upcoming = events
-    .filter((e) => (e.meta.endDate ?? e.meta.date) >= today)
-    .sort((a, b) => a.meta.date.localeCompare(b.meta.date));
-  const past = events.filter((e) => (e.meta.endDate ?? e.meta.date) < today);
-  return { upcoming, past };
-}
-
-export const toCalendarEvent = (e: Entry<"events">, locale: string): CalendarEvent => ({
+export const toSiteEvent = (e: Entry<"events">): SiteEvent => ({
   slug: e.slug,
+  href: `/events/${e.slug}`,
   title: e.meta.title,
   summary: e.meta.summary,
+  type: e.meta.type,
   location: e.meta.location,
   date: e.meta.date,
   endDate: e.meta.endDate,
   startTime: e.meta.startTime,
   endTime: e.meta.endTime,
-  url: `${site.url}/${locale}/events/${e.slug}/`,
+  track: e.meta.track,
+  registrationUrl: e.meta.registrationUrl,
 });
 
 // ---------- JSON getters ----------

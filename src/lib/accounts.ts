@@ -3,6 +3,8 @@
  * The database enforces the same rules (supabase/migrations/0001_accounts.sql): keep them in sync.
  */
 
+import type { SiteEvent } from "@/lib/events";
+
 export const UNIVERSITY_DOMAIN = "horus.edu.eg";
 
 const horusEmail = /^[a-z0-9._%+-]+@horus\.edu\.eg$/;
@@ -126,8 +128,8 @@ export type AllowlistEntry = {
   added_at: string;
 };
 
-/** An event from content/events, for the dashboard's lists. */
-export type EventOption = { slug: string; title: string; date: string };
+/** An event of the site, for the dashboard's lists. */
+export type EventOption = Pick<SiteEvent, "slug" | "href" | "title" | "date" | "type">;
 
 /** A workshop that tasks can belong to: events of type "workshop". */
 export type WorkshopOption = EventOption;

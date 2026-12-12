@@ -12,5 +12,7 @@ export const authRedirect = (locale: string, path: string) =>
  */
 export const afterSignIn = () => {
   const next = new URLSearchParams(window.location.search).get("next") ?? "";
-  return /^\/(events\/[a-z0-9-]+|member\?id=[0-9a-f-]{36})$/.test(next) ? next : "/dashboard";
+  return /^\/(events\/[a-z0-9-]+|events\/view\?id=[a-z0-9-]+|member\?id=[0-9a-f-]{36})$/.test(next)
+    ? next
+    : "/dashboard";
 };

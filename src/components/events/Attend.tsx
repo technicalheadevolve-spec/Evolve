@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { googleCalendarUrl, toIcs, type CalendarEvent } from "@/lib/calendar";
 import { cairoToday, cn } from "@/lib/utils";
 import { hasStoredSession, subscribeToSession } from "@/lib/session";
 import { site } from "@/lib/site";
@@ -21,16 +22,19 @@ const supabase = async () => (await import("@/lib/supabase")).getSupabase()!;
  */
 export function Attend({
   slug,
+  href,
   lastDay,
-  googleUrl,
+  calendar,
   icsPath,
 }: {
   slug: string;
+  /** the event's page, to come back to after signing in */
+  href: string;
   /** YYYY-MM-DD */
   lastDay: string;
-  googleUrl: string;
-  /** path of the .ics file, without the base path */
-  icsPath: string;
+  calendar: CalendarEvent;
+  /** path of the ready .ics file, without the base path; without one it is written on the spot */
+  icsPath?: string;
 }) {
   const t = useTranslations("Events.attend");
   const titleId = useId();
@@ -43,25 +47,52 @@ export function Attend({
 
   const link =
     "flex items-center gap-2.5 rounded-xl border border-ink/15 px-4 py-2.5 text-sm font-semibold transition-colors hover:border-secondary hover:bg-secondary/10";
+  const icsLabel = (
+    <>
+      <Icon name="calendar" className="size-4 text-gold-ink" />
+      {t("ics")}
+    </>
+  );
+
+  function downloadIcs() {
+    const ics = toIcs(calendar, t("reminder", { title: calendar.title }));
+    const file = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = file;
+    a.download = `${slug}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(file), 10_000);
+  }
+
   return (
     <div className="space-y-5 border-y border-ink/10 py-5">
-      {url && anonKey && <Rsvp slug={slug} />}
+      {url && anonKey && <Rsvp slug={slug} href={href} />}
       <div>
         <p id={titleId} className="mb-2.5 text-sm font-bold">
           {t("calendar")}
         </p>
         <ul aria-labelledby={titleId} className="grid gap-2">
           <li>
-            <a href={googleUrl} target="_blank" rel="noopener noreferrer" className={link}>
+            <a
+              href={googleCalendarUrl(calendar)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
               <Icon name="external" className="size-4 text-gold-ink" />
               {t("google")}
             </a>
           </li>
           <li>
-            <a href={`${site.basePath}${icsPath}`} download={`${slug}.ics`} className={link}>
-              <Icon name="calendar" className="size-4 text-gold-ink" />
-              {t("ics")}
-            </a>
+            {icsPath ? (
+              <a href={`${site.basePath}${icsPath}`} download={`${slug}.ics`} className={link}>
+                {icsLabel}
+              </a>
+            ) : (
+              <button type="button" onClick={downloadIcs} className={cn(link, "w-full")}>
+                {icsLabel}
+              </button>
+            )}
           </li>
         </ul>
       </div>
@@ -69,7 +100,7 @@ export function Attend({
   );
 }
 
-function Rsvp({ slug }: { slug: string }) {
+function Rsvp({ slug, href }: { slug: string; href: string }) {
   const t = useTranslations("Events.attend");
   const signedIn = useSyncExternalStore(subscribeToSession, hasStoredSession, () => false);
   // null until loaded; RSVP stays hidden if the database can't answer (or 0006 hasn't run)
@@ -160,7 +191,7 @@ function Rsvp({ slug }: { slug: string }) {
         </button>
       ) : (
         <Link
-          href={`/account/signin?next=/events/${slug}`}
+          href={`/account/signin?next=${encodeURIComponent(href)}`}
           className={cn(base, "bg-secondary text-primary hover:bg-secondary-600")}
         >
           {t("signIn")}

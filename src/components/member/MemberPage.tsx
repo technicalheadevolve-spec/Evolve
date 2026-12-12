@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { accountsEnabled, getSupabase } from "@/lib/supabase";
 import type { EventOption } from "@/lib/accounts";
+import { useLiveEvents } from "@/lib/live-events";
 import { memberHref, pointKinds, type MemberCard } from "@/lib/points";
 import { useAuth } from "@/components/account/AuthProvider";
 import { Notice } from "@/components/account/Field";
@@ -21,7 +22,6 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 
-type PageEvent = EventOption & { workshop: boolean };
 type Loaded = { id: string; card: MemberCard | null; failed: boolean };
 
 /**
@@ -29,7 +29,13 @@ type Loaded = { id: string; card: MemberCard | null; failed: boolean };
  * signed-in people only. The database decides what comes back and never sends the person's
  * email, student ID or tasks.
  */
-export function MemberPage({ events, tracks }: { events: PageEvent[]; tracks: TrackOption[] }) {
+export function MemberPage({
+  builtEvents,
+  tracks,
+}: {
+  builtEvents: EventOption[];
+  tracks: TrackOption[];
+}) {
   const t = useTranslations("Points");
   const ta = useTranslations("Account");
   const locale = useLocale();
@@ -40,6 +46,8 @@ export function MemberPage({ events, tracks }: { events: PageEvent[]; tracks: Tr
   const validId = /^[0-9a-f-]{36}$/.test(id);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const userId = session?.user.id;
+  const live = useLiveEvents().events;
+  const events = [...builtEvents, ...live].sort((a, b) => b.date.localeCompare(a.date));
 
   useEffect(() => {
     if (!accountsEnabled || !ready || !validId) return;
@@ -79,7 +87,8 @@ export function MemberPage({ events, tracks }: { events: PageEvent[]; tracks: Tr
   // an event that was removed from the site is left out; the points for it stay in the total
   const attended = events.filter((e) => card.attended.includes(e.slug));
   const workshops = events.filter(
-    (e) => e.workshop && (card.workshops.includes(e.slug) || card.attended.includes(e.slug)),
+    (e) =>
+      e.type === "workshop" && (card.workshops.includes(e.slug) || card.attended.includes(e.slug)),
   );
   const committee = tracks.find((x) => x.slug === card.track)?.name;
 
@@ -120,7 +129,7 @@ export function MemberPage({ events, tracks }: { events: PageEvent[]; tracks: Tr
             <section aria-labelledby="events-title">
               <PanelHeading id="events-title" title={t("page.otherEvents")} />
               <EventList
-                events={attended.filter((e) => !e.workshop)}
+                events={attended.filter((e) => e.type !== "workshop")}
                 empty={t("page.noEvents")}
                 locale={locale}
               />
@@ -154,7 +163,7 @@ function EventList({
   empty,
   locale,
 }: {
-  events: PageEvent[];
+  events: EventOption[];
   empty: string;
   locale: string;
 }) {
@@ -165,10 +174,7 @@ function EventList({
         <li key={e.slug} className="flex items-start gap-3 px-5 py-4">
           <Icon name="calendar" className="mt-0.5 size-5 shrink-0 text-gold-ink" />
           <div>
-            <Link
-              href={`/events/${e.slug}`}
-              className="font-semibold underline-offset-4 hover:underline"
-            >
+            <Link href={e.href} className="font-semibold underline-offset-4 hover:underline">
               {e.title}
             </Link>
             <p className="text-sm text-ink/70">{formatDay(e.date, locale)}</p>

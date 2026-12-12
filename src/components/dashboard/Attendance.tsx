@@ -21,16 +21,19 @@ import {
 
 /**
  * Who said "I'm going" to an event and who really came. Confirming someone gives them points.
- * The database decides who a leader sees (their own committee; everyone for leaders of all
- * committees and the Events committee) and lets only the second group confirm.
+ * Only the head and co-heads of HR and the leaders of all committees confirm. The Events committee
+ * sees everyone too, and other heads their own committee. The database enforces this (0011).
  */
 export function Attendance({
   events,
+  initialSlug,
   tracks,
   scope,
   selfId,
 }: {
+  /** newest first */
   events: EventOption[];
+  initialSlug?: string;
   tracks: TrackOption[];
   scope: string | null;
   selfId: string;
@@ -38,7 +41,9 @@ export function Attendance({
   const t = useTranslations("Dashboard");
   const tp = useTranslations("Points");
   const locale = useLocale();
-  const [slug, setSlug] = useState(events[0]?.slug ?? "");
+  // the latest event that has started is the one people are taking attendance for
+  const [picked, setSlug] = useState(initialSlug);
+  const slug = picked ?? (events.find((e) => e.date <= cairoToday()) ?? events.at(-1))?.slug ?? "";
   const [loaded, setLoaded] = useState<{ slug: string; people: RosterEntry[] | null } | null>(null);
   const [message, setMessage] = useState<Message>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -56,9 +61,14 @@ export function Attendance({
 
   const ready = loaded?.slug === slug;
   const people = ready ? loaded.people : null;
-  const limited = scope && scope !== "events" ? tracks.find((x) => x.slug === scope)?.name : null;
-  const started = (events.find((e) => e.slug === slug)?.date ?? "") <= cairoToday();
-  const canConfirm = !limited && started;
+  const confirms = !scope || scope === "hr";
+  const date = events.find((e) => e.slug === slug)?.date ?? "";
+  const started = date <= cairoToday();
+  // Once the day is over and attendance was taken, whoever said they're going and isn't confirmed
+  // was absent. Nothing is recorded for that: confirming them later just removes the mark.
+  const taken = date < cairoToday() && Boolean(people?.some((p) => p.attended));
+  const absent = (p: RosterEntry) => taken && p.going && !p.attended;
+  const canConfirm = confirms && started;
 
   async function toggle(p: RosterEntry) {
     setBusy(p.member_id);
@@ -95,7 +105,13 @@ export function Attendance({
         id="attendance-title"
         title={tp("attendance.title")}
         subtitle={
-          limited ? tp("attendance.textCommittee", { committee: limited }) : tp("attendance.text")
+          confirms
+            ? tp("attendance.text")
+            : scope === "events"
+              ? tp("attendance.textEvents")
+              : tp("attendance.textCommittee", {
+                  committee: tracks.find((x) => x.slug === scope)?.name ?? scope,
+                })
         }
       />
       {events.length === 0 ? (
@@ -121,7 +137,7 @@ export function Attendance({
               </select>
             )}
           </Field>
-          {!limited && !started && <Notice tone="info">{tp("attendance.notYet")}</Notice>}
+          {confirms && !started && <Notice tone="info">{tp("attendance.notYet")}</Notice>}
           {canConfirm && (
             <form onSubmit={addPerson} className="flex max-w-xl flex-wrap items-start gap-3">
               <Field
@@ -157,9 +173,10 @@ export function Attendance({
           ) : (
             <div>
               <p role="status" className="mb-3 font-semibold">
-                {tp("attendance.summary", {
+                {tp(taken ? "attendance.summaryAbsent" : "attendance.summary", {
                   going: people.filter((p) => p.going).length,
                   attended: people.filter((p) => p.attended).length,
+                  absent: people.filter(absent).length,
                 })}
               </p>
               <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-surface">
@@ -179,6 +196,7 @@ export function Attendance({
                           <bdi dir="ltr">{p.student_id ?? p.email}</bdi>
                         </p>
                       </div>
+                      {absent(p) && <Badge tone="red">{tp("attendance.absent")}</Badge>}
                       {!p.going && <Badge tone="muted">{tp("attendance.walkIn")}</Badge>}
                       <Badge tone="muted">
                         {p.track

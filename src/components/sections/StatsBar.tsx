@@ -1,11 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
-import { getEntries, splitEvents } from "@/lib/content";
+import { getEntries, toSiteEvent } from "@/lib/content";
+import { lastDay } from "@/lib/events";
+import { cairoToday } from "@/lib/utils";
 import { LiveStats } from "./LiveStats";
 
 export async function StatsBar() {
   const t = await getTranslations("Home.stats");
-  const { past } = splitEvents(getEntries("events", await getLocale()));
+  const events = getEntries("events", await getLocale()).map(toSiteEvent);
   return (
     <section className="bg-band text-white">
       <LiveStats
@@ -15,10 +17,8 @@ export async function StatsBar() {
           suffix: site.members.replace(/\d/g, ""),
           label: t("members"),
         }}
-        others={[
-          { value: site.committees, label: t("committees") },
-          { value: past.length, label: t("events") },
-        ]}
+        committees={{ value: site.committees, label: t("committees") }}
+        events={{ days: events.map(lastDay), builtOn: cairoToday(), label: t("events") }}
         last={{ value: 100, suffix: "%", label: t("openSource") }}
         pointsLabel={t("points")}
       />
