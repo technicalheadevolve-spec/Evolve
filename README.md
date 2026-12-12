@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/brand/logo-primary.png" alt="EVOLVE · AISU HUE Community" width="420" />
+  <img src="public/brand/logo-primary.svg" alt="EVOLVE · AISU HUE Community" width="420" />
 
   <h3>Evolve to create impact</h3>
   <p>Knowledge. Technology. Community.</p>
