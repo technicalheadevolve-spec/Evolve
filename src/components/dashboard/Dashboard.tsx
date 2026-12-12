@@ -89,7 +89,9 @@ export function Dashboard({
   const needsWorkshop = (node: React.ReactNode) =>
     workshop ? node : <Empty icon="calendar">{t("noWorkshops")}</Empty>;
   const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
-  const myPoints = <MyPoints profile={profile} events={events} onSaved={reloadProfile} />;
+  const myPoints = (
+    <MyPoints profile={profile} events={events} tracks={tracks} onSaved={reloadProfile} />
+  );
   const leaderboard = <Leaderboard tracks={tracks} selfId={profile.id} />;
   // A committee head leads one committee; everyone else with a leader account leads them all.
   const scope = profile.committee_scope;

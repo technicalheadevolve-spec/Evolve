@@ -625,6 +625,18 @@
       "reason_needed": "Write a reason (at least 3 characters).",
       "not_allowed": "Your account can't do this.",
       "unknown": "Something went wrong. Check your connection and try again."
+    },
+    "card": {
+      "title": "My card",
+      "sky": "Every star is something you did: an event you came to, a task you finished or a competition. Your sky grows with you.",
+      "emptySky": "Every star on it is something you do. Come to the next event and the first one appears.",
+      "share": "Share my card",
+      "download": "Download the picture",
+      "place": "Place",
+      "events": "Events",
+      "tasks": "Tasks",
+      "alt": "EVOLVE card: {name}, {line}, {points, plural, one {# point} other {# points}}",
+      "failed": "Could not make the card. Reload the page and try again."
     }
   },
   "Leaderboard": {
