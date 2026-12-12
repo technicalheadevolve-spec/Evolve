@@ -6,8 +6,8 @@ the Board) create tasks and follow every member's progress.
 The website is static files on GitHub Pages, so accounts live in [Supabase](https://supabase.com)
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
-`0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql` and `0005_co_heads.sql`, run in
-that order.
+`0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
+`0005_co_heads.sql` and `0006_event_rsvps.sql`, run in that order.
 
 ## Who gets which account
 
@@ -63,13 +63,22 @@ committee they want to join (or a leader of all committees) approves or rejects 
 **Dashboard → Requests**; approving moves the member at once. The head of the committee they are
 leaving sees the request too, without deciding it.
 
+## RSVPs
+
+The page of an event that isn't over yet has an **I'm going** button for signed-in people (visitors
+are asked to sign in first, then come back to the event). Everyone sees how many are going, never
+who. Leaders see the names in **Dashboard → Attendance**: everyone for leaders of all committees and
+for the head and co-heads of the Events committee, and only their own committee for the other heads.
+
+The button stays hidden until `0006_event_rsvps.sql` has run. "Add to calendar" needs no account.
+
 ## Set it up (once)
 
 1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql` and `0005_co_heads.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql` and `0006_event_rsvps.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -120,5 +129,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0006_attendance.sql`, run it the same way, and update the types in
+`supabase/migrations/0007_points.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

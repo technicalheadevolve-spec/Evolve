@@ -121,5 +121,17 @@ export type AllowlistEntry = {
   added_at: string;
 };
 
-/** A workshop that tasks can belong to: events of type "workshop" from content/events. */
-export type WorkshopOption = { slug: string; title: string; date: string };
+/** An event from content/events, for the dashboard's lists. */
+export type EventOption = { slug: string; title: string; date: string };
+
+/** A workshop that tasks can belong to: events of type "workshop". */
+export type WorkshopOption = EventOption;
+
+/** Someone who said they are going to an event, from the event_attendees() database function. */
+export type Attendee = {
+  full_name: string | null;
+  email: string;
+  student_id: string | null;
+  track: string | null;
+  created_at: string;
+};

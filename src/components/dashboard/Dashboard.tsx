@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { accountsEnabled, getSupabase } from "@/lib/supabase";
-import type { WorkshopOption } from "@/lib/accounts";
+import type { EventOption, WorkshopOption } from "@/lib/accounts";
 import { useAuth } from "@/components/account/AuthProvider";
 import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
@@ -18,15 +18,19 @@ import { LeaderMembers } from "./LeaderMembers";
 import { LeaderAccess } from "./LeaderAccess";
 import { LeaderRequests } from "./LeaderRequests";
 import { Committees } from "./Committees";
+import { Attendance } from "./Attendance";
 
-type LeaderTab = "members" | "tasks" | "requests" | "committees" | "leaders" | "profile";
+type LeaderTab =
+  "members" | "tasks" | "attendance" | "requests" | "committees" | "leaders" | "profile";
 type MemberTab = "tasks" | "profile";
 
 export function Dashboard({
   workshops,
+  events,
   tracks,
 }: {
   workshops: WorkshopOption[];
+  events: EventOption[];
   tracks: TrackOption[];
 }) {
   const t = useTranslations("Dashboard");
@@ -117,6 +121,7 @@ export function Dashboard({
               tabs={[
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
+                { key: "attendance", label: t("tabs.attendance"), icon: "calendar" },
                 { key: "requests", label: t("tabs.requests"), icon: "arrow" },
                 { key: "committees", label: t("tabs.committees"), icon: "spark" },
                 ...(scope
@@ -139,6 +144,9 @@ export function Dashboard({
                 needsWorkshop(
                   <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
                 )}
+              {leaderTab === "attendance" && (
+                <Attendance events={events} tracks={tracks} scope={scope} />
+              )}
               {leaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
               {leaderTab === "committees" && <Committees tracks={tracks} scope={scope} />}
               {leaderTab === "leaders" && !scope && (

@@ -16,6 +16,8 @@ Create `content/events/<yyyy-mm>-<short-name>.mdx`. The file name becomes the UR
 title: "CTF Night"
 date: "2027-03-10" # YYYY-MM-DD (required)
 endDate: "2027-03-11" # optional, for multi-day events
+startTime: "18:00" # optional, Egypt time, 24-hour
+endTime: "20:00" # optional
 location: "Horus University, Lab 3"
 type: "ctf" # workshop | session | ctf | hackathon | meetup | competition | other
 track: "cybersecurity" # optional, a slug from content/tracks.json
@@ -25,6 +27,10 @@ registrationUrl: "https://forms.gle/..." # optional
 
 Write the full description here in **Markdown**.
 ```
+
+Until the event is over its page has **Add to calendar** (with a reminder one day before in the
+Apple, Outlook and phone version) and **I'm going**. Set `startTime` so the calendar entry has the
+right hour; without it the event takes the whole day.
 
 ### Event photos
 
@@ -162,6 +168,12 @@ Set `name` back to `null` to show the "coming soon" placeholder again.
 
 `content/tracks.json` lists the 8 committees. Each one has its own page at `/tracks/<slug>/`.
 Change a `slug` only if you also update every `track:` field that points to it.
+
+### The "Which committee fits you?" quiz
+
+The questions on the home page are in `content/quiz.json`. Each answer has `fits`: how many points
+(1 to 3) it gives to each committee. The committee with the most points is suggested. When you change
+it, make sure every committee can still win.
 
 ## UI text (buttons, headings, navigation)
 
