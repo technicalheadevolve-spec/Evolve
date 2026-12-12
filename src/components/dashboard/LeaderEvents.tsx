@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { EventOption } from "@/lib/accounts";
-import { eventTypes, rowToEvent, type EventRow } from "@/lib/events";
+import { eventTypes, posterImage, rowToEvent, type EventRow } from "@/lib/events";
 import { refreshLiveEvents, useLiveEvents } from "@/lib/live-events";
+import { removePoster, uploadPoster, type NewPoster } from "@/lib/posters";
 import { getSupabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { Field, Notice, SubmitButton, inputClass } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { Attendance } from "./Attendance";
+import { PosterPicker } from "./PosterPicker";
 import { Empty, PanelHeading, formatDay, type Message, type TrackOption } from "./shared";
 
 type View = "manage" | "attendance";
@@ -135,6 +137,7 @@ function ManageEvents({
       setMessage({ tone: "error", text: inUse ? t("inUse") : td("saveFailed") });
       return;
     }
+    void removePoster(row.poster);
     setMessage({ tone: "success", text: t("deleted") });
     if (editing?.slug === row.slug) setEditing(null);
     await refreshLiveEvents();
@@ -281,8 +284,11 @@ function EventEditor({
   const types = useTranslations("Events.types");
   const locale = useLocale();
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  // the saved poster's name, a new picture, or null for none
+  const [poster, setPoster] = useState<string | NewPoster | null>(row?.poster ?? null);
 
   useEffect(() => {
     if (row) goToEditor();
@@ -336,14 +342,29 @@ function EventEditor({
     }
 
     setBusy(true);
+    setFailed(null);
+    const picked = poster !== null && typeof poster !== "string";
+    const file = picked ? await uploadPoster(poster) : poster;
+    if (picked && !file) {
+      setBusy(false);
+      setFailed(t("poster.uploadFailed"));
+      return;
+    }
     const table = getSupabase()!.from("events");
     const { error } = row
-      ? await table.update(values).eq("slug", row.slug)
-      : await table.insert(values);
+      ? await table.update({ ...values, poster: file }).eq("slug", row.slug)
+      : await table.insert({ ...values, poster: file });
     setBusy(false);
-    setFailed(Boolean(error));
-    if (error) return;
-    if (!row) formEl.reset();
+    if (error) {
+      if (picked) void removePoster(file);
+      setFailed(td("saveFailed"));
+      return;
+    }
+    if (row && row.poster !== file) void removePoster(row.poster);
+    if (!row) {
+      formEl.reset();
+      setPoster(null);
+    }
     await onSaved(row ? t("updated") : t("created"));
   }
 
@@ -422,7 +443,6 @@ function EventEditor({
         {row ? t("editTitle") : t("new")}
       </h2>
       <form onSubmit={onSubmit} noValidate className="space-y-4">
-        {failed && <Notice tone="error">{td("saveFailed")}</Notice>}
         {languageFields(main, true)}
         <details
           className="rounded-xl border border-ink/10 p-4"
@@ -431,6 +451,13 @@ function EventEditor({
           <summary className="cursor-pointer text-sm font-semibold">{t(`also.${other}`)}</summary>
           <div className="mt-4 space-y-4">{languageFields(other, false)}</div>
         </details>
+        <PosterPicker
+          src={typeof poster === "string" ? posterImage(poster).src : (poster?.url ?? null)}
+          busy={preparing}
+          onBusy={setPreparing}
+          onPick={setPoster}
+          onRemove={() => setPoster(null)}
+        />
         <Field label={t("type")}>
           {({ id }) => (
             <select
@@ -506,8 +533,9 @@ function EventEditor({
             />
           )}
         </Field>
+        {failed && <Notice tone="error">{failed}</Notice>}
         <div className="flex flex-wrap gap-2">
-          <SubmitButton busy={busy} fullWidth={false}>
+          <SubmitButton busy={busy || preparing} fullWidth={false}>
             {busy ? td("saving") : row ? td("save") : t("add")}
           </SubmitButton>
           {row && (

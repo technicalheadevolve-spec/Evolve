@@ -9,8 +9,8 @@ even directly on github.com (open a file → ✏️ → "Propose changes").
 ## Add an event
 
 The quick way is the website itself: committee heads and co-heads add events in **Dashboard → Events**
-(see [accounts](accounts.md#events)). Use a file, as below, when the event needs photos, videos or its
-own picture when the link is shared.
+(see [accounts](accounts.md#events)). Use a file, as below, when the event needs a photo gallery, videos
+or its own picture when the link is shared.
 
 Create `content/events/<yyyy-mm>-<short-name>.mdx`. The file name becomes the URL:
 `content/events/2027-03-ctf-night.mdx` → `evolve-hue.me/en/events/2027-03-ctf-night/`

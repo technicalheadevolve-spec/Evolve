@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql` and `0011_events.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql`, `0011_events.sql` and `0012_event_posters.sql`, run in that order.
 
 ## Who gets which account
 
@@ -77,11 +77,14 @@ deploy: on the Events page, the home page and the page of their committee.
   site show it.
 - An event with tasks, or one people already got points for, can't be deleted; it can be edited.
 - Events that are files in `content/events/` show in the same list but are edited in the files (see
-  the [content guide](content-guide.md#add-an-event)). Use a file when the event needs photos,
-  videos or its own picture when the link is shared: dashboard events have text only.
+  the [content guide](content-guide.md#add-an-event)). Use a file when the event needs a photo
+  gallery, videos or its own picture when the link is shared.
+- **Poster:** one picture (JPG, PNG or WebP). The browser makes it a JPEG of at most 1600 px before
+  uploading it. It shows on the event's card and page.
 
-Dashboard events live in the `events` table. Until `0011_events.sql` has run, the site shows the
-files only.
+Dashboard events live in the `events` table, and posters in the public Storage bucket
+`event-posters`. Changing or deleting a poster, or deleting its event, removes the file. Until
+`0011_events.sql` and `0012_event_posters.sql` have both run, the site shows the files only.
 
 ## RSVPs
 
@@ -162,7 +165,7 @@ not on our servers, other members don't see it, and it has to be added again on 
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql` and `0011_events.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql`, `0011_events.sql` and `0012_event_posters.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -214,5 +217,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0012_resources.sql`, run it the same way, and update the types in
+`supabase/migrations/0013_resources.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.
