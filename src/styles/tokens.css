@@ -1,0 +1,77 @@
+/*
+ * EVOLVE design tokens: the one place that sets colour, type, spacing and radii.
+ * Change a value here and the whole site follows. Components use the utilities these create
+ * (bg-canvas, text-gold-ink, font-display, rounded-cartouche...), never raw values.
+ *
+ * Palette: the inlay stones of Egyptian jewellery (gold, lapis, turquoise, carnelian) on a night
+ * sky (dark) or sandstone (light).
+ */
+
+:root {
+  /* text and grounds: sandstone by day */
+  --ink: #0f1b36;
+  --canvas: #ece0c8;
+  --surface: #f8f1e1;
+  --band: #14306e;
+  /* stones, dark enough to read as text on sandstone */
+  --gold-ink: #7a4c00;
+  --turquoise: #0a6863;
+  --lapis: #1f459c;
+  --carnelian: #a8321f;
+  /* the star ceiling in the hero */
+  --star: #1f459c;
+  --trace: #0a7a74;
+  color-scheme: light;
+}
+
+:root.dark {
+  /* the painted ceiling by night */
+  --ink: #ece6d8;
+  --canvas: #07111b;
+  --surface: #0c1a2b;
+  --band: #0c2147;
+  --gold-ink: #e8b44a;
+  --turquoise: #52cfc5;
+  --lapis: #8fb0f5;
+  --carnelian: #f28570;
+  --star: #e8b44a;
+  --trace: #52cfc5;
+  color-scheme: dark;
+}
+
+/* The same in both themes: gold fills, and the night colour for text on them. */
+@theme {
+  --color-primary: #07111b;
+  --color-primary-700: #0c2147;
+  --color-primary-600: #14306e;
+  --color-secondary: #e8b44a;
+  --color-secondary-600: #d39a2a;
+  --color-neutral: #f8f1e1;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-band: var(--band);
+  --color-gold-ink: var(--gold-ink);
+  --color-turquoise: var(--turquoise);
+  --color-lapis: var(--lapis);
+  --color-accent: var(--carnelian);
+
+  /* Both families were drawn for Arabic and Latin together, so the two languages match. */
+  --font-sans: var(--font-readex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-messiri), var(--font-readex), ui-serif, serif;
+}
+
+@theme {
+  /* type */
+  --text-hero: clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
+  --text-hero--line-height: 1.06;
+  --text-title: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  --text-title--line-height: 1.15;
+  /* space between the sections of a page */
+  --spacing-section: clamp(4.5rem, 3rem + 5vw, 8rem);
+  /* radii: the full oval belongs to cartouches and buttons */
+  --radius-cartouche: 9999px;
+}

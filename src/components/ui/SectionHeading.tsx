@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Centered title with the red underline used on the brand board. */
+/** A section's title, with an optional line of text under it. */
 export function SectionHeading({
   id,
   title,
@@ -18,23 +18,16 @@ export function SectionHeading({
     <div className={cn("mb-10", align === "center" ? "text-center" : "text-start")}>
       <h2
         id={id}
-        className={cn("text-3xl font-extrabold sm:text-4xl", light ? "text-white" : "text-ink")}
+        className={cn("text-title font-bold text-balance", light ? "text-white" : "text-ink")}
       >
         {title}
       </h2>
-      <span
-        className={cn(
-          "mt-4 block h-1 w-16 rounded-full bg-accent",
-          align === "center" && "mx-auto",
-        )}
-        aria-hidden="true"
-      />
       {subtitle && (
         <p
           className={cn(
-            "mt-4 text-lg",
+            "mt-3 max-w-2xl text-lg",
             light ? "text-white/70" : "text-ink/70",
-            align === "center" && "mx-auto max-w-2xl",
+            align === "center" && "mx-auto",
           )}
         >
           {subtitle}

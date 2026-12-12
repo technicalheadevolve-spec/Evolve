@@ -1,27 +1,23 @@
 import { getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
-import { getTracks } from "@/lib/content";
+import { getEntries, splitEvents } from "@/lib/content";
 
 export async function StatsBar() {
   const t = await getTranslations("Home.stats");
   const stats = [
     { value: site.members, label: t("members") },
     { value: String(site.committees), label: t("committees") },
-    {
-      value: String(getTracks().filter((tr) => tr.group === "technical").length),
-      label: t("tracks"),
-    },
-    { value: "100%", label: t("openSource") },
+    { value: String(splitEvents(getEntries("events", "en")).past.length), label: t("events") },
   ];
   return (
     <section className="bg-band text-white">
-      <dl className="container-page grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
+      <dl className="container-page flex flex-wrap gap-x-16 gap-y-6 py-9">
         {stats.map((s) => (
-          <div key={s.label}>
-            <dd className="font-display text-3xl font-extrabold text-secondary sm:text-4xl">
+          <div key={s.label} className="flex items-baseline gap-3">
+            <dt className="order-2 text-white/80">{s.label}</dt>
+            <dd dir="ltr" className="font-display text-5xl font-bold text-secondary">
               {s.value}
             </dd>
-            <dt className="mt-1 text-sm tracking-wider text-white/70 uppercase">{s.label}</dt>
           </div>
         ))}
       </dl>

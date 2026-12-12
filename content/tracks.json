@@ -4,6 +4,10 @@
     "code": "TRK-01",
     "group": "technical",
     "icon": "brain",
+    "symbol": {
+      "en": "The ibis, for knowledge and writing",
+      "ar": "أبو منجل، رمز المعرفة والكتابة"
+    },
     "name": {
       "en": "AI / ML",
       "ar": "الذكاء الاصطناعي وتعلم الآلة"
@@ -37,6 +41,10 @@
     "code": "TRK-02",
     "group": "technical",
     "icon": "shield",
+    "symbol": {
+      "en": "The jackal, guardian of the gate",
+      "ar": "ابن آوى، حارس البوابة"
+    },
     "name": {
       "en": "Cybersecurity / CTFs",
       "ar": "الأمن السيبراني ومسابقات CTF"
@@ -70,6 +78,10 @@
     "code": "TRK-03",
     "group": "technical",
     "icon": "code",
+    "symbol": {
+      "en": "The djed pillar, for what stands firm",
+      "ar": "عمود الجد، رمز الثبات"
+    },
     "name": {
       "en": "Technology & Software",
       "ar": "التكنولوجيا والبرمجيات"
@@ -103,6 +115,10 @@
     "code": "TRK-04",
     "group": "technical",
     "icon": "play",
+    "symbol": {
+      "en": "The eye of Horus, the falcon's sight",
+      "ar": "عين حورس، بصر الصقر"
+    },
     "name": {
       "en": "Game Development",
       "ar": "تطوير الألعاب"
@@ -136,6 +152,10 @@
     "code": "SEC-01",
     "group": "non-technical",
     "icon": "users",
+    "symbol": {
+      "en": "The ankh, the sign of life",
+      "ar": "العنخ، علامة الحياة"
+    },
     "name": {
       "en": "Human Resources",
       "ar": "الموارد البشرية"
@@ -165,6 +185,10 @@
     "code": "SEC-02",
     "group": "non-technical",
     "icon": "megaphone",
+    "symbol": {
+      "en": "The river boat, between two banks",
+      "ar": "مركب النيل، بين ضفتين"
+    },
     "name": {
       "en": "Public Relations",
       "ar": "العلاقات العامة"
@@ -194,6 +218,10 @@
     "code": "SEC-03",
     "group": "non-technical",
     "icon": "calendar",
+    "symbol": {
+      "en": "The horizon, where the sun rises",
+      "ar": "الأفق، حيث تشرق الشمس"
+    },
     "name": {
       "en": "Events & Operations",
       "ar": "الفعاليات والعمليات"
@@ -223,6 +251,10 @@
     "code": "SEC-04",
     "group": "non-technical",
     "icon": "camera",
+    "symbol": {
+      "en": "The scribe's palette and reed pen",
+      "ar": "لوحة الكاتب وقلم البوص"
+    },
     "name": {
       "en": "Media & Content",
       "ar": "الميديا وصناعة المحتوى"

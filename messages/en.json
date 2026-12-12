@@ -41,9 +41,10 @@
       "members": "Members",
       "committees": "Committees",
       "tracks": "Technical committees",
-      "openSource": "Open source"
+      "openSource": "Open source",
+      "events": "Events so far"
     },
-    "pillarsTitle": "What we do",
+    "pillarsTitle": "How you evolve",
     "pillars": {
       "learn": {
         "title": "Learn",
@@ -68,7 +69,11 @@
     "eventsSubtitle": "Workshops, CTFs, hackathons and meetups.",
     "noUpcoming": "No upcoming events right now. Follow us on Instagram for announcements.",
     "ctaTitle": "Ready to evolve?",
-    "ctaText": "Membership is open to every Horus University student, whatever your faculty or level."
+    "ctaText": "Membership is open to every Horus University student, whatever your faculty or level.",
+    "tracksTechnical": "Technical",
+    "tracksOther": "Creative and operations",
+    "recentTitle": "Latest events",
+    "recentSubtitle": "What we have been doing. New dates are announced here and on Instagram."
   },
   "About": {
     "title": "About EVOLVE",

@@ -42,8 +42,8 @@ export function Header() {
             height={50}
             className="hidden h-10 w-auto dark:block"
           />
-          <span className="font-display text-xl font-extrabold tracking-wider text-ink">
-            EVOLV<span className="text-secondary">E</span>
+          <span dir="ltr" className="text-xl font-bold tracking-wider text-ink">
+            EVOLV<span className="text-gold-ink">E</span>
           </span>
         </Link>
 

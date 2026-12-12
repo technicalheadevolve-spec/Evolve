@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Inter, Montserrat } from "next/font/google";
+import { El_Messiri, Readex_Pro } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing, isRtl } from "@/i18n/routing";
@@ -9,17 +9,20 @@ import { themeScript } from "@/lib/theme";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
+const messiri = El_Messiri({
+  subsets: ["arabic", "latin"],
+  variable: "--font-messiri",
   display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap" });
+const readex = Readex_Pro({
+  subsets: ["arabic", "latin"],
+  variable: "--font-readex",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f1e1" },
     { media: "(prefers-color-scheme: dark)", color: "#07111b" },
   ],
 };
@@ -53,7 +56,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
-      className={`${montserrat.variable} ${inter.variable} ${cairo.variable}`}
+      className={`${messiri.variable} ${readex.variable}`}
       // the theme script adds "dark" before React hydrates
       suppressHydrationWarning
     >

@@ -31,6 +31,8 @@ const trackSchema = z.object({
   code: z.string(),
   group: z.enum(["technical", "non-technical"]),
   icon: z.string(),
+  /** what the committee's Egyptian symbol stands for (drawn in components/theme/CommitteeSymbol) */
+  symbol: localized,
   name: localized,
   summary: localized,
   topics: z.array(localized),
