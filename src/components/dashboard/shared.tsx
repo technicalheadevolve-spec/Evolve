@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Profile, TaskStatus, WorkshopOption } from "@/lib/accounts";
@@ -203,7 +204,28 @@ export function Empty({ children, icon = "spark" }: { children: React.ReactNode;
 }
 
 /** Initials in a gold circle. */
-export function Avatar({ name, className }: { name: string; className?: string }) {
+export function Avatar({
+  name,
+  photo,
+  className,
+}: {
+  name: string;
+  /** a picture in /public, shown instead of the initials */
+  photo?: string;
+  className?: string;
+}) {
+  if (photo) {
+    return (
+      <Image
+        src={photo}
+        alt=""
+        width={320}
+        height={320}
+        sizes="48px"
+        className={cn("shrink-0 rounded-full object-cover", className)}
+      />
+    );
+  }
   const initials = name
     .split(/[\s@.]+/)
     .filter(Boolean)

@@ -1,4 +1,4 @@
-import { getEntries, getTracks, pick } from "@/lib/content";
+import { getEntries, getLeaderPhotos, getTracks, pick } from "@/lib/content";
 import { initLocale, privatePageMetadata, type LocaleParams } from "@/lib/page";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 
@@ -16,5 +16,12 @@ export default async function DashboardPage({ params }: LocaleParams) {
   // Tasks belong to workshops: events of type "workshop" in content/events
   const workshops = entries.filter((e) => e.meta.type === "workshop").map(option);
   const tracks = getTracks().map((tr) => ({ slug: tr.slug, name: pick(tr.name, locale) }));
-  return <Dashboard workshops={workshops} events={entries.map(option)} tracks={tracks} />;
+  return (
+    <Dashboard
+      workshops={workshops}
+      events={entries.map(option)}
+      tracks={tracks}
+      photos={getLeaderPhotos()}
+    />
+  );
 }

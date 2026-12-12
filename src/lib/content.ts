@@ -291,6 +291,15 @@ export const getCommitteeLeaders = (slug: string) => {
     .filter((m) => m.position && (m.track === slug || m.oversees?.includes(slug)))
     .sort((a, b) => rank(a) - rank(b));
 };
+
+/** Board members' photos for the dashboard. Staff are left out: their accounts stay private. */
+export const getLeaderPhotos = () =>
+  team.flatMap((m) =>
+    m.photo && (m.group === "leadership" || m.group === "heads")
+      ? [{ name: m.name, photo: m.photo, track: m.track, account: m.account }]
+      : [],
+  );
+export type LeaderPhoto = ReturnType<typeof getLeaderPhotos>[number];
 export const getSpotlight = () => spotlight;
 
 export const pick = (value: Localized, locale: string) => (locale === "ar" ? value.ar : value.en);

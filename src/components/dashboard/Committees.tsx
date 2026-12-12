@@ -12,6 +12,7 @@ import {
   type Profile,
   type RoleChange,
 } from "@/lib/accounts";
+import type { LeaderPhoto } from "@/lib/content";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
 import { MemberLink, Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
@@ -19,12 +20,34 @@ import { MemberLink, Avatar, Empty, PanelHeading, formatDay, type TrackOption } 
 type Candidate = Pick<Profile, "email" | "full_name" | "track">;
 type Message = { tone: "success" | "error"; text: string };
 
+const plain = (name: string) => name.trim().toLowerCase().replace(/\s+/g, " ");
+
+/**
+ * A leader's photo from the Team page: by the account linked to their card there, or by the same
+ * full name in the same committee. Anything less certain could show the wrong face.
+ */
+function photoOf(leader: CommitteeLeader, photos: LeaderPhoto[]) {
+  const name = plain(leader.full_name ?? "");
+  const card =
+    photos.find((p) => p.account && p.account === leader.member_id) ??
+    photos.find((p) => !p.account && p.track === leader.committee && plain(p.name) === name);
+  return card?.photo;
+}
+
 /**
  * The head and co-heads of each committee. Leaders of every committee assign and remove them
  * and see the log of role changes; a head or co-head sees their own committee's team. The
  * database enforces both (supabase/migrations/0005_co_heads.sql).
  */
-export function Committees({ tracks, scope }: { tracks: TrackOption[]; scope: string | null }) {
+export function Committees({
+  tracks,
+  scope,
+  photos,
+}: {
+  tracks: TrackOption[];
+  scope: string | null;
+  photos: LeaderPhoto[];
+}) {
   const t = useTranslations("Dashboard");
   const [leaders, setLeaders] = useState<CommitteeLeader[] | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
@@ -178,6 +201,7 @@ export function Committees({ tracks, scope }: { tracks: TrackOption[]; scope: st
               track={track}
               leaders={leaders.filter((x) => x.committee === track.slug)}
               candidates={candidates.filter((x) => x.track === track.slug)}
+              photos={photos}
               canManage={canManage}
               onAssign={(email, title) => assign(track.slug, email, title)}
               onChangeTitle={changeTitle}
@@ -205,6 +229,7 @@ function CommitteeCard({
   track,
   leaders,
   candidates,
+  photos,
   canManage,
   onAssign,
   onChangeTitle,
@@ -213,6 +238,7 @@ function CommitteeCard({
   track: TrackOption;
   leaders: CommitteeLeader[];
   candidates: Candidate[];
+  photos: LeaderPhoto[];
   canManage: boolean;
   onAssign: (email: string, title: LeaderTitle) => Promise<string | undefined>;
   onChangeTitle: (leader: CommitteeLeader, title: LeaderTitle) => Promise<void>;
@@ -251,7 +277,7 @@ function CommitteeCard({
             const coHead = leader.title === "co_head";
             return (
               <li key={leader.email} className="flex flex-wrap items-center gap-3">
-                <Avatar name={name} className="size-11" />
+                <Avatar name={name} photo={photoOf(leader, photos)} className="size-12" />
                 <div className="min-w-48 flex-1">
                   <p className="flex flex-wrap items-center gap-2 font-semibold">
                     {leader.member_id ? (

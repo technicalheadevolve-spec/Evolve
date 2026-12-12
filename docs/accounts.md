@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql` and `0009_leaderboard.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql` and `0010_public_totals.sql`, run in that order.
 
 ## Who gets which account
 
@@ -106,7 +106,7 @@ open them. That covers every staff email and every account with the Supervision 
 Advisor role. Don't put `account` on their cards in `content/team.json`; the build refuses it.
 
 To link a card on the public Team page to the person's page, put their account id in
-`content/team.json` as `account`.
+`content/team.json` as `account`. The Committees tab then shows their Team page photo too.
 
 ## Leaderboard
 
@@ -116,6 +116,12 @@ was cancelled later counts nowhere.
 
 Supervisors and advisors never appear. Anyone can take their name off in **My points → Privacy**:
 they keep their points and still see their own place.
+
+## Numbers on the home page
+
+The home page shows the points members earned this month, from `public_totals()`. Until there are any,
+it shows "100% open source" instead. The members number is `members` in `src/lib/site.ts` until more
+accounts than that exist; then it follows the accounts. Visitors only ever get these two totals.
 
 ## Member card
 
@@ -133,7 +139,7 @@ not on our servers, other members don't see it, and it has to be added again on 
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql` and `0009_leaderboard.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql` and `0010_public_totals.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -184,5 +190,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0010_hero_card.sql`, run it the same way, and update the types in
+`supabase/migrations/0011_resources.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

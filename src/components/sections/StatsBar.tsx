@@ -1,30 +1,27 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
-import { getTracks } from "@/lib/content";
+import { getEntries, splitEvents } from "@/lib/content";
+import { LiveStats } from "./LiveStats";
 
 export async function StatsBar() {
   const t = await getTranslations("Home.stats");
-  const stats = [
-    { value: site.members, label: t("members") },
-    { value: String(site.committees), label: t("committees") },
-    {
-      value: String(getTracks().filter((tr) => tr.group === "technical").length),
-      label: t("tracks"),
-    },
-    { value: "100%", label: t("openSource") },
-  ];
+  const { past } = splitEvents(getEntries("events", await getLocale()));
   return (
     <section className="bg-band text-white">
-      <dl className="container-page grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <dd className="font-display text-3xl font-extrabold text-secondary sm:text-4xl">
-              {s.value}
-            </dd>
-            <dt className="mt-1 text-sm tracking-wider text-white/70 uppercase">{s.label}</dt>
-          </div>
-        ))}
-      </dl>
+      <LiveStats
+        // "150+" in site.ts: the community's own count, larger than the number of accounts for now
+        members={{
+          value: Number.parseInt(site.members, 10),
+          suffix: site.members.replace(/\d/g, ""),
+          label: t("members"),
+        }}
+        others={[
+          { value: site.committees, label: t("committees") },
+          { value: past.length, label: t("events") },
+        ]}
+        last={{ value: 100, suffix: "%", label: t("openSource") }}
+        pointsLabel={t("points")}
+      />
     </section>
   );
 }

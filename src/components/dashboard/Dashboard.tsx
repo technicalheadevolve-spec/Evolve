@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { accountsEnabled, getSupabase } from "@/lib/supabase";
 import type { EventOption, WorkshopOption } from "@/lib/accounts";
+import type { LeaderPhoto } from "@/lib/content";
 import { useAuth } from "@/components/account/AuthProvider";
 import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
@@ -40,10 +41,12 @@ export function Dashboard({
   workshops,
   events,
   tracks,
+  photos,
 }: {
   workshops: WorkshopOption[];
   events: EventOption[];
   tracks: TrackOption[];
+  photos: LeaderPhoto[];
 }) {
   const t = useTranslations("Dashboard");
   const ta = useTranslations("Account");
@@ -175,7 +178,9 @@ export function Dashboard({
                 <LeaderPoints events={events} tracks={tracks} scope={scope} selfId={profile.id} />
               )}
               {leaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
-              {leaderTab === "committees" && <Committees tracks={tracks} scope={scope} />}
+              {leaderTab === "committees" && (
+                <Committees tracks={tracks} scope={scope} photos={photos} />
+              )}
               {leaderTab === "leaders" && !scope && (
                 <LeaderAccess selfId={profile.id} tracks={tracks} />
               )}
