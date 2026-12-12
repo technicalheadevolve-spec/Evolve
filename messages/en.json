@@ -177,7 +177,8 @@
     },
     "notFound": "This event isn't on the site any more.",
     "all": "All events",
-    "noDetails": "More details soon."
+    "noDetails": "More details soon.",
+    "openPoster": "Open the poster of {title}"
   },
   "Projects": {
     "title": "Projects",
@@ -573,6 +574,18 @@
         "endDate": "The last day is before the first.",
         "endTime": "The end has to be after the start.",
         "location": "Write the place."
+      },
+      "poster": {
+        "label": "Poster",
+        "add": "Add a poster",
+        "change": "Change it",
+        "remove": "Remove it",
+        "choose": "Choose the poster",
+        "preview": "The poster you chose",
+        "hint": "Optional. Write the date and place in the form too, not only on the picture.",
+        "failed": "This file can't be opened. Choose a JPG, PNG or WebP picture.",
+        "uploadFailed": "The poster couldn't be uploaded, so the event wasn't saved. Check your connection and try again.",
+        "preparing": "Preparing…"
       }
     }
   },

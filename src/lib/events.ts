@@ -36,6 +36,8 @@ export type SiteEvent = {
   /** the committee's slug */
   track?: string;
   registrationUrl?: string;
+  /** the poster or cover; the size is known for posters from the dashboard */
+  image?: { src: string; width?: number; height?: number };
 };
 
 /** A row of the `events` table. */
@@ -53,9 +55,18 @@ export type EventRow = {
   location: string;
   track: string | null;
   registration_url: string | null;
+  /** the file's name in Storage: <uuid>-<width>x<height>.jpg */
+  poster: string | null;
 };
 export const eventColumns =
-  "slug,title_ar,title_en,details_ar,details_en,type,starts_on,ends_on,start_time,end_time,location,track,registration_url";
+  "slug,title_ar,title_en,details_ar,details_en,type,starts_on,ends_on,start_time,end_time,location,track,registration_url,poster";
+
+/** Where a poster from the dashboard is, and its size. */
+export function posterImage(name: string) {
+  const [width, height] = name.slice(37, -4).split("x").map(Number);
+  const src = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/event-posters/${name}`;
+  return { src, width, height };
+}
 
 /** In the page's language, or the other one when it wasn't written. */
 export function rowToEvent(row: EventRow, locale: string): SiteEvent {
@@ -76,6 +87,7 @@ export function rowToEvent(row: EventRow, locale: string): SiteEvent {
     endTime: row.end_time ?? undefined,
     track: row.track ?? undefined,
     registrationUrl: row.registration_url ?? undefined,
+    image: row.poster ? posterImage(row.poster) : undefined,
   };
 }
 

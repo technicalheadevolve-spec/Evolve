@@ -241,6 +241,7 @@ export const toSiteEvent = (e: Entry<"events">): SiteEvent => ({
   endTime: e.meta.endTime,
   track: e.meta.track,
   registrationUrl: e.meta.registrationUrl,
+  image: e.meta.cover ? { src: e.meta.cover } : undefined,
 });
 
 // ---------- JSON getters ----------
