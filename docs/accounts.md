@@ -124,6 +124,9 @@ with a gold frame, for leaders), points, place, events and tasks. Each award is 
 place is left out for people who took their name off the leaderboard, and supervisors and advisors
 have no card. The picture is drawn in the browser (`src/lib/card-image.ts`) and never uploaded.
 
+People can put their photo on it. The photo stays in their browser's storage on that device, so it is
+not on our servers, other members don't see it, and it has to be added again on another device.
+
 ## Set it up (once)
 
 1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in

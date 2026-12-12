@@ -636,7 +636,20 @@
       "events": "Events",
       "tasks": "Tasks",
       "alt": "EVOLVE card: {name}, {line}, {points, plural, one {# point} other {# points}}",
-      "failed": "Could not make the card. Reload the page and try again."
+      "failed": "Could not make the card. Reload the page and try again.",
+      "photo": {
+        "add": "Add my photo",
+        "change": "Change photo",
+        "remove": "Remove photo",
+        "choose": "Choose a photo",
+        "private": "Your photo is saved on this device only. Other members don't see it unless you share your card.",
+        "position": "Photo position. Drag it, or use the arrow keys.",
+        "hint": "Drag the photo until your face is in the middle.",
+        "zoom": "Zoom",
+        "use": "Use this photo",
+        "cancel": "Cancel",
+        "failed": "This file can't be opened. Choose a JPG, PNG or WebP photo."
+      }
     }
   },
   "Leaderboard": {

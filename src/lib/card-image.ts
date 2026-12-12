@@ -18,6 +18,8 @@ export type CardFacts = {
   rtl: boolean;
   /** the amount of every award that counts, oldest first */
   awards: number[];
+  /** a square picture of them, as a data URL; it sits in the middle of the sky like a moon */
+  photo?: string | null;
   stats: { value: string; label: string }[];
 };
 
@@ -25,9 +27,13 @@ const margin = 88;
 const gold = "#f5a623";
 const sky = { left: 110, right: cardSize.width - 110, top: 270, bottom: 770 };
 
-type Star = { x: number; y: number; r: number };
+/** `edge`: how far out from its middle a star's lines start */
+type Star = { x: number; y: number; r: number; edge?: number };
 
-const distance = (a: Star, b: Star) => Math.hypot(a.x - b.x, a.y - b.y);
+const moon: Star = { x: cardSize.width / 2, y: 512, r: 186, edge: 186 };
+
+const distance = (a: Star, b: Star) =>
+  Math.hypot(a.x - b.x, a.y - b.y) - (a.edge ?? 0) - (b.edge ?? 0);
 
 /** A small seeded random generator (mulberry32): the same seed gives the same numbers. */
 function randomFrom(seed: string) {
@@ -41,19 +47,21 @@ function randomFrom(seed: string) {
   };
 }
 
-function starsFor(id: string, awards: number[]): Star[] {
+/** With a photo, the photo comes first and the stars keep clear of it. */
+function starsFor(id: string, awards: number[], photo: boolean): Star[] {
   const random = randomFrom(id);
-  const stars: Star[] = [];
+  const stars: Star[] = photo ? [moon] : [];
   for (const amount of awards) {
     // of a few random spots, take the one furthest from the other stars
     let best: Star | undefined;
     let bestGap = -1;
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 12 || !best; i++) {
       const spot: Star = {
         x: sky.left + random() * (sky.right - sky.left),
         y: sky.top + random() * (sky.bottom - sky.top),
         r: Math.min(8 + amount * 0.22, 22),
       };
+      if (photo && distance(moon, spot) < 46) continue;
       const gap = Math.min(Infinity, ...stars.map((s) => distance(s, spot)));
       if (gap > bestGap) [best, bestGap] = [spot, gap];
     }
@@ -114,8 +122,9 @@ export async function drawCard(facts: CardFacts): Promise<Blob> {
   const font = (text: string, weight: number, size: number) =>
     `${weight} ${size}px ${/[؀-ۿ]/.test(text) ? arabic : latin}, sans-serif`;
 
-  const [logo] = await Promise.all([
+  const [logo, photo] = await Promise.all([
     loadImage(`${site.basePath}/brand/logo-icon-on-dark.webp`),
+    facts.photo ? loadImage(facts.photo) : null,
     // the page may not have used these weights yet, and a canvas doesn't wait for fonts
     ...[facts.name, facts.line, "EVOLVE 0123", ...facts.stats.map((s) => s.label)].flatMap((text) =>
       [600, 800].map((weight) => document.fonts.load(font(text, weight, 40), text)),
@@ -164,7 +173,7 @@ export async function drawCard(facts: CardFacts): Promise<Blob> {
   }
 
   // their stars
-  const stars = starsFor(facts.id, facts.awards);
+  const stars = starsFor(facts.id, facts.awards, Boolean(photo));
   ctx.strokeStyle = "rgba(245,166,35,0.45)";
   ctx.lineWidth = 2.5;
   for (const [a, b] of linesBetween(stars)) {
@@ -174,6 +183,7 @@ export async function drawCard(facts: CardFacts): Promise<Blob> {
     ctx.stroke();
   }
   for (const s of stars) {
+    if (s === moon) continue;
     const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.5);
     glow.addColorStop(0, "rgba(245,166,35,0.45)");
     glow.addColorStop(1, "rgba(245,166,35,0)");
@@ -190,6 +200,27 @@ export async function drawCard(facts: CardFacts): Promise<Blob> {
       ctx.lineTo(s.x + Math.sin(angle) * r, s.y - Math.cos(angle) * r);
     }
     ctx.fill();
+  }
+
+  if (photo) {
+    const halo = ctx.createRadialGradient(moon.x, moon.y, moon.r, moon.x, moon.y, moon.r + 70);
+    halo.addColorStop(0, "rgba(245,166,35,0.4)");
+    halo.addColorStop(1, "rgba(245,166,35,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(moon.x, moon.y, moon.r + 70, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(moon.x, moon.y, moon.r, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(photo, moon.x - moon.r, moon.y - moon.r, moon.r * 2, moon.r * 2);
+    ctx.restore();
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(moon.x, moon.y, moon.r, 0, Math.PI * 2);
+    ctx.stroke();
   }
 
   // EVOLVE, always written left to right

@@ -10,9 +10,27 @@ import { activeAwards, memberHref, type Board, type PointEntry } from "@/lib/poi
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/account/Field";
+import { PhotoPicker } from "./PhotoPicker";
 import { useRoleLabel, type TrackOption } from "./shared";
 
 const fileName = "evolve-card.png";
+
+// The photo is kept in this browser only, per account. Storage can be full or blocked; then the
+// photo still works until the page is closed.
+const photoKey = (id: string) => `evolve-card-photo:${id}`;
+function readPhoto(id: string) {
+  try {
+    return localStorage.getItem(photoKey(id));
+  } catch {
+    return null;
+  }
+}
+function keepPhoto(id: string, photo: string | null) {
+  try {
+    if (photo) localStorage.setItem(photoKey(id), photo);
+    else localStorage.removeItem(photoKey(id));
+  } catch {}
+}
 
 /** The signed-in person's card: a picture of their points to share or save. */
 export function ShareCard({
@@ -31,6 +49,11 @@ export function ShareCard({
   const roleLabel = useRoleLabel(tracks);
   const [image, setImage] = useState<{ url: string; file: File; canShare: boolean } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [photo, setPhoto] = useState(() => readPhoto(profile.id));
+  const changePhoto = (next: string | null) => {
+    setPhoto(next);
+    keepPhoto(profile.id, next);
+  };
 
   const leader = profile.role === "leader";
   const name = profile.full_name || t("page.noName");
@@ -48,6 +71,7 @@ export function ShareCard({
     leader,
     rtl,
     awards: amounts,
+    photo,
     stats: [
       { value: String(total), label: t("total") },
       { value: String(attended), label: t("card.events") },
@@ -154,6 +178,11 @@ export function ShareCard({
             {t("mine.openPage")}
           </Button>
         </div>
+        <PhotoPicker
+          hasPhoto={Boolean(photo)}
+          onPick={changePhoto}
+          onRemove={() => changePhoto(null)}
+        />
       </div>
     </section>
   );
