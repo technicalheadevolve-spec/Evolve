@@ -35,7 +35,8 @@ export async function privatePageMetadata(
     | "forgot.title"
     | "reset.title"
     | "dashboardTitle"
-    | "memberTitle",
+    | "memberTitle"
+    | "leaderboardTitle",
 ): Promise<Metadata> {
   const t = await getTranslations({ locale: await paramLocale(params), namespace: "Account" });
   return { title: t(key), robots: { index: false, follow: false } };

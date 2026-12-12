@@ -22,7 +22,6 @@ export function MyPoints({
 }) {
   const t = useTranslations("Points");
   const td = useTranslations("Dashboard");
-  const switchId = useId();
   const [data, setData] = useState<{
     total: number;
     entries: PointEntry[];
@@ -60,11 +59,8 @@ export function MyPoints({
     void load();
   }, [load]);
 
-  async function setVisible(visible: boolean) {
-    const { error } = await getSupabase()!
-      .from("profiles")
-      .update({ public_profile: visible })
-      .eq("id", profile.id);
+  async function save(choice: Pick<Profile, "public_profile" | "on_leaderboard">) {
+    const { error } = await getSupabase()!.from("profiles").update(choice).eq("id", profile.id);
     setSaveFailed(Boolean(error));
     await onSaved();
   }
@@ -119,32 +115,65 @@ export function MyPoints({
         )}
       </section>
 
-      <section aria-labelledby="privacy-title">
-        <PanelHeading id="privacy-title" title={t("mine.privacy")} />
-        {saveFailed && (
-          <div className="mb-4">
-            <Notice tone="error">{td("saveFailed")}</Notice>
+      {/* supervisors and advisors are never shown to members, so they have nothing to choose */}
+      {profile.title !== "supervisor" && profile.title !== "advisor" && (
+        <section aria-labelledby="privacy-title">
+          <PanelHeading id="privacy-title" title={t("mine.privacy")} />
+          {saveFailed && (
+            <div className="mb-4">
+              <Notice tone="error">{td("saveFailed")}</Notice>
+            </div>
+          )}
+          <div className="max-w-2xl divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-surface">
+            <Switch
+              label={t("mine.visible")}
+              hint={t("mine.visibleHint")}
+              checked={profile.public_profile ?? true}
+              onChange={(on) => save({ public_profile: on })}
+            />
+            <Switch
+              label={t("mine.listed")}
+              hint={t("mine.listedHint")}
+              checked={profile.on_leaderboard ?? true}
+              onChange={(on) => save({ on_leaderboard: on })}
+            />
           </div>
-        )}
-        <div className="flex max-w-2xl items-start gap-3 rounded-2xl border border-ink/10 bg-surface p-5">
-          <input
-            id={switchId}
-            type="checkbox"
-            checked={profile.public_profile ?? true}
-            onChange={(e) => setVisible(e.target.checked)}
-            aria-describedby={`${switchId}-hint`}
-            className="mt-1 size-5 shrink-0 accent-secondary"
-          />
-          <div>
-            <label htmlFor={switchId} className="font-semibold">
-              {t("mine.visible")}
-            </label>
-            <p id={`${switchId}-hint`} className="mt-1 text-sm text-ink/70">
-              {t("mine.visibleHint")}
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function Switch({
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  checked: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex items-start gap-3 p-5">
+      <input
+        id={id}
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        aria-describedby={`${id}-hint`}
+        className="mt-1 size-5 shrink-0 accent-secondary"
+      />
+      <div>
+        <label htmlFor={id} className="font-semibold">
+          {label}
+        </label>
+        <p id={`${id}-hint`} className="mt-1 text-sm text-ink/70">
+          {hint}
+        </p>
+      </div>
     </div>
   );
 }

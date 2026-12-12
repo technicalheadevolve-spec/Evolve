@@ -53,6 +53,28 @@ export type MemberCard = {
   workshops: string[];
 };
 
+export type BoardPeriod = "all" | "month" | "last_month";
+
+export type BoardPerson = {
+  id: string;
+  full_name: string | null;
+  track: string | null;
+  points: number;
+  /** people with the same points share a place */
+  place: number;
+  /** false when they hid their page */
+  page: boolean;
+};
+
+/** One leaderboard, from the leaderboard() database function (0009_leaderboard.sql). */
+export type Board = {
+  /** how many people are on it; `people` holds the first 50 */
+  total: number;
+  people: BoardPerson[];
+  /** the caller's own place, even when hidden or further down; null without points */
+  me: { points: number; listed: boolean; place: number; behind: number | null } | null;
+};
+
 /** The awards that still count: not corrections, and not taken back by one. */
 export function activeAwards<T extends Pick<PointEntry, "id" | "reverses">>(entries: T[]) {
   const undone = new Set(entries.map((e) => e.reverses));

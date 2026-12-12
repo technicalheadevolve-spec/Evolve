@@ -338,7 +338,8 @@
       "resent": "A new code is on its way.",
       "badFormat": "Enter the numbers from the email."
     },
-    "memberTitle": "Member page"
+    "memberTitle": "Member page",
+    "leaderboardTitle": "Leaderboard"
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -517,7 +518,8 @@
     "attendanceEvent": "Event",
     "attendanceEmpty": "Nobody has said they're going to this event yet.",
     "attendanceNoEvents": "There are no events on the site yet.",
-    "roleMember": "Member"
+    "roleMember": "Member",
+    "leaderboard": "Leaderboard"
   },
   "Points": {
     "total": "Points",
@@ -594,9 +596,11 @@
       },
       "history": "Where they came from",
       "empty": "No points yet. Come to the next event and they start here.",
-      "privacy": "Who sees my page",
+      "privacy": "Privacy",
       "visible": "Other members can open my page",
-      "visibleHint": "It shows your name, committee, points, workshops and events. Never your email, student ID or tasks. If you turn it off, only you and your leaders can open it."
+      "visibleHint": "It shows your name, committee, points, workshops and events. Never your email, student ID or tasks. If you turn it off, only you and your leaders can open it.",
+      "listed": "Show my name on the leaderboard",
+      "listedHint": "If you turn it off, you keep your points and still see your own place."
     },
     "page": {
       "mine": "This is your page as other members see it.",
@@ -623,5 +627,40 @@
       "not_allowed": "Your account can't do this.",
       "unknown": "Something went wrong. Check your connection and try again."
     }
+  },
+  "Leaderboard": {
+    "title": "Leaderboard",
+    "subtitle": "EVOLVE members ranked by the points they earned.",
+    "periods": "Period",
+    "period": {
+      "all": "All time",
+      "month": "This month",
+      "last_month": "Last month"
+    },
+    "committee": "Committee",
+    "everyone": "All committees",
+    "signIn": "The leaderboard is for EVOLVE members. Sign in to see it.",
+    "failed": "Could not load the leaderboard. Check your connection and try again.",
+    "podium": "First three",
+    "rest": "Everyone else",
+    "place": "Place",
+    "points": "points",
+    "pointsCount": "{points, plural, one {# point} other {# points}}",
+    "noCommittee": "No committee yet",
+    "noName": "No name yet",
+    "you": "you",
+    "yourPlace": "Your place:",
+    "me": {
+      "points": "You have {points, plural, one {# point} other {# points}}",
+      "behind": "{points, plural, one {# point} other {# points}} behind the next place up.",
+      "top": "You're in first place.",
+      "hidden": "Your name is off the leaderboard. Only you can see this.",
+      "open": "My points"
+    },
+    "empty": {
+      "all": "Nobody has points here yet. Come to the next event and be the first.",
+      "month": "Nobody earned points here in this month."
+    },
+    "count": "Showing {shown} of {total}"
   }
 }
