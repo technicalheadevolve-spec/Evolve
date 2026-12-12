@@ -93,6 +93,8 @@ export type Profile = {
   committee_scope: string | null;
   /** false when they hid their page from other members */
   public_profile?: boolean;
+  /** false when they took their name off the leaderboard */
+  on_leaderboard?: boolean;
   created_at: string;
 };
 

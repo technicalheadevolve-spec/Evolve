@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql` and `0008_private_staff_pages.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql` and `0009_leaderboard.sql`, run in that order.
 
 ## Who gets which account
 
@@ -98,7 +98,7 @@ accounts collect points.
 
 A person's name in the dashboard opens their page (`/member?id=…`): role, committee, points,
 workshops and events. It is for signed-in people only and never shows their email, student ID or
-tasks. Anyone can hide theirs in **My points → Who sees my page**; then only they, the head of their
+tasks. Anyone can hide theirs in **My points → Privacy**; then only they, the head of their
 committee and the leaders of all committees can open it.
 
 Pages of supervisors and advisors are always private: only they and the leaders of all committees can
@@ -108,13 +108,22 @@ Advisor role. Don't put `account` on their cards in `content/team.json`; the bui
 To link a card on the public Team page to the person's page, put their account id in
 `content/team.json` as `account`.
 
+## Leaderboard
+
+The dashboard opens on the leaderboard for everyone. It ranks students by points: all time, this
+month or last month, for everyone or one committee. People with the same points share a place. A month counts the awards given in it (Egypt time), and an award that
+was cancelled later counts nowhere.
+
+Supervisors and advisors never appear. Anyone can take their name off in **My points → Privacy**:
+they keep their points and still see their own place.
+
 ## Set it up (once)
 
 1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql` and `0008_private_staff_pages.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql` and `0009_leaderboard.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -165,5 +174,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0009_leaderboard.sql`, run it the same way, and update the types in
+`supabase/migrations/0010_hero_card.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

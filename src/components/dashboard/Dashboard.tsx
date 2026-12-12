@@ -21,8 +21,10 @@ import { Committees } from "./Committees";
 import { Attendance } from "./Attendance";
 import { LeaderPoints } from "./LeaderPoints";
 import { MyPoints } from "./MyPoints";
+import { Leaderboard } from "@/components/leaderboard/Leaderboard";
 
 type LeaderTab =
+  | "leaderboard"
   | "members"
   | "tasks"
   | "attendance"
@@ -32,7 +34,7 @@ type LeaderTab =
   | "leaders"
   | "myPoints"
   | "profile";
-type MemberTab = "tasks" | "points" | "profile";
+type MemberTab = "leaderboard" | "tasks" | "points" | "profile";
 
 export function Dashboard({
   workshops,
@@ -48,8 +50,9 @@ export function Dashboard({
   const router = useRouter();
   const { ready, session, profile, reloadProfile } = useAuth();
   const [workshop, setWorkshop] = useState(workshops[0]?.slug ?? "");
-  const [leaderTab, setLeaderTab] = useState<LeaderTab>("members");
-  const [memberTab, setMemberTab] = useState<MemberTab>("tasks");
+  // everyone lands on the leaderboard
+  const [leaderTab, setLeaderTab] = useState<LeaderTab>("leaderboard");
+  const [memberTab, setMemberTab] = useState<MemberTab>("leaderboard");
 
   useEffect(() => {
     if (accountsEnabled && ready && !session) router.replace("/account/signin");
@@ -87,6 +90,7 @@ export function Dashboard({
     workshop ? node : <Empty icon="calendar">{t("noWorkshops")}</Empty>;
   const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
   const myPoints = <MyPoints profile={profile} events={events} onSaved={reloadProfile} />;
+  const leaderboard = <Leaderboard tracks={tracks} selfId={profile.id} />;
   // A committee head leads one committee; everyone else with a leader account leads them all.
   const scope = profile.committee_scope;
   const scopeName = scope ? (tracks.find((x) => x.slug === scope)?.name ?? scope) : null;
@@ -130,6 +134,7 @@ export function Dashboard({
               selected={leaderTab}
               onSelect={setLeaderTab}
               tabs={[
+                { key: "leaderboard", label: t("tabs.leaderboard"), icon: "trophy" },
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
                 { key: "attendance", label: t("tabs.attendance"), icon: "calendar" },
@@ -146,6 +151,7 @@ export function Dashboard({
                 { key: "profile", label: t("tabs.profile"), icon: "user" },
               ]}
             >
+              {leaderTab === "leaderboard" && leaderboard}
               {(leaderTab === "members" || leaderTab === "tasks") && picker}
               {leaderTab === "members" &&
                 needsWorkshop(
@@ -180,11 +186,13 @@ export function Dashboard({
               selected={memberTab}
               onSelect={setMemberTab}
               tabs={[
+                { key: "leaderboard", label: t("tabs.leaderboard"), icon: "trophy" },
                 { key: "tasks", label: t("tabs.myTasks"), icon: "form" },
                 { key: "points", label: t("tabs.myPoints"), icon: "star" },
                 { key: "profile", label: t("tabs.profile"), icon: "user" },
               ]}
             >
+              {memberTab === "leaderboard" && leaderboard}
               {memberTab === "tasks" && (
                 <>
                   {picker}

@@ -25,6 +25,9 @@ export function Tabs<K extends string>({
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const index = tabs.findIndex((t) => t.key === selected);
 
+  // a leader's tabs only fit on one row of a wide screen without their icons
+  const many = tabs.length > 6;
+
   const move = (i: number) => {
     const next = (i + tabs.length) % tabs.length;
     onSelect(tabs[next].key);
@@ -71,7 +74,7 @@ export function Tabs<K extends string>({
                 : "text-ink/70 hover:bg-ink/5 hover:text-ink",
             )}
           >
-            {tab.icon && <Icon name={tab.icon} className="size-4" />}
+            {tab.icon && <Icon name={tab.icon} className={cn("size-4", many && "lg:hidden")} />}
             {tab.label}
           </button>
         ))}
