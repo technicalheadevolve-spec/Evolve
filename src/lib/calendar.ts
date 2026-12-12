@@ -81,8 +81,9 @@ function fold(line: string) {
   const out: string[] = [];
   let current = "";
   let size = 0;
+  const encoder = new TextEncoder();
   for (const char of line) {
-    const bytes = Buffer.byteLength(char);
+    const bytes = encoder.encode(char).length;
     if (size + bytes > 73) {
       out.push(current);
       current = "";

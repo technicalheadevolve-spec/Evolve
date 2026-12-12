@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getEntry, getSlugs, toCalendarEvent } from "@/lib/content";
+import { getEntry, getSlugs, toSiteEvent } from "@/lib/content";
 import { toIcs } from "@/lib/calendar";
+import { toCalendarEvent } from "@/lib/events";
 import { localizedSlugParams, paramLocale, type SlugParams } from "@/lib/page";
 
 // Written as a plain file at build time: /en/events/<slug>/calendar.ics
@@ -18,7 +19,7 @@ export async function GET(_request: Request, { params }: SlugParams) {
   if (!event) notFound();
   const t = await getTranslations({ locale, namespace: "Events" });
   const body = toIcs(
-    toCalendarEvent(event, locale),
+    toCalendarEvent(toSiteEvent(event), locale),
     t("attend.reminder", { title: event.meta.title }),
   );
   return new Response(body, { headers: { "Content-Type": "text/calendar; charset=utf-8" } });

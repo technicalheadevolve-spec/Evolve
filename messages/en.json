@@ -174,7 +174,10 @@
       "google": "Google Calendar",
       "ics": "Apple, Outlook or phone calendar",
       "reminder": "Tomorrow: {title}"
-    }
+    },
+    "notFound": "This event isn't on the site any more.",
+    "all": "All events",
+    "noDetails": "More details soon."
   },
   "Projects": {
     "title": "Projects",
@@ -359,7 +362,7 @@
       "myTasks": "My tasks",
       "requests": "Requests",
       "committees": "Committees",
-      "attendance": "Attendance",
+      "events": "Events",
       "points": "Points",
       "myPoints": "My points",
       "leaderboard": "Leaderboard"
@@ -519,7 +522,59 @@
     "attendanceEvent": "Event",
     "attendanceEmpty": "Nobody has said they're going to this event yet.",
     "attendanceNoEvents": "There are no events on the site yet.",
-    "roleMember": "Member"
+    "roleMember": "Member",
+    "events": {
+      "views": "Events and attendance",
+      "view": {
+        "manage": "Events",
+        "attendance": "Attendance"
+      },
+      "title": "Events",
+      "text": "Events you add here appear on the site straight away, on the Events page and the home page.",
+      "textCommittee": "Events you add for {committee} appear on the site straight away, on the Events page and the home page.",
+      "empty": "No events yet. Add the first one.",
+      "inCode": "Edited in the site's code",
+      "attendance": "Attendance",
+      "attendanceOf": "Attendance of {title}",
+      "confirmDelete": "Delete “{title}” from the site, with the list of people who said they're going?",
+      "deleted": "Event deleted.",
+      "inUse": "This event can't be deleted: it has tasks, or people already got points for coming. You can still edit it.",
+      "created": "Event added. It is on the site now.",
+      "updated": "Event updated.",
+      "new": "New event",
+      "editTitle": "Edit event",
+      "add": "Add event",
+      "titleIn": {
+        "ar": "Title in Arabic",
+        "en": "Title in English"
+      },
+      "detailsIn": {
+        "ar": "Details in Arabic",
+        "en": "Details in English"
+      },
+      "also": {
+        "ar": "Arabic version (optional)",
+        "en": "English version (optional)"
+      },
+      "type": "Type",
+      "typeHint": "Pick “Workshop” if it will have tasks.",
+      "starts_on": "Date",
+      "ends_on": "Last day",
+      "start_time": "Starts at",
+      "end_time": "Ends at",
+      "location": "Place",
+      "organiser": "Organised by",
+      "allOfEvolve": "All of EVOLVE",
+      "forCommittee": "Events you add are for {committee}.",
+      "registration": "Registration link",
+      "registrationHint": "Optional. “I'm going” is on the page without it.",
+      "errors": {
+        "date": "Pick the date.",
+        "endDate": "The last day is before the first.",
+        "endTime": "The end has to be after the start.",
+        "location": "Write the place."
+      }
+    }
   },
   "Points": {
     "total": "Points",
@@ -532,7 +587,7 @@
     "attendance": {
       "title": "Attendance",
       "text": "Confirm who really came: that is what gives them the points. Pressing “I'm going” gives none.",
-      "textCommittee": "People from {committee} who are going or came. The Events committee confirms attendance.",
+      "textCommittee": "People from {committee} who are going or came. The head and co-heads of HR confirm attendance.",
       "notYet": "You can confirm attendance from the day of the event.",
       "addLabel": "Someone came without pressing “I'm going”?",
       "addHint": "Their student ID. They need an account on the site.",
@@ -541,7 +596,10 @@
       "summary": "{going} going, {attended} came",
       "walkIn": "Didn't RSVP",
       "came": "Came",
-      "cameFor": "{name} came"
+      "cameFor": "{name} came",
+      "textEvents": "Everyone who is going or came. The head and co-heads of HR confirm attendance.",
+      "absent": "Absent",
+      "summaryAbsent": "{going} going, {attended} came, {absent} absent"
     },
     "review": {
       "tasksOf": "Tasks of {name}",

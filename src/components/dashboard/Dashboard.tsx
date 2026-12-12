@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { accountsEnabled, getSupabase } from "@/lib/supabase";
-import type { EventOption, WorkshopOption } from "@/lib/accounts";
+import type { EventOption } from "@/lib/accounts";
 import type { LeaderPhoto } from "@/lib/content";
+import { useLiveEvents } from "@/lib/live-events";
 import { useAuth } from "@/components/account/AuthProvider";
 import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
@@ -19,7 +20,7 @@ import { LeaderMembers } from "./LeaderMembers";
 import { LeaderAccess } from "./LeaderAccess";
 import { LeaderRequests } from "./LeaderRequests";
 import { Committees } from "./Committees";
-import { Attendance } from "./Attendance";
+import { LeaderEvents } from "./LeaderEvents";
 import { LeaderPoints } from "./LeaderPoints";
 import { MyPoints } from "./MyPoints";
 import { Leaderboard } from "@/components/leaderboard/Leaderboard";
@@ -28,7 +29,7 @@ type LeaderTab =
   | "leaderboard"
   | "members"
   | "tasks"
-  | "attendance"
+  | "events"
   | "points"
   | "requests"
   | "committees"
@@ -38,13 +39,12 @@ type LeaderTab =
 type MemberTab = "leaderboard" | "tasks" | "points" | "profile";
 
 export function Dashboard({
-  workshops,
-  events,
+  builtEvents,
   tracks,
   photos,
 }: {
-  workshops: WorkshopOption[];
-  events: EventOption[];
+  /** the events that are files in content/events; the others come from the database */
+  builtEvents: EventOption[];
   tracks: TrackOption[];
   photos: LeaderPhoto[];
 }) {
@@ -52,7 +52,12 @@ export function Dashboard({
   const ta = useTranslations("Account");
   const router = useRouter();
   const { ready, session, profile, reloadProfile } = useAuth();
-  const [workshop, setWorkshop] = useState(workshops[0]?.slug ?? "");
+  const live = useLiveEvents().events;
+  const events = [...builtEvents, ...live].sort((a, b) => b.date.localeCompare(a.date));
+  // tasks belong to workshops; the latest one until another is picked
+  const workshops = events.filter((e) => e.type === "workshop");
+  const [picked, setWorkshop] = useState<string | null>(null);
+  const workshop = picked ?? workshops[0]?.slug ?? "";
   // everyone lands on the leaderboard
   const [leaderTab, setLeaderTab] = useState<LeaderTab>("leaderboard");
   const [memberTab, setMemberTab] = useState<MemberTab>("leaderboard");
@@ -142,7 +147,7 @@ export function Dashboard({
                 { key: "leaderboard", label: t("tabs.leaderboard"), icon: "trophy" },
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
-                { key: "attendance", label: t("tabs.attendance"), icon: "calendar" },
+                { key: "events", label: t("tabs.events"), icon: "calendar" },
                 { key: "points", label: t("tabs.points"), icon: "star" },
                 { key: "requests", label: t("tabs.requests"), icon: "arrow" },
                 { key: "committees", label: t("tabs.committees"), icon: "spark" },
@@ -171,8 +176,14 @@ export function Dashboard({
                 needsWorkshop(
                   <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
                 )}
-              {leaderTab === "attendance" && (
-                <Attendance events={events} tracks={tracks} scope={scope} selfId={profile.id} />
+              {leaderTab === "events" && (
+                <LeaderEvents
+                  events={events}
+                  builtEvents={builtEvents}
+                  tracks={tracks}
+                  scope={scope}
+                  selfId={profile.id}
+                />
               )}
               {leaderTab === "points" && (
                 <LeaderPoints events={events} tracks={tracks} scope={scope} selfId={profile.id} />

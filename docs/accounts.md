@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql` and `0010_public_totals.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql` and `0011_events.sql`, run in that order.
 
 ## Who gets which account
 
@@ -63,12 +63,33 @@ committee they want to join (or a leader of all committees) approves or rejects 
 **Dashboard → Requests**; approving moves the member at once. The head of the committee they are
 leaving sees the request too, without deciding it.
 
+## Events
+
+**Dashboard → Events** adds, edits and deletes events. They appear on the site at once, with no
+deploy: on the Events page, the home page and the page of their committee.
+
+| Who                                                            | Which events             |
+| -------------------------------------------------------------- | ------------------------ |
+| Leaders of all committees, head and co-heads of the Events one | Any event                |
+| Other heads and co-heads                                       | Their own committee only |
+
+- Write the title and details in Arabic, English or both. With one language, both versions of the
+  site show it.
+- An event with tasks, or one people already got points for, can't be deleted; it can be edited.
+- Events that are files in `content/events/` show in the same list but are edited in the files (see
+  the [content guide](content-guide.md#add-an-event)). Use a file when the event needs photos,
+  videos or its own picture when the link is shared: dashboard events have text only.
+
+Dashboard events live in the `events` table. Until `0011_events.sql` has run, the site shows the
+files only.
+
 ## RSVPs
 
 The page of an event that isn't over yet has an **I'm going** button for signed-in people (visitors
 are asked to sign in first, then come back to the event). Everyone sees how many are going, never
-who. Leaders see the names in **Dashboard → Attendance**: everyone for leaders of all committees and
-for the head and co-heads of the Events committee, and only their own committee for the other heads.
+who. Leaders see the names in **Dashboard → Events → Attendance**: everyone for leaders of all
+committees and for the heads and co-heads of HR and Events, and only their own committee for the
+other heads.
 
 The button stays hidden until `0006_event_rsvps.sql` has run. "Add to calendar" needs no account.
 
@@ -76,14 +97,16 @@ The button stays hidden until `0006_event_rsvps.sql` has run. "Add to calendar" 
 
 | For                                 | Points    | Who gives them                                                                |
 | ----------------------------------- | --------- | ----------------------------------------------------------------------------- |
-| Coming to an event                  | 15        | Leaders of all committees, and the head and co-heads of the Events committee  |
+| Coming to an event                  | 15        | The head and co-heads of HR, or a leader of all committees                    |
 | A workshop task, once approved      | 10        | The head or co-heads of the member's committee, or a leader of all committees |
 | Winning or placing in a competition | 50 to 100 | Leaders of all committees                                                     |
 | Anything else                       | 1 to 100  | Leaders of all committees                                                     |
 
-- **Attendance:** **Dashboard → Attendance** lists who pressed "I'm going". From the day of the event,
-  press **Came** for each person who was there, or add someone by student ID. Pressing "I'm going"
-  alone gives nothing.
+- **Attendance:** **Dashboard → Events → Attendance** lists who pressed "I'm going". From the day of
+  the event, the head or a co-head of HR presses **Came** for each person who was there, or adds
+  someone by student ID. Pressing "I'm going" alone gives nothing. Once the day is over, whoever
+  said they're going and wasn't confirmed shows as **Absent**; that takes no points away. Nobody can
+  confirm themselves, so a leader of all committees confirms the HR head.
 - **Tasks:** **Dashboard → Members → Tasks**, then **Approve** next to a task the member marked done.
 - **By hand:** **Dashboard → Points → Give points**, always with a reason the member can read.
 - **Mistakes:** undo the attendance or the approval, or press **Cancel** in the points history.
@@ -139,7 +162,7 @@ not on our servers, other members don't see it, and it has to be added again on 
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql` and `0010_public_totals.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql` and `0011_events.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -180,8 +203,9 @@ Copy `.env.example` to `.env.local`, fill in the two values and run `npm run dev
 
 ## Workshops and tasks
 
-Tasks belong to a workshop: any event in `content/events/` with `type: "workshop"`. Add the event
-file first, then leaders pick it in the dashboard and add tasks. Members mark each task
+Tasks belong to a workshop: any event of type **Workshop**, added in **Dashboard → Events** or as a
+file in `content/events/` with `type: "workshop"`. Add the event first, then leaders pick it in
+**Dashboard → Tasks** and add tasks. Members mark each task
 _To do_ / _In progress_ / _Done_ and can attach a link (GitHub, Drive, itch.io) and a note.
 
 A task is for **everyone in the workshop** or for **one committee**; members see only the tasks
@@ -190,5 +214,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0011_resources.sql`, run it the same way, and update the types in
+`supabase/migrations/0012_resources.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

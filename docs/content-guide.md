@@ -8,6 +8,10 @@ even directly on github.com (open a file → ✏️ → "Propose changes").
 
 ## Add an event
 
+The quick way is the website itself: committee heads and co-heads add events in **Dashboard → Events**
+(see [accounts](accounts.md#events)). Use a file, as below, when the event needs photos, videos or its
+own picture when the link is shared.
+
 Create `content/events/<yyyy-mm>-<short-name>.mdx`. The file name becomes the URL:
 `content/events/2027-03-ctf-night.mdx` → `evolve-hue.me/en/events/2027-03-ctf-night/`
 
@@ -73,7 +77,7 @@ videos:
 
 Each video shows as its thumbnail; the YouTube player only loads when someone presses play.
 
-Events move from "Upcoming" to "Past" automatically after their date, on the next deploy.
+Events move from "Upcoming" to "Past" automatically after their date.
 
 ## Write a blog post
 

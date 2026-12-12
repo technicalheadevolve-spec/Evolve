@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { lastDay } from "@/lib/events";
+import { useLiveEvents, useToday } from "@/lib/live-events";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -9,22 +11,28 @@ type Stat = { value: number; suffix?: string; label: string };
 type Totals = { members: number; points_this_month: number };
 
 /**
- * The numbers under the hero. They come with the page, then two of them are refreshed from the
- * database: the points of this month, and the members once more than the known number have accounts.
- * If that fails or nobody has earned points yet this month, the numbers from the page stay.
+ * The numbers under the hero. They come with the page, then three of them are refreshed from
+ * the database: the events held, the points of this month, and the members once more than the known
+ * number have accounts. If that fails or nobody has earned points yet this month, the numbers from the page stay.
  */
 export function LiveStats({
   members,
-  others,
+  committees,
+  events,
   last,
   pointsLabel,
 }: {
   members: Stat;
-  others: Stat[];
+  committees: Stat;
+  /** the last day of each event built into the site */
+  events: { days: string[]; builtOn: string; label: string };
   /** shown until there are points this month */
   last: Stat;
   pointsLabel: string;
 }) {
+  const today = useToday(events.builtOn);
+  const live = useLiveEvents().events;
+  const held = [...events.days, ...live.map(lastDay)].filter((day) => day < today).length;
   const [totals, setTotals] = useState<Totals | null>(null);
 
   useEffect(() => {
@@ -51,7 +59,8 @@ export function LiveStats({
     totals && totals.members > members.value
       ? { value: totals.members, label: members.label }
       : members,
-    ...others,
+    committees,
+    { value: held, label: events.label },
     totals && totals.points_this_month > 0
       ? { value: totals.points_this_month, label: pointsLabel }
       : last,

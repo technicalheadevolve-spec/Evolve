@@ -53,7 +53,7 @@ messages/*.json    ──► next-intl                                 ──►
 | `components/ui`       | Small, generic primitives: Button, Card, Badge, Icon, SectionHeading, PageHeader, Mdx                     |
 | `components/sections` | Page blocks built from primitives: Hero, StatsBar, Pillars, TracksGrid, EventCard, PostCard, CallToAction |
 | `components/home`     | Interactive blocks of the home page: CommitteeExplorer, CommitteeQuiz                                     |
-| `components/events`   | Attend: RSVP and add to calendar on an event's page                                                       |
+| `components/events`   | Attend (RSVP, add to calendar), EventLists (files + dashboard events together), LiveEventPage             |
 | `components/layout`   | Header (client: mobile menu, active link), Footer, LocaleSwitcher                                         |
 
 ## Deployment

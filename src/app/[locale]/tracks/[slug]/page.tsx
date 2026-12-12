@@ -2,16 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getCommitteeLeaders, getEntries, getTrack, getTracks, pick } from "@/lib/content";
+import {
+  getCommitteeLeaders,
+  getEntries,
+  getTrack,
+  getTracks,
+  pick,
+  toSiteEvent,
+} from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { memberHref } from "@/lib/points";
 import { initLocale, localizedSlugParams, type SlugParams } from "@/lib/page";
 import { site } from "@/lib/site";
+import { cairoToday } from "@/lib/utils";
+import { CommitteeEvents } from "@/components/events/EventLists";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { EventCard } from "@/components/sections/EventCard";
 
 export const dynamicParams = false;
 
@@ -30,7 +38,7 @@ export default async function TrackPage({ params }: SlugParams) {
   const track = getTrack((await params).slug);
   if (!track) notFound();
   const t = await getTranslations("Tracks");
-  const events = getEntries("events", locale).filter((e) => e.meta.track === track.slug);
+  const events = getEntries("events", locale).map(toSiteEvent);
 
   const leaders = getCommitteeLeaders(track.slug);
 
@@ -58,16 +66,7 @@ export default async function TrackPage({ params }: SlugParams) {
                 ))}
               </ul>
             </div>
-            {events.length > 0 && (
-              <div>
-                <h2 className="mb-5 text-2xl font-bold">{t("events")}</h2>
-                <div className="grid gap-4">
-                  {events.map((e) => (
-                    <EventCard key={e.slug} event={e} />
-                  ))}
-                </div>
-              </div>
-            )}
+            <CommitteeEvents track={track.slug} events={events} builtOn={cairoToday()} />
           </div>
           <aside className="h-fit space-y-6 rounded-2xl bg-surface p-6 shadow-sm">
             <div>
