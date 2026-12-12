@@ -625,6 +625,31 @@
       "reason_needed": "Write a reason (at least 3 characters).",
       "not_allowed": "Your account can't do this.",
       "unknown": "Something went wrong. Check your connection and try again."
+    },
+    "card": {
+      "title": "My card",
+      "sky": "Every star is something you did: an event you came to, a task you finished or a competition. Your sky grows with you.",
+      "emptySky": "Every star on it is something you do. Come to the next event and the first one appears.",
+      "share": "Share my card",
+      "download": "Download the picture",
+      "place": "Place",
+      "events": "Events",
+      "tasks": "Tasks",
+      "alt": "EVOLVE card: {name}, {line}, {points, plural, one {# point} other {# points}}",
+      "failed": "Could not make the card. Reload the page and try again.",
+      "photo": {
+        "add": "Add my photo",
+        "change": "Change photo",
+        "remove": "Remove photo",
+        "choose": "Choose a photo",
+        "private": "Your photo is saved on this device only. Other members don't see it unless you share your card.",
+        "position": "Photo position. Drag it, or use the arrow keys.",
+        "hint": "Drag the photo until your face is in the middle.",
+        "zoom": "Zoom",
+        "use": "Use this photo",
+        "cancel": "Cancel",
+        "failed": "This file can't be opened. Choose a JPG, PNG or WebP photo."
+      }
     }
   },
   "Leaderboard": {

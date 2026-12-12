@@ -117,6 +117,16 @@ was cancelled later counts nowhere.
 Supervisors and advisors never appear. Anyone can take their name off in **My points → Privacy**:
 they keep their points and still see their own place.
 
+## Member card
+
+**My points** shows a card the person can share or download as a picture: name, committee (or role,
+with a gold frame, for leaders), points, place, events and tasks. Each award is a star on it. The
+place is left out for people who took their name off the leaderboard, and supervisors and advisors
+have no card. The picture is drawn in the browser (`src/lib/card-image.ts`) and never uploaded.
+
+People can put their photo on it. The photo stays in their browser's storage on that device, so it is
+not on our servers, other members don't see it, and it has to be added again on another device.
+
 ## Set it up (once)
 
 1. **Create the project.** Sign in to supabase.com (with the EVOLVE account), create a project in
