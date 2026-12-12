@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
+import { LogoIntro } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ThreeScene } from "@/components/three/ThreeScene";
@@ -35,7 +35,7 @@ export async function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/join">
               {t("ctaJoin")}
-              <Icon name="arrow" className="size-4 rtl:rotate-180" />
+              <Icon name="arrow" className="size-4 nudge rtl:rotate-180" />
             </Button>
             <Button href={site.links.github} variant="outline">
               <Icon name="github" className="size-4" />
@@ -44,21 +44,7 @@ export async function Hero() {
           </div>
         </div>
         <div className="flex justify-center">
-          <Image
-            src="/brand/logo-primary.svg"
-            alt={site.fullName}
-            width={890}
-            height={360}
-            priority
-            className="w-full max-w-lg dark:hidden"
-          />
-          <Image
-            src="/brand/logo-primary-on-dark.svg"
-            alt={site.fullName}
-            width={890}
-            height={360}
-            className="hidden w-full max-w-lg dark:block"
-          />
+          <LogoIntro label={site.fullName} className="w-full max-w-lg" />
         </div>
       </div>
     </section>

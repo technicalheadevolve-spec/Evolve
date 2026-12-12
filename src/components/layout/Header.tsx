@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { navItems, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { LogoIcon } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -26,22 +26,12 @@ export function Header() {
         {t("skip")}
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={site.fullName}>
-          <Image
-            src="/brand/logo-icon.svg"
-            alt=""
-            width={40}
-            height={50}
-            className="h-10 w-auto dark:hidden"
-            priority
-          />
-          <Image
-            src="/brand/logo-icon-on-dark.svg"
-            alt=""
-            width={40}
-            height={50}
-            className="hidden h-10 w-auto dark:block"
-          />
+        <Link
+          href="/"
+          className="group/logo flex shrink-0 items-center gap-2"
+          aria-label={site.fullName}
+        >
+          <LogoIcon motion="hover" className="h-10 w-auto" />
           <span className="font-display text-xl font-extrabold tracking-wider text-ink">
             EVOLV<span className="text-secondary">E</span>
           </span>
@@ -83,7 +73,11 @@ export function Header() {
             aria-label={t("menu")}
             onClick={() => setOpen((v) => !v)}
           >
-            <Icon name={open ? "close" : "menu"} />
+            <Icon
+              key={String(open)}
+              name={open ? "close" : "menu"}
+              className={open ? "motion-safe:animate-pop" : undefined}
+            />
           </button>
         </div>
       </div>
@@ -92,7 +86,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-ink/10 bg-surface lg:hidden"
+          className="border-t border-ink/10 bg-surface motion-safe:animate-enter lg:hidden"
         >
           <ul className="container-page flex flex-col py-3">
             {navItems.map((item) => (

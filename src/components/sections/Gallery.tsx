@@ -108,7 +108,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="rounded-full bg-white/10 px-5 py-3 text-sm font-semibold hover:bg-white/20"
+            className="pressable rounded-full bg-white/10 px-5 py-3 text-sm font-semibold hover:bg-white/20"
           >
             {t("close")}
           </button>

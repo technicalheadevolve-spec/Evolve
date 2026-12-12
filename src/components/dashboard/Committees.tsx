@@ -301,7 +301,7 @@ function CommitteeCard({
                       type="button"
                       onClick={() => onChangeTitle(leader, coHead ? "board" : "co_head")}
                       aria-label={t(coHead ? "makeHeadFor" : "makeCoHeadFor", { name })}
-                      className="rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
+                      className="pressable rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
                     >
                       {t(coHead ? "makeHead" : "makeCoHead")}
                     </button>
@@ -309,7 +309,7 @@ function CommitteeCard({
                       type="button"
                       onClick={() => onRemove(leader)}
                       aria-label={t("removeLeader", { email: leader.email })}
-                      className="rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
+                      className="pressable rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
                     >
                       {t("remove")}
                     </button>
@@ -365,7 +365,7 @@ function CommitteeCard({
           <button
             type="submit"
             disabled={busy}
-            className="mt-7 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
+            className="shine mt-7 pressable rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
           >
             {t("addLeader")}
           </button>

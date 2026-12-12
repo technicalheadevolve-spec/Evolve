@@ -211,13 +211,15 @@ export function Attendance({
                           disabled={busy === p.member_id}
                           onClick={() => toggle(p)}
                           className={cn(
-                            "inline-flex min-w-28 items-center justify-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70",
+                            "inline-flex min-w-28 pressable items-center justify-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold disabled:opacity-70",
                             p.attended
                               ? "border-secondary bg-secondary text-primary"
                               : "border-ink/20 hover:border-secondary hover:bg-secondary/10",
                           )}
                         >
-                          {p.attended && <Icon name="check" className="size-4" />}
+                          {p.attended && (
+                            <Icon name="check" className="size-4 motion-safe:animate-pop" />
+                          )}
                           {tp("attendance.came")}
                         </button>
                       ) : (

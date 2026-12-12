@@ -111,7 +111,7 @@ export function CommitteeRequest({
             <button
               type="button"
               onClick={() => cancel(pending)}
-              className="rounded-full border border-ink/20 px-4 py-1.5 text-sm hover:bg-ink/5"
+              className="pressable rounded-full border border-ink/20 px-4 py-1.5 text-sm hover:bg-ink/5"
             >
               {t("cancelRequest")}
             </button>
@@ -138,7 +138,7 @@ export function CommitteeRequest({
               type="submit"
               disabled={busy}
               aria-busy={busy}
-              className="rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:opacity-70"
+              className="shine pressable rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
             >
               {busy ? t("saving") : t("sendRequest")}
             </button>

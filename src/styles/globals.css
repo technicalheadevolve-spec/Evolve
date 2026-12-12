@@ -179,6 +179,207 @@
   }
 }
 
+/*
+ * Motion. Everything answers something the person did (pressed, opened, saved), except the logo
+ * drawing itself once on the home page. People who ask their device for less motion get none of it.
+ */
+@theme {
+  --animate-enter: enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-pop: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --animate-fill: fill-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  /* a panel, a menu or a message arriving */
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 0.625rem;
+    }
+  }
+  /* a check mark or an icon that just changed */
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.3;
+      rotate: -30deg;
+    }
+  }
+  /* a progress bar filling to its width */
+  @keyframes fill-bar {
+    from {
+      width: 0;
+    }
+  }
+}
+
+/* Buttons: they give a little under the finger. */
+@utility pressable {
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s,
+    scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.95;
+      transition-duration: 0.15s, 0.15s, 0.15s, 0.15s, 0.15s, 0.08s;
+    }
+  }
+}
+
+/* The gold buttons: light passes over them once when pointed at. */
+@utility shine {
+  position: relative;
+  overflow: hidden;
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgb(255 255 255 / 0.5) 50%,
+        transparent 65%
+      );
+      translate: -110% 0;
+    }
+    &:hover:not(:disabled)::after {
+      translate: 110% 0;
+      transition: translate 0.65s ease-out;
+    }
+  }
+}
+
+/* An arrow inside a button leans the way it points. */
+@utility nudge {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: translate 0.2s ease-out;
+
+    :is(a, button):hover > & {
+      translate: 0.25rem 0;
+    }
+    [dir="rtl"] :is(a, button):hover > & {
+      translate: -0.25rem 0;
+    }
+  }
+}
+
+/* The logo (components/brand/Logo.tsx). Each part waits for its turn, --at. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-intro,
+  .group\/logo:hover .logo-hover {
+    .logo-line {
+      animation: logo-line 0.9s cubic-bezier(0.6, 0, 0.2, 1) var(--at) backwards;
+    }
+    .logo-fade {
+      animation: logo-fade 0.5s ease-out var(--at) backwards;
+    }
+    .logo-rise {
+      animation: logo-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--at) backwards;
+    }
+    .logo-spark {
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+      animation: logo-spark 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--at) backwards;
+    }
+  }
+
+  /* under the pointer it is the same, only quicker */
+  .group\/logo:hover .logo-hover {
+    .logo-line,
+    .logo-fade,
+    .logo-spark {
+      animation-duration: 0.45s;
+      animation-delay: calc(var(--at) * 0.45);
+    }
+    /* the head stays, so the logo never disappears */
+    .logo-fade {
+      animation-name: none;
+    }
+  }
+
+  .logo-loop {
+    .logo-line {
+      animation: logo-loop-line 2.2s ease-in-out calc(var(--at) * 0.4) infinite backwards;
+    }
+    .logo-fade,
+    .logo-spark {
+      animation: logo-loop-fade 2.2s ease-in-out calc(var(--at) * 0.4) infinite backwards;
+    }
+  }
+}
+
+@keyframes logo-line {
+  from {
+    opacity: 0;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes logo-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes logo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes logo-spark {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes logo-loop-line {
+  0% {
+    opacity: 0;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  5% {
+    opacity: 1;
+  }
+  45%,
+  75% {
+    opacity: 1;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes logo-loop-fade {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  45%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }

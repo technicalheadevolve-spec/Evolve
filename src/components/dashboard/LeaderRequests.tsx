@@ -115,7 +115,7 @@ export function LeaderRequests({ tracks, scope }: { tracks: TrackOption[]; scope
                         disabled={busyId === r.id}
                         onClick={() => decide(r, true)}
                         aria-label={t("approveFor", { name: who })}
-                        className="rounded-full bg-secondary px-5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:opacity-70"
+                        className="shine pressable rounded-full bg-secondary px-5 py-2 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
                       >
                         {t("approve")}
                       </button>
@@ -124,7 +124,7 @@ export function LeaderRequests({ tracks, scope }: { tracks: TrackOption[]; scope
                         disabled={busyId === r.id}
                         onClick={() => decide(r, false)}
                         aria-label={t("rejectFor", { name: who })}
-                        className="rounded-full border border-accent/40 px-5 py-2 text-sm text-accent hover:bg-accent/10 disabled:opacity-70"
+                        className="pressable rounded-full border border-accent/40 px-5 py-2 text-sm text-accent hover:bg-accent/10 disabled:opacity-70"
                       >
                         {t("reject")}
                       </button>

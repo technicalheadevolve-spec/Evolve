@@ -65,13 +65,14 @@ The logo is a vector drawing, so it stays sharp at any size. It was redrawn from
 and lives in `scripts/logo.mjs`. To change it, edit the drawing there and run
 `node scripts/logo.mjs`, which writes all of these again:
 
-| File                                           | Use                                       |
-| ---------------------------------------------- | ----------------------------------------- |
-| `logo-primary.svg`, `logo-primary-on-dark.svg` | Icon and wordmark, for light / dark areas |
-| `logo-icon.svg`, `logo-icon-on-dark.svg`       | Icon only, for light / dark areas         |
-| `logo-stacked-on-dark.svg`                     | Icon above the wordmark, for the footer   |
-| `share.png`                                    | The picture shown when a link is shared   |
-| `src/app/icon.png`                             | Browser tab icon                          |
+| File                                           | Use                                              |
+| ---------------------------------------------- | ------------------------------------------------ |
+| `logo-primary.svg`, `logo-primary-on-dark.svg` | Icon and wordmark, for light / dark areas        |
+| `logo-icon.svg`, `logo-icon-on-dark.svg`       | Icon only, for light / dark areas                |
+| `logo-stacked-on-dark.svg`                     | Icon above the wordmark, for the footer          |
+| `share.png`                                    | The picture shown when a link is shared          |
+| `src/app/icon.png`                             | Browser tab icon                                 |
+| `src/components/brand/logo-art.json`           | The same drawing in parts, for the animated logo |
 
 `brand-board.jpg` is the full identity board. If the designer has the original vector files, they can
 replace the SVGs under the same names; then remove the script.

@@ -7,6 +7,7 @@ import type { Profile, TaskStatus, WorkshopOption } from "@/lib/accounts";
 import { memberHref } from "@/lib/points";
 import { cn } from "@/lib/utils";
 import { Field, inputClass } from "@/components/account/Field";
+import { CountUp } from "@/components/ui/CountUp";
 import { Icon } from "@/components/ui/Icon";
 
 export type TrackOption = { slug: string; name: string };
@@ -106,7 +107,9 @@ export function StatTiles({ stats }: { stats: { label: string; value: string }[]
       />
       {stats.map((s) => (
         <div key={s.label} className="relative">
-          <dd className="font-display text-3xl font-extrabold text-secondary">{s.value}</dd>
+          <dd className="font-display text-3xl font-extrabold text-secondary">
+            {/^\d+$/.test(s.value) ? <CountUp value={Number(s.value)} /> : s.value}
+          </dd>
           <dt className="mt-1 text-xs tracking-wider text-white/70 uppercase">{s.label}</dt>
         </div>
       ))}
@@ -138,7 +141,7 @@ export function ProgressBar({
       className={cn("overflow-hidden rounded-full bg-ink/10", compact ? "h-1.5" : "h-3")}
     >
       <div
-        className="h-full rounded-full bg-linear-to-r from-secondary to-secondary-600 transition-all rtl:bg-linear-to-l"
+        className="h-full rounded-full bg-linear-to-r from-secondary to-secondary-600 transition-[width] duration-500 motion-safe:animate-fill rtl:bg-linear-to-l"
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -177,7 +180,7 @@ export function StatusBadge({ status }: { status: TaskStatus }) {
         statusTone[status],
       )}
     >
-      {status === "done" && <Icon name="check" className="size-3" />}
+      {status === "done" && <Icon name="check" className="size-3 motion-safe:animate-pop" />}
       {t(status)}
     </span>
   );

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { lastDay } from "@/lib/events";
 import { useLiveEvents, useToday } from "@/lib/live-events";
+import { CountUp } from "@/components/ui/CountUp";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -74,51 +75,10 @@ export function LiveStats({
             {s.label}
           </dt>
           <dd className="font-display text-3xl font-extrabold text-secondary sm:text-4xl">
-            <CountUp key={s.value} {...s} />
+            <CountUp key={s.value} value={s.value} suffix={s.suffix} />
           </dd>
         </div>
       ))}
     </dl>
-  );
-}
-
-/** Counts up to the number the first time it is on screen. Screen readers get only the number. */
-function CountUp({ value, suffix = "" }: Stat) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        const from = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min(Math.max((now - from) / 1200, 0), 1);
-          setShown(Math.round(value * (1 - (1 - t) ** 3)));
-          if (t < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-
-  const text = (n: number) => `${n.toLocaleString("en-US")}${suffix}`;
-  return (
-    <>
-      <span ref={ref} aria-hidden="true" dir="ltr" className="tabular-nums">
-        {text(shown)}
-      </span>
-      <span className="sr-only">{text(value)}</span>
-    </>
   );
 }
