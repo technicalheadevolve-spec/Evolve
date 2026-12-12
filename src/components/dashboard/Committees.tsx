@@ -14,7 +14,7 @@ import {
 } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
-import { Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
+import { MemberLink, Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
 
 type Candidate = Pick<Profile, "email" | "full_name" | "track">;
 type Message = { tone: "success" | "error"; text: string };
@@ -35,7 +35,7 @@ export function Committees({ tracks, scope }: { tracks: TrackOption[]; scope: st
   const load = useCallback(async () => {
     const supabase = getSupabase()!;
     const [l, c, r] = await Promise.all([
-      supabase.rpc("committee_leaders"),
+      supabase.rpc("committee_team"),
       canManage
         ? supabase
             .from("profiles")
@@ -254,7 +254,11 @@ function CommitteeCard({
                 <Avatar name={name} className="size-11" />
                 <div className="min-w-48 flex-1">
                   <p className="flex flex-wrap items-center gap-2 font-semibold">
-                    <span dir="auto">{leader.full_name || t("notSignedUp")}</span>
+                    {leader.member_id ? (
+                      <MemberLink id={leader.member_id} name={name} />
+                    ) : (
+                      <span>{t("notSignedUp")}</span>
+                    )}
                     <Badge tone={coHead ? "gold" : "navy"}>{t(coHead ? "coHead" : "head")}</Badge>
                   </p>
                   <a

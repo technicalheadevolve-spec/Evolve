@@ -337,7 +337,8 @@
       "resendIn": "You can ask for a new code in {s} s",
       "resent": "A new code is on its way.",
       "badFormat": "Enter the numbers from the email."
-    }
+    },
+    "memberTitle": "Member page"
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -357,7 +358,9 @@
       "myTasks": "My tasks",
       "requests": "Requests",
       "committees": "Committees",
-      "attendance": "Attendance"
+      "attendance": "Attendance",
+      "points": "Points",
+      "myPoints": "My points"
     },
     "workshop": "Workshop",
     "noWorkshops": "There are no workshops yet.",
@@ -453,7 +456,7 @@
     "statFinished": "Finished all tasks",
     "myTasksTitle": "My workshop tasks",
     "myTasksText": "Update each task as you go and share a link to your work.",
-    "membersText": "Open a name to see each task, link and note.",
+    "membersText": "Press a name to open their page, or Tasks to review their work.",
     "leadersText": "Who leads EVOLVE on the dashboard, and which committees they see.",
     "progressOf": "Progress of {name}",
     "committee": "Committee",
@@ -511,12 +514,114 @@
     },
     "roleLogBy": "By {name}",
     "roleLogAdmin": "the database admin",
-    "attendanceTitle": "Who's going",
-    "attendanceText": "People who pressed “I'm going” on an event's page.",
-    "attendanceCommittee": "People from {committee} who pressed “I'm going” on an event's page.",
     "attendanceEvent": "Event",
     "attendanceEmpty": "Nobody has said they're going to this event yet.",
     "attendanceNoEvents": "There are no events on the site yet.",
-    "attendanceCount": "{count, plural, one {# person} other {# people}}"
+    "roleMember": "Member"
+  },
+  "Points": {
+    "total": "Points",
+    "kinds": {
+      "event_attended": "Event attendance",
+      "task_approved": "Workshop task",
+      "competition": "Competition",
+      "other": "Other"
+    },
+    "attendance": {
+      "title": "Attendance",
+      "text": "Confirm who really came: that is what gives them the points. Pressing “I'm going” gives none.",
+      "textCommittee": "People from {committee} who are going or came. The Events committee confirms attendance.",
+      "notYet": "You can confirm attendance from the day of the event.",
+      "addLabel": "Someone came without pressing “I'm going”?",
+      "addHint": "Their student ID. They need an account on the site.",
+      "add": "Add",
+      "added": "{name} is marked as attended.",
+      "summary": "{going} going, {attended} came",
+      "walkIn": "Didn't RSVP",
+      "came": "Came",
+      "cameFor": "{name} came"
+    },
+    "review": {
+      "tasksOf": "Tasks of {name}",
+      "approved": "Approved +{amount}",
+      "approve": "Approve",
+      "approveFor": "Approve “{task}” for {name}",
+      "undo": "Undo",
+      "undoFor": "Undo the approval of “{task}” for {name}"
+    },
+    "award": {
+      "title": "Give points",
+      "text": "For winning or placing in a competition, or anything else that deserves it. Attendance and tasks give their points by themselves.",
+      "member": "Student ID",
+      "memberHint": "Type a name or an ID and pick from the list.",
+      "kind": "For",
+      "amount": "Points",
+      "range": "From {min} to {max}",
+      "reason": "Reason",
+      "reasonHint": "The member sees it, for example: 2nd place, CTF at Mansoura University.",
+      "submit": "Give points",
+      "done": "{name} got {amount, plural, one {# point} other {# points}}."
+    },
+    "history": {
+      "title": "Points history",
+      "text": "The last 100 entries. Nothing is ever erased: cancelling adds a new line that takes the points back.",
+      "textCommittee": "The last 100 entries for {committee}.",
+      "empty": "No points have been given yet.",
+      "when": "{date}, by <b>{name}</b>",
+      "takenBack": "Cancelled: {what}",
+      "reverse": "Cancel",
+      "reverseFor": "Cancel {amount, plural, one {# point} other {# points}} of {name}",
+      "reverseReason": "Why is it being cancelled?",
+      "reverseConfirm": "Take back {amount, plural, one {# point} other {# points}}",
+      "reversed": "Cancelled. The points were taken back.",
+      "reason": "Reason: {reason}"
+    },
+    "values": {
+      "title": "Point values",
+      "text": "Changes apply from now on. Points already given stay as they are.",
+      "points": "Points",
+      "from": "From",
+      "to": "To",
+      "invalid": "Enter whole numbers from 1 to 500, with “To” not smaller than “From”."
+    },
+    "mine": {
+      "openPage": "Open my page",
+      "earn": "How to earn points",
+      "how": {
+        "event_attended": "Come to an event",
+        "task_approved": "Finish a workshop task and get it approved by your committee head",
+        "competition": "Win or place in a competition"
+      },
+      "history": "Where they came from",
+      "empty": "No points yet. Come to the next event and they start here.",
+      "privacy": "Who sees my page",
+      "visible": "Other members can open my page",
+      "visibleHint": "It shows your name, committee, points, workshops and events. Never your email, student ID or tasks. If you turn it off, only you and your leaders can open it."
+    },
+    "page": {
+      "mine": "This is your page as other members see it.",
+      "mineHidden": "Your page is hidden. Only you and your leaders can open it.",
+      "noName": "No name yet",
+      "noCommittee": "No committee yet",
+      "notFound": "This page doesn't exist, or its owner has hidden it.",
+      "workshops": "Workshops",
+      "attended": "Events attended",
+      "otherEvents": "Other events",
+      "noWorkshops": "No workshops yet.",
+      "noEvents": "No other events yet.",
+      "sources": "Where the points came from",
+      "since": "Member since"
+    },
+    "errors": {
+      "own_points": "You can't change your own points. Ask another leader.",
+      "member_not_found": "No student account with this ID. They need to sign up first.",
+      "already_awarded": "They already got the points for this.",
+      "already_reversed": "This was already cancelled.",
+      "not_done": "The member hasn't marked this task as done.",
+      "bad_amount": "The number is outside the allowed range.",
+      "reason_needed": "Write a reason (at least 3 characters).",
+      "not_allowed": "Your account can't do this.",
+      "unknown": "Something went wrong. Check your connection and try again."
+    }
   }
 }
