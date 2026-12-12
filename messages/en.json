@@ -120,7 +120,9 @@
     "topics": "What you will work on",
     "tools": "Tools & technologies",
     "events": "Track events",
-    "join": "Join this committee"
+    "join": "Join this committee",
+    "leaders": "Who leads this committee",
+    "leadersSoon": "The head of this committee will be announced soon."
   },
   "Events": {
     "title": "Events",
@@ -156,7 +158,7 @@
       "supervisors": "Supervision",
       "advisors": "Executive board advisors",
       "leadership": "Leadership",
-      "heads": "Committee heads"
+      "heads": "Committee heads and co-heads"
     },
     "spotlight": {
       "eyebrow": "EVOLVE spotlight",
@@ -318,7 +320,8 @@
       "leaders": "Leaders",
       "profile": "My profile",
       "myTasks": "My tasks",
-      "requests": "Requests"
+      "requests": "Requests",
+      "committees": "Committees"
     },
     "workshop": "Workshop",
     "noWorkshops": "There are no workshops yet.",
@@ -388,12 +391,16 @@
       "advisor": "Executive Board Advisor",
       "board": "Board",
       "none": "No role set",
-      "head_of_tech": "Head of Technology"
+      "head_of_tech": "Head of Technology",
+      "co_head": "Co-head"
     },
     "errors": {
       "link": "Enter a full link starting with https://",
       "title": "Enter a title (at least 3 characters).",
-      "email": "Enter a @horus.edu.eg email."
+      "email": "Enter a @horus.edu.eg email.",
+      "studentEmail": "Enter a student email, like 8212345@horus.edu.eg.",
+      "leadsAll": "This person already leads every committee. Change their access on the Leaders tab first.",
+      "alreadyLeads": "This person already has this role here."
     },
     "headOf": "Head of {committee}",
     "scopeLabel": "Committee access",
@@ -440,6 +447,33 @@
     "leavingNote": "Leaving your committee: the head of {committee} decides.",
     "history": "Decided",
     "statusApproved": "Approved",
-    "statusRejected": "Rejected"
+    "statusRejected": "Rejected",
+    "head": "Head",
+    "coHead": "Co-head",
+    "coHeadOf": "Co-head of {committee}",
+    "committeesTitle": "Committee heads and co-heads",
+    "committeesText": "Co-heads can do everything the head can in their committee. Only leaders of all committees can add or remove them.",
+    "committeeTeamText": "Who leads your committee. To change it, contact the Head of Technology or the leadership.",
+    "noCommitteeLeaders": "No head or co-head yet.",
+    "notSignedUp": "Hasn't signed up yet",
+    "memberEmail": "Student email",
+    "assignFor": "Add a head or co-head to {committee}",
+    "makeHead": "Make head",
+    "makeCoHead": "Make co-head",
+    "makeHeadFor": "Make {name} head",
+    "makeCoHeadFor": "Make {name} co-head",
+    "leaderAssigned": "{email} is now: {role}.",
+    "confirmMoveLeader": "{email} is now {from}. Change to {to}?",
+    "confirmRemoveFromCommittee": "Remove {name} from leading {committee}? The account goes back to member.",
+    "roleLogTitle": "Role changes",
+    "roleLogText": "The last 20 changes to who leads what. Recorded automatically.",
+    "roleLogEmpty": "No role changes yet.",
+    "roleLog": {
+      "added": "{name}: {to}",
+      "changed": "{name}: from {from} to {to}",
+      "removed": "{name}: removed from {from}"
+    },
+    "roleLogBy": "By {name}",
+    "roleLogAdmin": "the database admin"
   }
 }

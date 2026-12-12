@@ -6,7 +6,7 @@ the Board) create tasks and follow every member's progress.
 The website is static files on GitHub Pages, so accounts live in [Supabase](https://supabase.com)
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
-`0002_committee_scope.sql`, `0003_committee_requests.sql` and `0004_confirmed_profiles.sql`, run in
+`0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql` and `0005_co_heads.sql`, run in
 that order.
 
 ## Who gets which account
@@ -30,16 +30,30 @@ Each Board entry also has a **committee access**:
   AI, Cybersecurity, Software and Game Development heads work under them) and the rest of the
   leadership.
   Supervision and advisors (staff emails) always have this.
-- **One committee**: a committee head. Change it at any time from the Board list.
+- **One committee**: a committee head or co-head. Add, change or remove them from
+  **Dashboard → Committees**.
 
 What each account can see:
 
 - **Members**: their own profile, the workshop tasks for everyone and for their committee, and
   only their own progress.
-- **Committee heads**: the members of their committee and their progress. They add, edit and
+- **Committee heads and co-heads**: the members of their committee and their progress. They add, edit and
   delete tasks for their committee only, and see the tasks for everyone without editing them.
 - **Leaders of all committees**: every member and their progress, every task, the Board list and
   roles.
+
+## Heads and co-heads
+
+**Dashboard → Committees** lists the head and co-heads of each committee. Leaders of all committees
+add them by student email (before or after they sign up), switch someone between head and co-head,
+and remove them. A co-head can do everything the head can in that committee; neither can change who
+leads it. Staff emails can't be co-heads, because they always see every committee.
+
+Every role change is recorded by the database in `role_changes` (who, what and when). The last 20
+show under **Role changes** on the same tab, and no one can edit or clear them from the website.
+
+The public Team and committee pages come from `content/team.json`, not from these accounts: update
+that file too (see the [content guide](content-guide.md#update-the-team)).
 
 ## Changing committee
 
@@ -55,7 +69,7 @@ leaving sees the request too, without deciding it.
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql` and `0004_confirmed_profiles.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql` and `0005_co_heads.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -106,5 +120,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0005_attendance.sql`, run it the same way, and update the types in
+`supabase/migrations/0006_attendance.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

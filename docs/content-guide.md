@@ -128,10 +128,15 @@ Edit `content/team.json`. Each board member is one entry. `group` decides the se
   "role": { "en": "PR Head", "ar": "رئيس لجنة العلاقات العامة" },
   "title": { "en": "Teaching Assistant", "ar": "مساعد تدريس" },
   "track": "pr",
+  "position": "head",
   "github": "https://github.com/username",
   "linkedin": "https://www.linkedin.com/in/username"
 }
 ```
+
+For the `heads` group, `position` is `head` or `co_head`. With `track` it shows the person on that
+committee's page, the head first. `oversees` (a list of committee slugs) also shows them on other
+committees' pages, like the Technology Head on the technical ones.
 
 `title` (academic position), `track` (links the card to that committee's page), `github` and
 `linkedin` are optional. Put photos in `public/images/team/`: square, at least 320×320, `.webp`,

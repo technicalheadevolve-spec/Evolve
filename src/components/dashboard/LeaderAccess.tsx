@@ -203,7 +203,8 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
                       onChange={(e) => setScope(entry, e.target.value)}
                       className={`${inputClass} py-2`}
                     >
-                      <option value="">{t("allTracks")}</option>
+                      {/* a co-head always belongs to one committee */}
+                      {entry.title !== "co_head" && <option value="">{t("allTracks")}</option>}
                       {tracks.map((tr) => (
                         <option key={tr.slug} value={tr.slug}>
                           {tr.name}
@@ -246,26 +247,31 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
                   </span>
                   <Badge tone={p.committee_scope ? "gold" : "navy"} className="mt-1">
                     {p.committee_scope
-                      ? t("headOf", { committee: trackName(p.committee_scope) })
+                      ? t(p.title === "co_head" ? "coHeadOf" : "headOf", {
+                          committee: trackName(p.committee_scope),
+                        })
                       : t("allTracks")}
                   </Badge>
                 </span>
               </span>
-              <label className="flex items-center gap-2 text-sm">
-                <span className="sr-only">{t("titleFor", { name: p.full_name || p.email })}</span>
-                <select
-                  value={p.title ?? ""}
-                  onChange={(e) => setTitle(p, e.target.value as LeaderTitle | "")}
-                  className={`${inputClass} py-2`}
-                >
-                  <option value="">{t("titles.none")}</option>
-                  {leaderTitles.map((x) => (
-                    <option key={x} value={x}>
-                      {t(`titles.${x}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {/* heads and co-heads are managed on the Committees tab */}
+              {!p.committee_scope && (
+                <label className="flex items-center gap-2 text-sm">
+                  <span className="sr-only">{t("titleFor", { name: p.full_name || p.email })}</span>
+                  <select
+                    value={p.title ?? ""}
+                    onChange={(e) => setTitle(p, e.target.value as LeaderTitle | "")}
+                    className={`${inputClass} py-2`}
+                  >
+                    <option value="">{t("titles.none")}</option>
+                    {leaderTitles.map((x) => (
+                      <option key={x} value={x}>
+                        {t(`titles.${x}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </li>
           ))}
         </ul>

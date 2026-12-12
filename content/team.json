@@ -160,7 +160,9 @@
       "en": "Technology Head",
       "ar": "رئيس لجنة التكنولوجيا"
     },
-    "track": "software"
+    "track": "software",
+    "position": "head",
+    "oversees": ["ai-ml", "cybersecurity", "software", "game-dev"]
   },
   {
     "group": "heads",
@@ -170,7 +172,8 @@
       "en": "HR Head",
       "ar": "رئيس لجنة الموارد البشرية"
     },
-    "track": "hr"
+    "track": "hr",
+    "position": "head"
   },
   {
     "group": "heads",
@@ -180,7 +183,8 @@
       "en": "HR Co-Head",
       "ar": "الرئيس المشارك للموارد البشرية"
     },
-    "track": "hr"
+    "track": "hr",
+    "position": "co_head"
   },
   {
     "group": "heads",
@@ -190,7 +194,8 @@
       "en": "PR Head",
       "ar": "رئيس لجنة العلاقات العامة"
     },
-    "track": "pr"
+    "track": "pr",
+    "position": "head"
   },
   {
     "group": "heads",
@@ -200,7 +205,8 @@
       "en": "PR Co-Head",
       "ar": "الرئيس المشارك للعلاقات العامة"
     },
-    "track": "pr"
+    "track": "pr",
+    "position": "co_head"
   },
   {
     "group": "heads",
@@ -210,7 +216,8 @@
       "en": "Head of Media",
       "ar": "رئيس لجنة الميديا"
     },
-    "track": "media"
+    "track": "media",
+    "position": "head"
   },
   {
     "group": "heads",
@@ -220,7 +227,8 @@
       "en": "Media Co-Head",
       "ar": "الرئيس المشارك للميديا"
     },
-    "track": "media"
+    "track": "media",
+    "position": "co_head"
   },
   {
     "group": "heads",
@@ -230,7 +238,8 @@
       "en": "Media Co-Head",
       "ar": "الرئيس المشارك للميديا"
     },
-    "track": "media"
+    "track": "media",
+    "position": "co_head"
   },
   {
     "group": "heads",
@@ -239,7 +248,8 @@
     "role": {
       "en": "Training & Mentoring Head",
       "ar": "رئيس لجنة التدريب والإرشاد"
-    }
+    },
+    "position": "head"
   },
   {
     "group": "heads",
@@ -249,6 +259,7 @@
       "en": "Head of the Organizing Committee",
       "ar": "رئيس اللجنة التنظيمية"
     },
-    "track": "events"
+    "track": "events",
+    "position": "head"
   }
 ]
