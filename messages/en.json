@@ -577,7 +577,7 @@
       "reason": "Reason: {reason}"
     },
     "values": {
-      "title": "What each thing is worth",
+      "title": "Point values",
       "text": "Changes apply from now on. Points already given stay as they are.",
       "points": "Points",
       "from": "From",

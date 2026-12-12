@@ -49,7 +49,7 @@ export function Tabs<K extends string>({
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="relative z-10 -mt-7 inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface p-1.5 shadow-lg ring-1 ring-ink/10 sm:rounded-full"
+        className="relative z-10 -mt-7 inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface p-1.5 shadow-lg ring-1 ring-ink/10 lg:gap-0 xl:gap-1"
       >
         {tabs.map((tab, i) => (
           <button
@@ -65,7 +65,7 @@ export function Tabs<K extends string>({
             tabIndex={tab.key === selected ? 0 : -1}
             onClick={() => onSelect(tab.key)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none",
+              "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none lg:gap-1.5 lg:px-2 xl:gap-2 xl:px-3",
               tab.key === selected
                 ? "bg-secondary text-primary shadow-sm"
                 : "text-ink/70 hover:bg-ink/5 hover:text-ink",

@@ -15,12 +15,14 @@ export function PointsHistory({
   showMember = false,
   selfId,
   onReverse,
+  className,
 }: {
   entries: PointEntry[];
   events: EventOption[];
   showMember?: boolean;
   selfId?: string;
   onReverse?: (entry: PointEntry, reason: string) => Promise<boolean>;
+  className?: string;
 }) {
   const t = useTranslations("Points");
   const locale = useLocale();
@@ -51,7 +53,12 @@ export function PointsHistory({
   }
 
   return (
-    <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-surface">
+    <ul
+      className={cn(
+        "divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-surface shadow-sm",
+        className,
+      )}
+    >
       {entries.map((e) => {
         const name = e.profiles?.full_name || e.profiles?.email || "—";
         return (

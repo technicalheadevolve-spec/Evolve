@@ -11,6 +11,7 @@ import {
   type PointKind,
   type PointRule,
 } from "@/lib/points";
+import { cn } from "@/lib/utils";
 import { Field, Notice, SubmitButton, inputClass } from "@/components/account/Field";
 import { Empty, PanelHeading, type Message, type TrackOption } from "./shared";
 import { PointsHistory } from "./PointsHistory";
@@ -99,36 +100,50 @@ export function LeaderPoints({
           onAwarded={load}
         />
       )}
-      <section aria-labelledby="points-history-title">
-        <PanelHeading
-          id="points-history-title"
-          title={t("history.title")}
-          subtitle={
-            scope
-              ? t("history.textCommittee", {
-                  committee: tracks.find((x) => x.slug === scope)?.name ?? scope,
-                })
-              : t("history.text")
-          }
-        />
-        {message && (
-          <div className="mb-4">
-            <Notice tone={message.tone}>{message.text}</Notice>
-          </div>
+      {/* side by side from tablets up; the subgrid keeps both boxes starting on the same line */}
+      <div
+        className={cn(
+          "grid gap-x-8 gap-y-12 md:gap-y-0",
+          !scope && "md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_22rem]",
         )}
-        {data.entries.length === 0 ? (
-          <Empty icon="star">{t("history.empty")}</Empty>
-        ) : (
-          <PointsHistory
-            entries={data.entries}
-            events={events}
-            showMember
-            selfId={selfId}
-            onReverse={scope ? undefined : reverse}
+      >
+        <section
+          aria-labelledby="points-history-title"
+          className="md:row-span-2 md:grid md:grid-rows-subgrid md:items-start"
+        >
+          <PanelHeading
+            id="points-history-title"
+            title={t("history.title")}
+            subtitle={
+              scope
+                ? t("history.textCommittee", {
+                    committee: tracks.find((x) => x.slug === scope)?.name ?? scope,
+                  })
+                : t("history.text")
+            }
           />
-        )}
-      </section>
-      {!scope && <Values rules={data.rules} onSaved={load} />}
+          <div>
+            {message && (
+              <div className="mb-4">
+                <Notice tone={message.tone}>{message.text}</Notice>
+              </div>
+            )}
+            {data.entries.length === 0 ? (
+              <Empty icon="star">{t("history.empty")}</Empty>
+            ) : (
+              <PointsHistory
+                entries={data.entries}
+                events={events}
+                showMember
+                selfId={selfId}
+                onReverse={scope ? undefined : reverse}
+                className={scope ? undefined : "md:max-h-[37.75rem] md:overflow-y-auto"}
+              />
+            )}
+          </div>
+        </section>
+        {!scope && <Values rules={data.rules} onSaved={load} />}
+      </div>
     </div>
   );
 }
@@ -357,12 +372,15 @@ function Values({ rules, onSaved }: { rules: PointRule[]; onSaved: () => Promise
   );
 
   return (
-    <section aria-labelledby="values-title">
+    <section
+      aria-labelledby="values-title"
+      className="md:row-span-2 md:grid md:grid-rows-subgrid md:items-start"
+    >
       <PanelHeading id="values-title" title={t("values.title")} subtitle={t("values.text")} />
       <form
         onSubmit={onSubmit}
         noValidate
-        className="max-w-2xl space-y-5 rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
+        className="h-fit space-y-5 rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
       >
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
         {ordered.map((r) => (
