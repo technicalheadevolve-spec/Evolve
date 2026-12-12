@@ -8,6 +8,7 @@ import type { Board, BoardPeriod } from "@/lib/points";
 import { cn } from "@/lib/utils";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Avatar, Empty, PanelHeading, type TrackOption } from "@/components/dashboard/shared";
+import { Segmented } from "@/components/ui/Segmented";
 import { PersonName } from "./PersonName";
 import { Podium } from "./Podium";
 
@@ -48,26 +49,12 @@ export function Leaderboard({ tracks, selfId }: { tracks: TrackOption[]; selfId:
     <section aria-labelledby="leaderboard-title">
       <PanelHeading id="leaderboard-title" title={t("title")} subtitle={t("subtitle")} />
       <div className="mb-8 flex flex-wrap items-end gap-x-6 gap-y-5">
-        <div
-          role="group"
-          aria-label={t("periods")}
-          className="inline-flex max-w-full flex-wrap gap-1 rounded-3xl border border-ink/15 p-1"
-        >
-          {periods.map((p) => (
-            <button
-              key={p}
-              type="button"
-              aria-pressed={p === period}
-              onClick={() => setPeriod(p)}
-              className={cn(
-                "rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
-                p === period ? "bg-ink text-canvas" : "text-ink/70 hover:bg-ink/5 hover:text-ink",
-              )}
-            >
-              {t(`period.${p}`)}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label={t("periods")}
+          options={periods.map((p) => ({ key: p, label: t(`period.${p}`) }))}
+          value={period}
+          onChange={setPeriod}
+        />
         <Field label={t("committee")} className="w-full sm:w-72">
           {({ id }) => (
             <select

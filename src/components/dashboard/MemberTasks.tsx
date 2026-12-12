@@ -184,7 +184,7 @@ function TaskCard({
           {taskStatuses.map((s) => (
             <label
               key={s}
-              className="cursor-pointer rounded-full border border-ink/20 px-4 py-1.5 text-sm transition-colors hover:border-secondary has-checked:border-secondary has-checked:bg-secondary has-checked:font-semibold has-checked:text-primary has-focus-visible:ring-2 has-focus-visible:ring-secondary"
+              className="shine pressable cursor-pointer rounded-full border border-ink/20 px-4 py-1.5 text-sm hover:border-secondary has-checked:border-secondary has-checked:bg-secondary has-checked:font-semibold has-checked:text-primary has-focus-visible:ring-2 has-focus-visible:ring-secondary"
             >
               <input
                 type="radio"
@@ -235,7 +235,7 @@ function TaskCard({
           type="submit"
           disabled={busy}
           aria-busy={busy}
-          className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink/85 disabled:opacity-70"
+          className="pressable rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-canvas hover:bg-ink/85 disabled:opacity-70"
         >
           {busy ? t("saving") : t("save")}
         </button>

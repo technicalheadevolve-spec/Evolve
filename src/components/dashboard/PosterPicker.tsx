@@ -48,7 +48,7 @@ export function PosterPicker({
     }
   }
 
-  const small = "rounded-full border px-4 py-2 text-sm font-semibold transition-colors";
+  const small = "rounded-full border px-4 py-2 text-sm font-semibold pressable";
 
   return (
     <div role="group" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`}>

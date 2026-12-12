@@ -118,7 +118,7 @@ export function ShareCard({
   }
 
   const pill =
-    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors";
+    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold pressable";
 
   return (
     <section

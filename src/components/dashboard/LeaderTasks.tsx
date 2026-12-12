@@ -98,7 +98,7 @@ export function LeaderTasks({
                         type="button"
                         onClick={() => setEditing(task)}
                         aria-label={t("editTask", { title: task.title })}
-                        className="rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
+                        className="pressable rounded-full border border-ink/20 px-3 py-1 text-sm hover:bg-ink/5"
                       >
                         {t("edit")}
                       </button>
@@ -106,7 +106,7 @@ export function LeaderTasks({
                         type="button"
                         onClick={() => remove(task)}
                         aria-label={t("deleteTask", { title: task.title })}
-                        className="rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
+                        className="pressable rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
                       >
                         {t("delete")}
                       </button>
@@ -270,7 +270,7 @@ function TaskEditor({
             type="submit"
             disabled={busy}
             aria-busy={busy}
-            className="rounded-full bg-secondary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:opacity-70"
+            className="shine pressable rounded-full bg-secondary px-6 py-2.5 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
           >
             {busy ? t("saving") : task ? t("save") : t("addTask")}
           </button>
@@ -278,7 +278,7 @@ function TaskEditor({
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full border border-ink/20 px-5 py-2 text-sm hover:bg-ink/5"
+              className="pressable rounded-full border border-ink/20 px-5 py-2 text-sm hover:bg-ink/5"
             >
               {t("cancel")}
             </button>

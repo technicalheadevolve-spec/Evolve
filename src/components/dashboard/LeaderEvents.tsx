@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { Field, Notice, SubmitButton, inputClass } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
+import { Segmented } from "@/components/ui/Segmented";
 import { Attendance } from "./Attendance";
 import { PosterPicker } from "./PosterPicker";
 import { Empty, PanelHeading, formatDay, type Message, type TrackOption } from "./shared";
@@ -40,45 +41,36 @@ export function LeaderEvents({
 
   return (
     <div className="space-y-8">
-      <div
-        role="group"
-        aria-label={t("views")}
-        className="inline-flex flex-wrap gap-1 rounded-3xl border border-ink/10 bg-surface p-1"
-      >
-        {(["manage", "attendance"] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={v === view}
-            onClick={() => setView(v)}
-            className={cn(
-              "rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
-              v === view ? "bg-ink text-canvas" : "text-ink/70 hover:bg-ink/5 hover:text-ink",
-            )}
-          >
-            {t(`view.${v}`)}
-          </button>
-        ))}
+      <Segmented
+        label={t("views")}
+        options={(["manage", "attendance"] as const).map((v) => ({
+          key: v,
+          label: t(`view.${v}`),
+        }))}
+        value={view}
+        onChange={setView}
+      />
+      <div key={view} className="motion-safe:animate-enter">
+        {view === "manage" ? (
+          <ManageEvents
+            builtEvents={builtEvents}
+            tracks={tracks}
+            scope={scope}
+            onAttendance={(s) => {
+              setSlug(s);
+              setView("attendance");
+            }}
+          />
+        ) : (
+          <Attendance
+            events={events}
+            initialSlug={slug}
+            tracks={tracks}
+            scope={scope}
+            selfId={selfId}
+          />
+        )}
       </div>
-      {view === "manage" ? (
-        <ManageEvents
-          builtEvents={builtEvents}
-          tracks={tracks}
-          scope={scope}
-          onAttendance={(s) => {
-            setSlug(s);
-            setView("attendance");
-          }}
-        />
-      ) : (
-        <Attendance
-          events={events}
-          initialSlug={slug}
-          tracks={tracks}
-          scope={scope}
-          selfId={selfId}
-        />
-      )}
     </div>
   );
 }
@@ -91,7 +83,7 @@ function goToEditor() {
   heading?.scrollIntoView();
 }
 
-const smallButton = "rounded-full border px-3 py-1 text-sm transition-colors";
+const smallButton = "rounded-full border px-3 py-1 text-sm pressable";
 
 /**
  * Leaders of all committees and the Events committee manage every event, other heads and co-heads
@@ -161,7 +153,7 @@ function ManageEvents({
               setEditing(null);
               goToEditor();
             }}
-            className="rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 lg:hidden"
+            className="shine pressable rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary-600 lg:hidden"
           >
             {t("new")}
           </button>
@@ -542,7 +534,7 @@ function EventEditor({
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full border border-ink/20 px-5 py-2 text-sm hover:bg-ink/5"
+              className="pressable rounded-full border border-ink/20 px-5 py-2 text-sm hover:bg-ink/5"
             >
               {td("cancel")}
             </button>

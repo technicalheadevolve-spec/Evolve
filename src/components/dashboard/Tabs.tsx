@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useRef } from "react";
+import { MotionConfig } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
+import { SlidingPill } from "@/components/ui/Segmented";
 
 /**
  * Accessible tabs (WAI-ARIA tabs pattern): arrow keys move between tabs following the reading
@@ -47,7 +49,7 @@ export function Tabs<K extends string>({
   };
 
   return (
-    <div>
+    <MotionConfig reducedMotion="user">
       <div
         role="tablist"
         aria-label={label}
@@ -68,14 +70,17 @@ export function Tabs<K extends string>({
             tabIndex={tab.key === selected ? 0 : -1}
             onClick={() => onSelect(tab.key)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none lg:gap-1.5 lg:px-2 xl:gap-2 xl:px-3",
-              tab.key === selected
-                ? "bg-secondary text-primary shadow-sm"
-                : "text-ink/70 hover:bg-ink/5 hover:text-ink",
+              "relative pressable rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none lg:px-2 xl:px-3",
+              tab.key === selected ? "text-primary" : "text-ink/70 hover:bg-ink/5 hover:text-ink",
             )}
           >
-            {tab.icon && <Icon name={tab.icon} className={cn("size-4", many && "lg:hidden")} />}
-            {tab.label}
+            {tab.key === selected && (
+              <SlidingPill id={`${base}-pill`} className="bg-secondary shadow-sm" />
+            )}
+            <span className="relative inline-flex items-center gap-2 lg:gap-1.5 xl:gap-2">
+              {tab.icon && <Icon name={tab.icon} className={cn("size-4", many && "lg:hidden")} />}
+              {tab.label}
+            </span>
           </button>
         ))}
       </div>
@@ -86,8 +91,10 @@ export function Tabs<K extends string>({
         tabIndex={0}
         className="pt-10 focus:outline-none"
       >
-        {children}
+        <div key={selected} className="motion-safe:animate-enter">
+          {children}
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

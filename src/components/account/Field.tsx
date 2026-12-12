@@ -68,7 +68,7 @@ export function SubmitButton({
       disabled={busy}
       aria-busy={busy}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600 disabled:cursor-wait disabled:opacity-70",
+        "shine inline-flex pressable items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary hover:bg-secondary-600 disabled:cursor-wait disabled:opacity-70",
         fullWidth && "w-full",
         className,
       )}
@@ -94,7 +94,7 @@ export function Notice({
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={cn("rounded-xl border px-4 py-3 text-sm", tones[tone])}
+      className={cn("rounded-xl border px-4 py-3 text-sm motion-safe:animate-enter", tones[tone])}
     >
       {children}
     </div>

@@ -170,7 +170,7 @@ function Rsvp({ slug, href }: { slug: string; href: string }) {
 
   if (count === null) return null;
   const base =
-    "inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors disabled:opacity-70";
+    "inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold pressable disabled:opacity-70";
   return (
     <div>
       {signedIn && !expired ? (

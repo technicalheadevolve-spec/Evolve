@@ -14,7 +14,7 @@ export function EventCard({ event }: { event: SiteEvent }) {
   return (
     <Link
       href={event.href}
-      className="group @container block rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm transition hover:border-secondary hover:shadow-md"
+      className="group @container block rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm transition hover:border-secondary hover:shadow-md motion-safe:hover:-translate-y-0.5"
     >
       <div className="flex flex-wrap gap-5 @md:flex-nowrap">
         <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-band py-3 text-white">
@@ -52,7 +52,7 @@ export function EventCard({ event }: { event: SiteEvent }) {
               alt=""
               fill
               sizes="(min-width: 640px) 8rem, 90vw"
-              className="object-cover"
+              className="object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-105"
             />
           </div>
         )}

@@ -258,7 +258,7 @@ export function LeaderMembers({
                               setOpen(expanded ? null : profile.id);
                               setProblem(null);
                             }}
-                            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-3 py-1.5 font-semibold whitespace-nowrap hover:border-secondary hover:bg-secondary/10"
+                            className="inline-flex pressable items-center gap-2 rounded-full border border-ink/20 px-3 py-1.5 font-semibold whitespace-nowrap hover:border-secondary hover:bg-secondary/10"
                           >
                             {t("tabs.tasks")}
                             <Icon
@@ -339,8 +339,8 @@ export function LeaderMembers({
                                             onClick={() => review(task.id, profile.id, !award)}
                                             className={
                                               award
-                                                ? "rounded-full border border-accent/40 px-3 py-1 text-accent hover:bg-accent/10 disabled:opacity-70"
-                                                : "rounded-full bg-secondary px-4 py-1 font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
+                                                ? "pressable rounded-full border border-accent/40 px-3 py-1 text-accent hover:bg-accent/10 disabled:opacity-70"
+                                                : "shine pressable rounded-full bg-secondary px-4 py-1 font-semibold text-primary hover:bg-secondary-600 disabled:opacity-70"
                                             }
                                           >
                                             {tp(award ? "review.undo" : "review.approve")}

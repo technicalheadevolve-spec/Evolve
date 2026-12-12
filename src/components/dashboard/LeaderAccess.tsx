@@ -175,7 +175,7 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
           </Field>
           <button
             type="submit"
-            className="rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary-600"
+            className="shine pressable rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary-600"
           >
             {t("addLeader")}
           </button>
@@ -216,7 +216,7 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
                     type="button"
                     onClick={() => remove(entry)}
                     aria-label={t("removeLeader", { email: entry.email })}
-                    className="rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
+                    className="pressable rounded-full border border-accent/40 px-3 py-1 text-sm text-accent hover:bg-accent/10"
                   >
                     {t("remove")}
                   </button>

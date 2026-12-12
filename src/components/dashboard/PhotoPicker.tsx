@@ -51,7 +51,7 @@ export function PhotoPicker({
   }
 
   const small =
-    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors";
+    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold pressable";
 
   return (
     <div className="mt-6 rounded-2xl border border-ink/10 bg-surface p-5">
@@ -228,14 +228,14 @@ function Crop({
           <button
             type="button"
             onClick={finish}
-            className="rounded-full bg-secondary px-5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-secondary-600"
+            className="shine pressable rounded-full bg-secondary px-5 py-2 text-sm font-semibold text-primary hover:bg-secondary-600"
           >
             {t("use")}
           </button>
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-full px-5 py-2 text-sm font-semibold text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+            className="pressable rounded-full px-5 py-2 text-sm font-semibold text-ink/80 hover:bg-ink/5 hover:text-ink"
           >
             {t("cancel")}
           </button>

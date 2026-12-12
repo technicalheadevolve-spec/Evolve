@@ -99,7 +99,7 @@ export function PointsHistory({
                   aria-expanded={open === e.id}
                   aria-label={t("history.reverseFor", { name, amount: e.amount })}
                   onClick={() => setOpen(open === e.id ? null : e.id)}
-                  className="rounded-full border border-accent/40 px-4 py-1.5 text-sm text-accent hover:bg-accent/10"
+                  className="pressable rounded-full border border-accent/40 px-4 py-1.5 text-sm text-accent hover:bg-accent/10"
                 >
                   {t("history.reverse")}
                 </button>
