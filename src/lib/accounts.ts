@@ -35,10 +35,35 @@ export const studentIdFromEmail = (email: string) =>
 export const MIN_PASSWORD = 8;
 
 export type Role = "leader" | "member";
-export type LeaderTitle = "supervisor" | "advisor" | "head_of_tech" | "board";
+export type LeaderTitle = "supervisor" | "advisor" | "head_of_tech" | "board" | "co_head";
 export type TaskStatus = "todo" | "in_progress" | "done";
 export const taskStatuses: TaskStatus[] = ["todo", "in_progress", "done"];
+/** Roles set on the Leaders tab. Co-heads belong to a committee: the Committees tab assigns them. */
 export const leaderTitles: LeaderTitle[] = ["supervisor", "advisor", "head_of_tech", "board"];
+
+/** A head or co-head of one committee, from the committee_leaders() database function. */
+export type CommitteeLeader = {
+  committee: string;
+  email: string;
+  /** null until they sign up */
+  full_name: string | null;
+  title: LeaderTitle;
+};
+
+/** One line of the role log, written by the database on every role change. */
+export type RoleChange = {
+  id: number;
+  email: string;
+  full_name: string | null;
+  action: "added" | "changed" | "removed";
+  old_title: LeaderTitle | null;
+  new_title: LeaderTitle | null;
+  old_committee: string | null;
+  new_committee: string | null;
+  /** null when the change was made in the Supabase dashboard */
+  changed_by_name: string | null;
+  changed_at: string;
+};
 
 /** A member's request to move to another committee, decided by that committee's head. */
 export type TrackRequest = {

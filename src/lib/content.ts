@@ -54,6 +54,10 @@ const memberSchema = z.object({
   title: localized.optional(),
   /** committee slug from tracks.json, links the card to the committee page */
   track: z.string().optional(),
+  /** for the "heads" group: shown on the committee's page, head first */
+  position: z.enum(["head", "co_head"]).optional(),
+  /** other committees this person leads, e.g. the Technology Head over the technical ones */
+  oversees: z.array(z.string()).optional(),
   linkedin: z.string().url().optional(),
   github: z.string().url().optional(),
 });
@@ -221,6 +225,14 @@ const spotlight = spotlightSchema.parse(spotlightData);
 export const getTracks = () => tracks;
 export const getTrack = (slug: string) => tracks.find((t) => t.slug === slug);
 export const getTeam = () => team;
+
+/** Who leads a committee: its head, its co-heads, then whoever oversees it. */
+export const getCommitteeLeaders = (slug: string) => {
+  const rank = (m: Member) => (m.track !== slug ? 2 : m.position === "co_head" ? 1 : 0);
+  return team
+    .filter((m) => m.position && (m.track === slug || m.oversees?.includes(slug)))
+    .sort((a, b) => rank(a) - rank(b));
+};
 export const getSpotlight = () => spotlight;
 
 export const pick = (value: Localized, locale: string) => (locale === "ar" ? value.ar : value.en);

@@ -17,8 +17,9 @@ import { LeaderTasks } from "./LeaderTasks";
 import { LeaderMembers } from "./LeaderMembers";
 import { LeaderAccess } from "./LeaderAccess";
 import { LeaderRequests } from "./LeaderRequests";
+import { Committees } from "./Committees";
 
-type LeaderTab = "members" | "tasks" | "requests" | "leaders" | "profile";
+type LeaderTab = "members" | "tasks" | "requests" | "committees" | "leaders" | "profile";
 type MemberTab = "tasks" | "profile";
 
 export function Dashboard({
@@ -78,9 +79,11 @@ export function Dashboard({
   const name = profile.full_name || profile.email;
   const accountLabel =
     profile.role === "leader"
-      ? t("leaderAccount", {
-          title: profile.title ? t(`titles.${profile.title}`) : t("leader"),
-        }) + (scopeName ? ` · ${t("headOf", { committee: scopeName })}` : "")
+      ? profile.title === "co_head" && scopeName
+        ? t("leaderAccount", { title: t("coHeadOf", { committee: scopeName }) })
+        : t("leaderAccount", {
+            title: profile.title ? t(`titles.${profile.title}`) : t("leader"),
+          }) + (scopeName ? ` · ${t("headOf", { committee: scopeName })}` : "")
       : t("memberAccount");
 
   return (
@@ -115,6 +118,7 @@ export function Dashboard({
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
                 { key: "requests", label: t("tabs.requests"), icon: "arrow" },
+                { key: "committees", label: t("tabs.committees"), icon: "spark" },
                 ...(scope
                   ? []
                   : [{ key: "leaders" as const, label: t("tabs.leaders"), icon: "shield" }]),
@@ -136,6 +140,7 @@ export function Dashboard({
                   <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
                 )}
               {leaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
+              {leaderTab === "committees" && <Committees tracks={tracks} scope={scope} />}
               {leaderTab === "leaders" && !scope && (
                 <LeaderAccess selfId={profile.id} tracks={tracks} />
               )}

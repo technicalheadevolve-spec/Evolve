@@ -120,7 +120,9 @@
     "topics": "ما الذي ستعمل عليه",
     "tools": "الأدوات والتقنيات",
     "events": "فعاليات المسار",
-    "join": "انضم لهذه اللجنة"
+    "join": "انضم لهذه اللجنة",
+    "leaders": "من يقود هذه اللجنة",
+    "leadersSoon": "سيُعلن عن رئيس هذه اللجنة قريباً."
   },
   "Events": {
     "title": "الفعاليات",
@@ -156,7 +158,7 @@
       "supervisors": "الإشراف",
       "advisors": "مستشارو المجلس التنفيذي",
       "leadership": "القيادة",
-      "heads": "رؤساء اللجان"
+      "heads": "رؤساء اللجان والرؤساء المشاركون"
     },
     "spotlight": {
       "eyebrow": "تحت الأضواء",
@@ -318,7 +320,8 @@
       "leaders": "القيادة",
       "profile": "ملفي",
       "myTasks": "مهامي",
-      "requests": "الطلبات"
+      "requests": "الطلبات",
+      "committees": "اللجان"
     },
     "workshop": "الورشة",
     "noWorkshops": "لا توجد ورش حتى الآن.",
@@ -388,12 +391,16 @@
       "advisor": "مستشار المجلس التنفيذي",
       "board": "البورد",
       "none": "بدون دور",
-      "head_of_tech": "رئيس التكنولوجيا"
+      "head_of_tech": "رئيس التكنولوجيا",
+      "co_head": "مسؤول مشارك"
     },
     "errors": {
       "link": "اكتب رابط كامل يبدأ بـ https://",
       "title": "اكتب عنوان (3 أحرف على الأقل).",
-      "email": "اكتب إيميل ‎@horus.edu.eg."
+      "email": "اكتب إيميل ‎@horus.edu.eg.",
+      "studentEmail": "اكتب إيميل طالب، زي ⁦8212345@horus.edu.eg⁩.",
+      "leadsAll": "الشخص ده بيقود كل اللجان أصلاً. غيّر صلاحيته من تاب القيادة الأول.",
+      "alreadyLeads": "الشخص ده عنده الدور ده هنا أصلاً."
     },
     "headOf": "مسؤول لجنة {committee}",
     "scopeLabel": "صلاحية اللجان",
@@ -440,6 +447,33 @@
     "leavingNote": "خارج من لجنتك: مسؤول {committee} هو اللي بيقرر.",
     "history": "اتقرر",
     "statusApproved": "اتقبل",
-    "statusRejected": "اترفض"
+    "statusRejected": "اترفض",
+    "head": "مسؤول اللجنة",
+    "coHead": "مسؤول مشارك",
+    "coHeadOf": "مسؤول مشارك للجنة {committee}",
+    "committeesTitle": "مسؤولو اللجان والمسؤولون المشاركون",
+    "committeesText": "المسؤول المشارك يقدر يعمل في لجنته كل اللي المسؤول يقدر يعمله. قيادة كل اللجان بس هي اللي تضيفهم أو تشيلهم.",
+    "committeeTeamText": "مين بيقود لجنتك. لو عايز تغيير، كلّم رئيس التكنولوجيا أو القيادة.",
+    "noCommitteeLeaders": "مفيش مسؤول أو مسؤول مشارك لسه.",
+    "notSignedUp": "لسه مسجّلش",
+    "memberEmail": "إيميل الطالب",
+    "assignFor": "إضافة مسؤول أو مسؤول مشارك للجنة {committee}",
+    "makeHead": "خلّيه المسؤول",
+    "makeCoHead": "خلّيه مشارك",
+    "makeHeadFor": "خلّي {name} مسؤول اللجنة",
+    "makeCoHeadFor": "خلّي {name} مسؤول مشارك",
+    "leaderAssigned": "الدور الجديد لـ ⁦{email}⁩: {role}.",
+    "confirmMoveLeader": "الدور الحالي لـ ⁦{email}⁩: {from}. تغيّره إلى: {to}؟",
+    "confirmRemoveFromCommittee": "إزالة {name} من قيادة لجنة {committee}؟ الحساب هيرجع حساب عضو.",
+    "roleLogTitle": "سجل تغيير الأدوار",
+    "roleLogText": "آخر 20 تغيير في مين بيقود إيه. بيتسجّل تلقائياً.",
+    "roleLogEmpty": "مفيش تغييرات لسه.",
+    "roleLog": {
+      "added": "{name}: {to}",
+      "changed": "{name}: من {from} إلى {to}",
+      "removed": "{name}: اتشال من {from}"
+    },
+    "roleLogBy": "بواسطة {name}",
+    "roleLogAdmin": "مدير قاعدة البيانات"
   }
 }
