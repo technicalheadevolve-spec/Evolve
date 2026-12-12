@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql`, `0006_event_rsvps.sql` and `0007_points.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql` and `0008_private_staff_pages.sql`, run in that order.
 
 ## Who gets which account
 
@@ -101,6 +101,10 @@ workshops and events. It is for signed-in people only and never shows their emai
 tasks. Anyone can hide theirs in **My points → Who sees my page**; then only they, the head of their
 committee and the leaders of all committees can open it.
 
+Pages of supervisors and advisors are always private: only they and the leaders of all committees can
+open them. That covers every staff email and every account with the Supervision or Executive Board
+Advisor role. Don't put `account` on their cards in `content/team.json`; the build refuses it.
+
 To link a card on the public Team page to the person's page, put their account id in
 `content/team.json` as `account`.
 
@@ -110,7 +114,7 @@ To link a card on the public Team page to the person's page, put their account i
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql` and `0007_points.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql` and `0008_private_staff_pages.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -161,5 +165,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0008_leaderboard.sql`, run it the same way, and update the types in
+`supabase/migrations/0009_leaderboard.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.

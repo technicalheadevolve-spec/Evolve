@@ -123,7 +123,8 @@
     "role": {
       "en": "President",
       "ar": "الرئيس"
-    }
+    },
+    "account": "c6fb8de2-7b44-40d1-8b84-ba6018a8801a"
   },
   {
     "group": "leadership",
@@ -141,7 +142,8 @@
     "role": {
       "en": "Vice President",
       "ar": "نائب الرئيس"
-    }
+    },
+    "account": "5bb4923b-e1cf-43a3-af0c-9af54715ce95"
   },
   {
     "group": "leadership",
@@ -162,7 +164,8 @@
     },
     "track": "software",
     "position": "head",
-    "oversees": ["ai-ml", "cybersecurity", "software", "game-dev"]
+    "oversees": ["ai-ml", "cybersecurity", "software", "game-dev"],
+    "account": "e22f025d-ef8e-4bd0-a0bc-ad33248a152e"
   },
   {
     "group": "heads",
@@ -217,7 +220,8 @@
       "ar": "رئيس لجنة الميديا"
     },
     "track": "media",
-    "position": "head"
+    "position": "head",
+    "account": "8046a61c-26d4-433f-b54a-f96d271cc7c9"
   },
   {
     "group": "heads",
@@ -228,7 +232,8 @@
       "ar": "الرئيس المشارك للميديا"
     },
     "track": "media",
-    "position": "co_head"
+    "position": "co_head",
+    "account": "81644b8a-ca42-4eee-bbb3-2c93edabff0e"
   },
   {
     "group": "heads",
