@@ -3,41 +3,30 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MotionConfig, motion } from "motion/react";
-import { accountsEnabled, getSupabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import type { Board, BoardPeriod } from "@/lib/points";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/components/account/AuthProvider";
 import { Field, Notice, inputClass } from "@/components/account/Field";
-import { Tabs } from "@/components/dashboard/Tabs";
-import { Avatar, Empty, type TrackOption } from "@/components/dashboard/shared";
-import { Button } from "@/components/ui/Button";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { Avatar, Empty, PanelHeading, type TrackOption } from "@/components/dashboard/shared";
 import { PersonName } from "./PersonName";
 import { Podium } from "./Podium";
 
-const periods: { key: BoardPeriod; icon: string }[] = [
-  { key: "all", icon: "star" },
-  { key: "month", icon: "calendar" },
-  { key: "last_month", icon: "clock" },
-];
+const periods: BoardPeriod[] = ["all", "month", "last_month"];
 
 /**
- * Students ranked by points, for signed-in people. The database decides who is on it: never
+ * The dashboard's first tab, for everyone: students ranked by points. The database decides who is on it: never
  * staff, and never someone who took their name off.
  */
-export function Leaderboard({ tracks }: { tracks: TrackOption[] }) {
+export function Leaderboard({ tracks, selfId }: { tracks: TrackOption[]; selfId: string }) {
   const t = useTranslations("Leaderboard");
   const ta = useTranslations("Account");
-  const { ready, session } = useAuth();
   const [period, setPeriod] = useState<BoardPeriod>("all");
   const [track, setTrack] = useState("");
   // the last board stays on screen while the next one loads, so rows can move to their new place
   const [loaded, setLoaded] = useState<{ key: string; board: Board | null } | null>(null);
   const key = `${period}/${track}`;
-  const userId = session?.user.id;
 
   useEffect(() => {
-    if (!userId) return;
     let active = true;
     (async () => {
       const { data, error } = await getSupabase()!.rpc("leaderboard", {
@@ -50,96 +39,85 @@ export function Leaderboard({ tracks }: { tracks: TrackOption[] }) {
     return () => {
       active = false;
     };
-  }, [userId, period, track]);
-
-  let body: React.ReactNode;
-  if (!accountsEnabled) body = <Notice tone="info">{ta("notConfigured")}</Notice>;
-  else if (!ready) body = <p role="status">{ta("loading")}</p>;
-  else if (!userId)
-    body = (
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-surface p-6">
-        <p className="font-medium">{t("signIn")}</p>
-        <Button href="/account/signin?next=%2Fleaderboard">{ta("signInLink")}</Button>
-      </div>
-    );
-
-  if (body) {
-    return (
-      <>
-        <PageHeader title={t("title")} subtitle={t("subtitle")} />
-        <section className="py-12">
-          <div className="container-page">{body}</div>
-        </section>
-      </>
-    );
-  }
+  }, [period, track]);
 
   const board = loaded?.board;
   const stale = loaded?.key !== key;
 
   return (
-    <>
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <section className="pb-16">
-        <div className="container-page">
-          <Tabs
-            label={t("periods")}
-            selected={period}
-            onSelect={setPeriod}
-            tabs={periods.map((p) => ({ ...p, label: t(`period.${p.key}`) }))}
-          >
-            <Field label={t("committee")} className="mb-8 max-w-sm">
-              {({ id }) => (
-                <select
-                  id={id}
-                  value={track}
-                  onChange={(e) => setTrack(e.target.value)}
-                  className={inputClass}
-                >
-                  <option value="">{t("everyone")}</option>
-                  {tracks.map((tr) => (
-                    <option key={tr.slug} value={tr.slug}>
-                      {tr.name}
-                    </option>
-                  ))}
-                </select>
+    <section aria-labelledby="leaderboard-title">
+      <PanelHeading id="leaderboard-title" title={t("title")} subtitle={t("subtitle")} />
+      <div className="mb-8 flex flex-wrap items-end gap-x-6 gap-y-5">
+        <div
+          role="group"
+          aria-label={t("periods")}
+          className="inline-flex max-w-full flex-wrap gap-1 rounded-3xl border border-ink/15 p-1"
+        >
+          {periods.map((p) => (
+            <button
+              key={p}
+              type="button"
+              aria-pressed={p === period}
+              onClick={() => setPeriod(p)}
+              className={cn(
+                "rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
+                p === period ? "bg-ink text-canvas" : "text-ink/70 hover:bg-ink/5 hover:text-ink",
               )}
-            </Field>
-            {!loaded ? (
-              <p role="status">{ta("loading")}</p>
-            ) : !board ? (
-              <Notice tone="error">{t("failed")}</Notice>
-            ) : (
-              <MotionConfig reducedMotion="user">
-                <div
-                  aria-busy={stale}
-                  className={cn("space-y-8 transition-opacity", stale && "opacity-60")}
-                >
-                  {board.me && <MyPlace me={board.me} />}
-                  {board.people.length === 0 ? (
-                    <Empty icon="star">{t(`empty.${period === "all" ? "all" : "month"}`)}</Empty>
-                  ) : (
-                    <>
-                      {/* a new board is a new ceremony */}
-                      <Podium
-                        key={loaded.key}
-                        people={board.people.slice(0, 3)}
-                        tracks={tracks}
-                        selfId={userId!}
-                      />
-                      <Rest people={board.people.slice(3)} tracks={tracks} selfId={userId!} />
-                      <p role="status" className="text-sm text-ink/70">
-                        {t("count", { shown: board.people.length, total: board.total })}
-                      </p>
-                    </>
-                  )}
-                </div>
-              </MotionConfig>
-            )}
-          </Tabs>
+            >
+              {t(`period.${p}`)}
+            </button>
+          ))}
         </div>
-      </section>
-    </>
+        <Field label={t("committee")} className="w-full sm:w-72">
+          {({ id }) => (
+            <select
+              id={id}
+              value={track}
+              onChange={(e) => setTrack(e.target.value)}
+              className={inputClass}
+            >
+              <option value="">{t("everyone")}</option>
+              {tracks.map((tr) => (
+                <option key={tr.slug} value={tr.slug}>
+                  {tr.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
+      </div>
+      {!loaded ? (
+        <p role="status">{ta("loading")}</p>
+      ) : !board ? (
+        <Notice tone="error">{t("failed")}</Notice>
+      ) : (
+        <MotionConfig reducedMotion="user">
+          <div
+            aria-busy={stale}
+            className={cn("space-y-8 transition-opacity", stale && "opacity-60")}
+          >
+            {board.me && <MyPlace me={board.me} />}
+            {board.people.length === 0 ? (
+              <Empty icon="trophy">{t(`empty.${period === "all" ? "all" : "month"}`)}</Empty>
+            ) : (
+              <>
+                {/* a new board is a new ceremony */}
+                <Podium
+                  key={loaded.key}
+                  people={board.people.slice(0, 3)}
+                  tracks={tracks}
+                  selfId={selfId}
+                />
+                <Rest people={board.people.slice(3)} tracks={tracks} selfId={selfId} />
+                <p role="status" className="text-sm text-ink/70">
+                  {t("count", { shown: board.people.length, total: board.total })}
+                </p>
+              </>
+            )}
+          </div>
+        </MotionConfig>
+      )}
+    </section>
   );
 }
 
@@ -162,9 +140,6 @@ function MyPlace({ me }: { me: NonNullable<Board["me"]> }) {
               : t("me.top")}
         </p>
       </div>
-      <Button href="/dashboard?tab=points" variant="outline" className="py-2">
-        {t("me.open")}
-      </Button>
     </div>
   );
 }

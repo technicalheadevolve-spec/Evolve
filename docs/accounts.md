@@ -110,9 +110,8 @@ To link a card on the public Team page to the person's page, put their account i
 
 ## Leaderboard
 
-`/leaderboard` ranks students by points: all time, this month or last month, for everyone or one
-committee. It is for signed-in people only and is opened from the dashboard's banner. People with
-the same points share a place. A month counts the awards given in it (Egypt time), and an award that
+The dashboard opens on the leaderboard for everyone. It ranks students by points: all time, this
+month or last month, for everyone or one committee. People with the same points share a place. A month counts the awards given in it (Egypt time), and an award that
 was cancelled later counts nowhere.
 
 Supervisors and advisors never appear. Anyone can take their name off in **My points → Privacy**:

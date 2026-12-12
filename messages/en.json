@@ -338,8 +338,7 @@
       "resent": "A new code is on its way.",
       "badFormat": "Enter the numbers from the email."
     },
-    "memberTitle": "Member page",
-    "leaderboardTitle": "Leaderboard"
+    "memberTitle": "Member page"
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -361,7 +360,8 @@
       "committees": "Committees",
       "attendance": "Attendance",
       "points": "Points",
-      "myPoints": "My points"
+      "myPoints": "My points",
+      "leaderboard": "Leaderboard"
     },
     "workshop": "Workshop",
     "noWorkshops": "There are no workshops yet.",
@@ -518,8 +518,7 @@
     "attendanceEvent": "Event",
     "attendanceEmpty": "Nobody has said they're going to this event yet.",
     "attendanceNoEvents": "There are no events on the site yet.",
-    "roleMember": "Member",
-    "leaderboard": "Leaderboard"
+    "roleMember": "Member"
   },
   "Points": {
     "total": "Points",
@@ -639,7 +638,6 @@
     },
     "committee": "Committee",
     "everyone": "All committees",
-    "signIn": "The leaderboard is for EVOLVE members. Sign in to see it.",
     "failed": "Could not load the leaderboard. Check your connection and try again.",
     "podium": "First three",
     "rest": "Everyone else",
@@ -654,8 +652,7 @@
       "points": "You have {points, plural, one {# point} other {# points}}",
       "behind": "{points, plural, one {# point} other {# points}} behind the next place up.",
       "top": "You're in first place.",
-      "hidden": "Your name is off the leaderboard. Only you can see this.",
-      "open": "My points"
+      "hidden": "Your name is off the leaderboard. Only you can see this."
     },
     "empty": {
       "all": "Nobody has points here yet. Come to the next event and be the first.",

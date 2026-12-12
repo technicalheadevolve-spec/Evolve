@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { accountsEnabled, getSupabase } from "@/lib/supabase";
@@ -11,7 +10,6 @@ import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
 import { Avatar, Empty, WorkshopPicker, type TrackOption } from "./shared";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ProfileForm } from "./ProfileForm";
 import { MemberTasks } from "./MemberTasks";
@@ -23,8 +21,10 @@ import { Committees } from "./Committees";
 import { Attendance } from "./Attendance";
 import { LeaderPoints } from "./LeaderPoints";
 import { MyPoints } from "./MyPoints";
+import { Leaderboard } from "@/components/leaderboard/Leaderboard";
 
 type LeaderTab =
+  | "leaderboard"
   | "members"
   | "tasks"
   | "attendance"
@@ -34,7 +34,7 @@ type LeaderTab =
   | "leaders"
   | "myPoints"
   | "profile";
-type MemberTab = "tasks" | "points" | "profile";
+type MemberTab = "leaderboard" | "tasks" | "points" | "profile";
 
 export function Dashboard({
   workshops,
@@ -50,10 +50,9 @@ export function Dashboard({
   const router = useRouter();
   const { ready, session, profile, reloadProfile } = useAuth();
   const [workshop, setWorkshop] = useState(workshops[0]?.slug ?? "");
-  // the leaderboard links here with ?tab=points
-  const toPoints = useSearchParams().get("tab") === "points";
-  const [leaderTab, setLeaderTab] = useState<LeaderTab>(toPoints ? "myPoints" : "members");
-  const [memberTab, setMemberTab] = useState<MemberTab>(toPoints ? "points" : "tasks");
+  // everyone lands on the leaderboard
+  const [leaderTab, setLeaderTab] = useState<LeaderTab>("leaderboard");
+  const [memberTab, setMemberTab] = useState<MemberTab>("leaderboard");
 
   useEffect(() => {
     if (accountsEnabled && ready && !session) router.replace("/account/signin");
@@ -91,8 +90,7 @@ export function Dashboard({
     workshop ? node : <Empty icon="calendar">{t("noWorkshops")}</Empty>;
   const profileForm = <ProfileForm profile={profile} tracks={tracks} onSaved={reloadProfile} />;
   const myPoints = <MyPoints profile={profile} events={events} onSaved={reloadProfile} />;
-  // staff have no points of their own, so ?tab=points opens their first tab instead
-  const openLeaderTab = leaderTab === "myPoints" && !profile.student_id ? "members" : leaderTab;
+  const leaderboard = <Leaderboard tracks={tracks} selfId={profile.id} />;
   // A committee head leads one committee; everyone else with a leader account leads them all.
   const scope = profile.committee_scope;
   const scopeName = scope ? (tracks.find((x) => x.slug === scope)?.name ?? scope) : null;
@@ -115,12 +113,8 @@ export function Dashboard({
         // the email is wrapped in a left-to-right isolate so Arabic pages keep it readable
         subtitle={[`\u2066${profile.email}\u2069`, trackName].filter(Boolean).join(" · ")}
       >
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex items-center gap-4">
           <Avatar name={name} className="size-14 text-lg ring-4 ring-white/10" />
-          <Button href="/leaderboard" className="py-2.5">
-            <Icon name="star" className="size-4" />
-            {t("leaderboard")}
-          </Button>
           <button
             type="button"
             onClick={signOut}
@@ -137,9 +131,10 @@ export function Dashboard({
           {profile.role === "leader" ? (
             <Tabs
               label={t("sections")}
-              selected={openLeaderTab}
+              selected={leaderTab}
               onSelect={setLeaderTab}
               tabs={[
+                { key: "leaderboard", label: t("tabs.leaderboard"), icon: "trophy" },
                 { key: "members", label: t("tabs.members"), icon: "users" },
                 { key: "tasks", label: t("tabs.tasks"), icon: "form" },
                 { key: "attendance", label: t("tabs.attendance"), icon: "calendar" },
@@ -156,8 +151,9 @@ export function Dashboard({
                 { key: "profile", label: t("tabs.profile"), icon: "user" },
               ]}
             >
-              {(openLeaderTab === "members" || openLeaderTab === "tasks") && picker}
-              {openLeaderTab === "members" &&
+              {leaderTab === "leaderboard" && leaderboard}
+              {(leaderTab === "members" || leaderTab === "tasks") && picker}
+              {leaderTab === "members" &&
                 needsWorkshop(
                   <LeaderMembers
                     key={workshop}
@@ -166,23 +162,23 @@ export function Dashboard({
                     scope={scope}
                   />,
                 )}
-              {openLeaderTab === "tasks" &&
+              {leaderTab === "tasks" &&
                 needsWorkshop(
                   <LeaderTasks key={workshop} workshop={workshop} tracks={tracks} scope={scope} />,
                 )}
-              {openLeaderTab === "attendance" && (
+              {leaderTab === "attendance" && (
                 <Attendance events={events} tracks={tracks} scope={scope} selfId={profile.id} />
               )}
-              {openLeaderTab === "points" && (
+              {leaderTab === "points" && (
                 <LeaderPoints events={events} tracks={tracks} scope={scope} selfId={profile.id} />
               )}
-              {openLeaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
-              {openLeaderTab === "committees" && <Committees tracks={tracks} scope={scope} />}
-              {openLeaderTab === "leaders" && !scope && (
+              {leaderTab === "requests" && <LeaderRequests tracks={tracks} scope={scope} />}
+              {leaderTab === "committees" && <Committees tracks={tracks} scope={scope} />}
+              {leaderTab === "leaders" && !scope && (
                 <LeaderAccess selfId={profile.id} tracks={tracks} />
               )}
-              {openLeaderTab === "myPoints" && myPoints}
-              {openLeaderTab === "profile" && profileForm}
+              {leaderTab === "myPoints" && myPoints}
+              {leaderTab === "profile" && profileForm}
             </Tabs>
           ) : (
             <Tabs
@@ -190,11 +186,13 @@ export function Dashboard({
               selected={memberTab}
               onSelect={setMemberTab}
               tabs={[
+                { key: "leaderboard", label: t("tabs.leaderboard"), icon: "trophy" },
                 { key: "tasks", label: t("tabs.myTasks"), icon: "form" },
                 { key: "points", label: t("tabs.myPoints"), icon: "star" },
                 { key: "profile", label: t("tabs.profile"), icon: "user" },
               ]}
             >
+              {memberTab === "leaderboard" && leaderboard}
               {memberTab === "tasks" && (
                 <>
                   {picker}
