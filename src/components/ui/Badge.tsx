@@ -11,7 +11,7 @@ export function Badge({
 }) {
   const tones = {
     gold: "bg-secondary/15 text-gold-ink",
-    red: "bg-accent/10 text-accent",
+    red: "bg-accent/10 text-red-ink",
     navy: "bg-ink text-canvas",
     muted: "bg-ink/5 text-ink/70",
   };

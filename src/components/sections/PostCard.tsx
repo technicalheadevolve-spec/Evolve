@@ -10,8 +10,11 @@ export async function PostCard({
   href,
   meta,
   tags,
+  first,
 }: {
   href: string;
+  /** one of the cards in view at once: its picture loads straight away */
+  first?: boolean;
   meta: BlogMeta | ProjectMeta;
   tags: string[];
 }) {
@@ -30,15 +33,18 @@ export async function PostCard({
             alt=""
             fill
             sizes="(min-width: 1024px) 24rem, 90vw"
+            loading={first ? "eager" : undefined}
+            fetchPriority={first ? "high" : undefined}
             className="object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-105"
           />
         </div>
       )}
-      <p className="text-xs text-ink/50">
+      <p className="text-xs text-ink/60">
         {formatDate(meta.date, locale)}
         {"author" in meta && ` · ${t("by")} ${meta.author}`}
       </p>
-      <h3 className="mt-2 text-xl font-bold group-hover:text-gold-ink">{meta.title}</h3>
+      {/* the page has no other headings between its title and the cards */}
+      <h2 className="mt-2 text-xl font-bold group-hover:text-gold-ink">{meta.title}</h2>
       <p className="mt-2 flex-1 text-ink/70">{meta.summary}</p>
       {tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
