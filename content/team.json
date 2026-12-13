@@ -167,7 +167,8 @@
       "ar": "رئيس لجنة الأمن السيبراني"
     },
     "track": "cybersecurity",
-    "position": "head"
+    "position": "head",
+    "account": "758dbbb4-567f-4e30-9e41-1979df99978b"
   },
   {
     "group": "heads",
@@ -178,7 +179,8 @@
       "ar": "رئيس لجنة الموارد البشرية"
     },
     "track": "hr",
-    "position": "head"
+    "position": "head",
+    "account": "e278ae32-ce83-43ed-8b58-a4f8b548ef5f"
   },
   {
     "group": "heads",
