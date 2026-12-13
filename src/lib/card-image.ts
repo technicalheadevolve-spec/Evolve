@@ -125,9 +125,11 @@ export async function drawCard(facts: CardFacts): Promise<Blob> {
   const [logo, photo] = await Promise.all([
     loadImage(`${site.basePath}/brand/logo-icon-on-dark.svg`),
     facts.photo ? loadImage(facts.photo) : null,
-    // the page may not have used these weights yet, and a canvas doesn't wait for fonts
+    // The page may not have used these weights yet, and a canvas doesn't wait for fonts. A font
+    // that can't load must not stop the card: the fallback faces stand on Arial, which phones and
+    // Linux don't have, and then the text is drawn in the next font that is there.
     ...[facts.name, facts.line, "EVOLVE 0123", ...facts.stats.map((s) => s.label)].flatMap((text) =>
-      [600, 800].map((weight) => document.fonts.load(font(text, weight, 40), text)),
+      [600, 800].map((weight) => document.fonts.load(font(text, weight, 40), text).catch(() => [])),
     ),
   ]);
 
