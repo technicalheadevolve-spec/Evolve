@@ -64,15 +64,3 @@ export function AccountButton({
     </Button>
   );
 }
-
-/** A plain "Sign in" link for visitors who already have an account; nothing once signed in. */
-export function SignInLink({ className, onClick }: { className?: string; onClick?: () => void }) {
-  const t = useTranslations("Account");
-  const signedIn = useSignedIn();
-  if (!accountsEnabled || signedIn) return null;
-  return (
-    <Button href="/account/signin" variant="outline" className={className} onClick={onClick}>
-      {t("signInLink")}
-    </Button>
-  );
-}

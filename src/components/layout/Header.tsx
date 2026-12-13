@@ -9,7 +9,7 @@ import { LogoIcon } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
-import { AccountButton, SignInLink } from "@/components/account/AccountButton";
+import { AccountButton } from "@/components/account/AccountButton";
 
 export function Header() {
   const t = useTranslations("Nav");
@@ -116,7 +116,6 @@ export function Header() {
                 <LocaleSwitcher />
                 <ThemeToggle className="sm:hidden" />
               </span>
-              <SignInLink className="px-5 py-2" onClick={() => setOpen(false)} />
               <AccountButton only="member" className="px-5 py-2" onClick={() => setOpen(false)} />
             </li>
           </ul>
