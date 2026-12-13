@@ -22,11 +22,14 @@ export function AccountButton({
   onClick,
   arrow = false,
   compact = false,
+  label,
 }: {
   className?: string;
   onClick?: () => void;
   arrow?: boolean;
   compact?: boolean;
+  /** Text for visitors in place of "Create account", e.g. "Join EVOLVE" on the home page. */
+  label?: string;
 }) {
   const t = useTranslations("Account");
   const tNav = useTranslations("Nav");
@@ -52,7 +55,7 @@ export function AccountButton({
           className={compact ? "size-4 max-sm:hidden" : "size-4"}
         />
       )}
-      {signedIn ? t("dashboardLink") : t("signUpLink")}
+      {signedIn ? t("dashboardLink") : (label ?? t("signUpLink"))}
       {arrow && <Icon name="arrow" aria-hidden="true" className="size-4 nudge rtl:rotate-180" />}
     </Button>
   );

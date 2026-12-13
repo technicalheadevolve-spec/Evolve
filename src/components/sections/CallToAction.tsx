@@ -22,7 +22,7 @@ export async function CallToAction() {
           <h2 className="relative text-3xl font-extrabold sm:text-4xl">{t("ctaTitle")}</h2>
           <p className="relative mx-auto mt-4 max-w-xl text-white/75">{t("ctaText")}</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <AccountButton arrow />
+            <AccountButton arrow label={t("ctaJoin")} />
             <Button href={site.links.whatsapp} variant="ghost-light">
               <Icon name="chat" className="size-4" />
               {join("whatsapp")}

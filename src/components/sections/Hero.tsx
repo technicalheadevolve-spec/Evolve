@@ -34,7 +34,7 @@ export async function Hero() {
           <span className="mt-6 block h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
           <p className="mt-6 max-w-xl text-lg text-ink/70">{t("subtitle")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <AccountButton arrow />
+            <AccountButton arrow label={t("ctaJoin")} />
             <Button href={site.links.github} variant="outline">
               <Icon name="github" className="size-4" />
               {t("ctaGithub")}
