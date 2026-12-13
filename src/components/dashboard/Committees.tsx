@@ -11,6 +11,7 @@ import {
   type LeaderTitle,
   type Profile,
   type RoleChange,
+  completeUniversityEmail,
 } from "@/lib/accounts";
 import type { LeaderPhoto } from "@/lib/content";
 import { Field, Notice, inputClass } from "@/components/account/Field";
@@ -337,6 +338,7 @@ function CommitteeCard({
                   id={id}
                   name="email"
                   type="email"
+                  onInput={completeUniversityEmail}
                   dir="ltr"
                   list={`${uid}-members`}
                   autoComplete="off"

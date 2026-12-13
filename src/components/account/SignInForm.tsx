@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
-import { normalizeEmail } from "@/lib/accounts";
+import { normalizeEmail, completeUniversityEmail } from "@/lib/accounts";
 import { useAuth } from "./AuthProvider";
 import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
@@ -75,6 +75,7 @@ export function SignInForm() {
             id={id}
             name="email"
             type="email"
+            onInput={completeUniversityEmail}
             inputMode="email"
             autoComplete="username"
             dir="ltr"

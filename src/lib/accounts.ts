@@ -133,3 +133,17 @@ export type EventOption = Pick<SiteEvent, "slug" | "href" | "title" | "date" | "
 
 /** A workshop that tasks can belong to: events of type "workshop". */
 export type WorkshopOption = EventOption;
+
+/**
+ * For an email field's onInput: typing "@" fills in the university domain, so "8212345@"
+ * becomes "8212345@horus.edu.eg". Only when the "@" was just typed at the end and is the
+ * only one, so deleting, pasting or fixing an address later is left alone.
+ */
+export function completeUniversityEmail(e: React.FormEvent<HTMLInputElement>) {
+  const input = e.currentTarget;
+  const { inputType } = e.nativeEvent as InputEvent;
+  if (!inputType?.startsWith("insert") || inputType === "insertFromPaste") return;
+  const value = input.value;
+  if (value.indexOf("@") !== value.length - 1 || value.length < 2) return;
+  input.value = value + UNIVERSITY_DOMAIN;
+}
