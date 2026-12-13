@@ -7,6 +7,7 @@ import type { Profile, TrackRequest } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Icon } from "@/components/ui/Icon";
 import type { TrackOption } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 /**
  * A member's committee is chosen once; to move they send a request here, which the head of the
@@ -102,7 +103,7 @@ export function CommitteeRequest({
         )}
 
         {latest === undefined ? (
-          <p role="status">{t("loading")}</p>
+          <Loading label={t("loading")} />
         ) : pending ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-secondary/10 p-4">
             <p className="font-medium">

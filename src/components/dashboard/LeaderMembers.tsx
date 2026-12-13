@@ -19,6 +19,7 @@ import {
   formatDay,
   type TrackOption,
 } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 type Row = {
   profile: Profile;
@@ -143,7 +144,7 @@ export function LeaderMembers({
   }, [data, query, track]);
 
   if (error) return <Notice tone="error">{t("loadFailed")}</Notice>;
-  if (!data) return <p role="status">{t("loading")}</p>;
+  if (!data) return <Loading label={t("loading")} />;
 
   const trackName = (slug: string | null) => tracks.find((x) => x.slug === slug)?.name ?? "—";
   const withTasks = rows.filter((r) => r.tasks.length > 0);

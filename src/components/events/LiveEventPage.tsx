@@ -11,6 +11,7 @@ import type { TrackOption } from "@/components/dashboard/shared";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EventAside } from "./EventAside";
+import { Loading } from "@/components/brand/Loading";
 
 /** As wide as the column allows, but never blurry and at most 700 px tall. */
 const posterWidth = ({ width = 1, height = 1 }) => Math.min(width, (700 * width) / height);
@@ -38,7 +39,7 @@ export function LiveEventPage({ tracks }: { tracks: TrackOption[] }) {
         <section className="py-16">
           <div className="container-page space-y-6">
             {status === "loading" ? (
-              <p role="status">{t("Dashboard.loading")}</p>
+              <Loading label={t("Dashboard.loading")} />
             ) : (
               <>
                 <Notice tone={status === "failed" ? "error" : "info"}>

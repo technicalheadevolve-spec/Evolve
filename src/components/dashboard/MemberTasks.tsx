@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 import { Empty, PanelHeading, ProgressBar, StatTiles, formatDay, statusEdge } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 /** A member's own tasks for one workshop, with status, link and note per task. */
 export function MemberTasks({ workshop, userId }: { workshop: string; userId: string }) {
@@ -59,7 +60,7 @@ export function MemberTasks({ workshop, userId }: { workshop: string; userId: st
   }, [load]);
 
   if (error) return <Notice tone="error">{t("loadFailed")}</Notice>;
-  if (!tasks) return <p role="status">{t("loading")}</p>;
+  if (!tasks) return <Loading label={t("loading")} />;
   if (tasks.length === 0) return <Empty icon="form">{t("noTasksMember")}</Empty>;
 
   const count = (s: TaskStatus) =>

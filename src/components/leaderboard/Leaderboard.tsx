@@ -11,6 +11,7 @@ import { Avatar, Empty, PanelHeading, type TrackOption } from "@/components/dash
 import { Segmented } from "@/components/ui/Segmented";
 import { PersonName } from "./PersonName";
 import { Podium } from "./Podium";
+import { Loading } from "@/components/brand/Loading";
 
 const periods: BoardPeriod[] = ["all", "month", "last_month"];
 
@@ -74,7 +75,7 @@ export function Leaderboard({ tracks, selfId }: { tracks: TrackOption[]; selfId:
         </Field>
       </div>
       {!loaded ? (
-        <p role="status">{ta("loading")}</p>
+        <Loading label={ta("loading")} />
       ) : !board ? (
         <Notice tone="error">{t("failed")}</Notice>
       ) : (

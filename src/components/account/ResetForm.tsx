@@ -8,6 +8,7 @@ import { MIN_PASSWORD } from "@/lib/accounts";
 import { useAuth } from "./AuthProvider";
 import { Field, Notice, SubmitButton, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
+import { Loading } from "@/components/brand/Loading";
 
 type Errors = { password?: string; confirm?: string };
 
@@ -31,7 +32,7 @@ export function ResetForm() {
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  if (!ready) return <p role="status">{t("loading")}</p>;
+  if (!ready) return <Loading label={t("loading")} />;
   if (done) {
     return (
       <Notice tone="success">

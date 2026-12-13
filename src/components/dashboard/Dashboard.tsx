@@ -8,7 +8,6 @@ import type { EventOption } from "@/lib/accounts";
 import type { LeaderPhoto } from "@/lib/content";
 import { useLiveEvents } from "@/lib/live-events";
 import { useAuth } from "@/components/account/AuthProvider";
-import { LogoIcon } from "@/components/brand/Logo";
 import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
 import { Avatar, Empty, WorkshopPicker, type TrackOption } from "./shared";
@@ -25,6 +24,7 @@ import { LeaderEvents } from "./LeaderEvents";
 import { LeaderPoints } from "./LeaderPoints";
 import { MyPoints } from "./MyPoints";
 import { Leaderboard } from "@/components/leaderboard/Leaderboard";
+import { Loading } from "@/components/brand/Loading";
 
 type LeaderTab =
   | "leaderboard"
@@ -75,13 +75,7 @@ export function Dashboard({
   // Before the profile is known, show the plain banner and a message under it.
   let notice: React.ReactNode = null;
   if (!accountsEnabled) notice = <Notice tone="info">{ta("notConfigured")}</Notice>;
-  else if (!ready || !session)
-    notice = (
-      <p role="status" className="flex flex-col items-center gap-4 py-10 text-ink/70">
-        <LogoIcon motion="loop" className="h-20 w-auto" />
-        {ta("loading")}
-      </p>
-    );
+  else if (!ready || !session) notice = <Loading label={ta("loading")} />;
   else if (!profile) notice = <Notice tone="error">{t("noProfile")}</Notice>;
 
   if (notice || !profile) {

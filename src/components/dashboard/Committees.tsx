@@ -16,6 +16,7 @@ import type { LeaderPhoto } from "@/lib/content";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
 import { MemberLink, Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 type Candidate = Pick<Profile, "email" | "full_name" | "track">;
 type Message = { tone: "success" | "error"; text: string };
@@ -176,7 +177,7 @@ export function Committees({
     return message ? (
       <Notice tone={message.tone}>{message.text}</Notice>
     ) : (
-      <p role="status">{t("loading")}</p>
+      <Loading label={t("loading")} />
     );
   }
   const shown = scope ? tracks.filter((x) => x.slug === scope) : tracks;

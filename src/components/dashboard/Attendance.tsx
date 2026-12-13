@@ -18,6 +18,7 @@ import {
   type Message,
   type TrackOption,
 } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 /**
  * Who said "I'm going" to an event and who really came. Confirming someone gives them points.
@@ -165,7 +166,7 @@ export function Attendance({
           )}
           {message && <Notice tone={message.tone}>{message.text}</Notice>}
           {!ready ? (
-            <p role="status">{t("loading")}</p>
+            <Loading label={t("loading")} />
           ) : !people ? (
             <Notice tone="error">{t("loadFailed")}</Notice>
           ) : people.length === 0 ? (

@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { Field, Notice, SubmitButton, inputClass } from "@/components/account/Field";
 import { Empty, PanelHeading, type Message, type TrackOption } from "./shared";
 import { PointsHistory } from "./PointsHistory";
+import { Loading } from "@/components/brand/Loading";
 
 type Person = Pick<Profile, "id" | "full_name" | "student_id">;
 
@@ -89,7 +90,7 @@ export function LeaderPoints({
   }
 
   if (failed) return <Notice tone="error">{td("loadFailed")}</Notice>;
-  if (!data) return <p role="status">{td("loading")}</p>;
+  if (!data) return <Loading label={td("loading")} />;
 
   return (
     <div className="space-y-12">

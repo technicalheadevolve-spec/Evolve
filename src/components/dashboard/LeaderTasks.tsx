@@ -8,6 +8,7 @@ import { Field, Notice, inputClass } from "@/components/account/Field";
 import { Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
+import { Loading } from "@/components/brand/Loading";
 
 /**
  * Leaders create, edit and delete the tasks of a workshop. A committee head sees the tasks for
@@ -67,7 +68,7 @@ export function LeaderTasks({
           </div>
         )}
         {!tasks ? (
-          <p role="status">{t("loading")}</p>
+          <Loading label={t("loading")} />
         ) : tasks.length === 0 ? (
           <Empty icon="form">{t("noTasksLeader")}</Empty>
         ) : (
