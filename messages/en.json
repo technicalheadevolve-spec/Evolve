@@ -35,7 +35,6 @@
     "badge": "{members} members · System status: active",
     "title": "Evolve to create impact",
     "subtitle": "An open-source student community at Horus University. We learn, build and share across technology and creativity, shaping Egypt's next generation of innovators.",
-    "ctaJoin": "Apply for membership",
     "ctaGithub": "View our GitHub",
     "stats": {
       "members": "Members",
@@ -278,6 +277,7 @@
     "goToDashboard": "Go to your dashboard",
     "dashboardTitle": "Dashboard",
     "signInLink": "Sign in",
+    "signUpLink": "Create account",
     "dashboardLink": "Dashboard",
     "fields": {
       "fullName": "Full name",

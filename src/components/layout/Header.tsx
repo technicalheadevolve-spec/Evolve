@@ -9,7 +9,7 @@ import { LogoIcon } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
-import { AccountButton } from "@/components/account/AccountButton";
+import { AccountButton, SignInLink } from "@/components/account/AccountButton";
 
 export function Header() {
   const t = useTranslations("Nav");
@@ -25,7 +25,7 @@ export function Header() {
       >
         {t("skip")}
       </a>
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
           className="group/logo flex shrink-0 items-center gap-2"
@@ -62,8 +62,13 @@ export function Header() {
           <AccountButton className="px-5 py-2 whitespace-nowrap" />
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
-          <ThemeToggle />
+        <div className="flex items-center sm:gap-1 lg:hidden">
+          <AccountButton
+            compact
+            className="px-3 py-2 text-xs whitespace-nowrap sm:px-4 sm:text-sm"
+          />
+          {/* on small phones the theme switch moves into the menu, to leave room for the button */}
+          <ThemeToggle className="max-sm:hidden" />
 
           <button
             type="button"
@@ -105,8 +110,11 @@ export function Header() {
               </li>
             ))}
             <li className="mt-2 flex items-center justify-between gap-2 border-t border-ink/10 pt-4">
-              <LocaleSwitcher />
-              <AccountButton className="px-5 py-2" onClick={() => setOpen(false)} />
+              <span className="flex items-center gap-1">
+                <LocaleSwitcher />
+                <ThemeToggle className="sm:hidden" />
+              </span>
+              <SignInLink className="px-5 py-2" onClick={() => setOpen(false)} />
             </li>
           </ul>
         </nav>
