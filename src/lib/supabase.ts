@@ -2,10 +2,9 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// Public values: the anon key only allows what the Row Level Security policies allow.
-// Set them in .env.local and as repository Variables (see docs/accounts.md).
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+import { supabaseAnonKey as anonKey, supabaseUrl as url } from "./supabase-config";
+
+export { accountsEnabled } from "./supabase-config";
 
 let client: SupabaseClient | null = null;
 
@@ -17,5 +16,3 @@ export function getSupabase(): SupabaseClient | null {
   });
   return client;
 }
-
-export const accountsEnabled = Boolean(url && anonKey);

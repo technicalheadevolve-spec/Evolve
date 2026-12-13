@@ -43,6 +43,9 @@ and list them in the front matter. Every photo needs a short description (`alt`)
 write it in Arabic in the `.ar.mdx` file. The first photo is shown large. `cover` is the image used
 when the event link is shared.
 
+The build makes smaller copies of every picture in `public/images` (`scripts/images.mjs`), so phones
+download the size they show. Nothing to do: add the full picture, never the copies.
+
 ```yaml
 cover: "/images/events/2026-11-alexandria-trip/3-boat-group.webp"
 gallery:
