@@ -14,6 +14,7 @@ import {
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { MemberLink, Avatar, Empty, PanelHeading, type TrackOption } from "./shared";
 import { Badge } from "@/components/ui/Badge";
+import { Loading } from "@/components/brand/Loading";
 
 /**
  * Who has a leader account. Staff emails are leaders automatically; Board members (student
@@ -181,7 +182,7 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
           </button>
         </form>
         {!list ? (
-          <p role="status">{t("loading")}</p>
+          <Loading label={t("loading")} />
         ) : list.length === 0 ? (
           <Empty icon="shield">{t("boardListEmpty")}</Empty>
         ) : (

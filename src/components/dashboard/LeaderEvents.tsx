@@ -16,6 +16,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Attendance } from "./Attendance";
 import { PosterPicker } from "./PosterPicker";
 import { Empty, PanelHeading, formatDay, type Message, type TrackOption } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 type View = "manage" | "attendance";
 
@@ -169,7 +170,7 @@ function ManageEvents({
           </div>
         )}
         {status === "loading" ? (
-          <p role="status">{td("loading")}</p>
+          <Loading label={td("loading")} />
         ) : items.length === 0 ? (
           <Empty icon="calendar">{t("empty")}</Empty>
         ) : (

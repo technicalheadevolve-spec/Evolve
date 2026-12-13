@@ -9,6 +9,7 @@ import { Notice } from "@/components/account/Field";
 import { Empty, PanelHeading, StatTiles, type TrackOption } from "./shared";
 import { PointsHistory } from "./PointsHistory";
 import { ShareCard } from "./ShareCard";
+import { Loading } from "@/components/brand/Loading";
 
 /** The signed-in person's points: their card, how to earn them, every award, and who sees their page. */
 export function MyPoints({
@@ -71,7 +72,7 @@ export function MyPoints({
   const staff = profile.title === "supervisor" || profile.title === "advisor";
 
   if (failed) return <Notice tone="error">{td("loadFailed")}</Notice>;
-  if (!data) return <p role="status">{td("loading")}</p>;
+  if (!data) return <Loading label={td("loading")} />;
 
   return (
     <div className="space-y-12">

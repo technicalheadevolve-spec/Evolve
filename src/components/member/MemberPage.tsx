@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Loading } from "@/components/brand/Loading";
 
 type Loaded = { id: string; card: MemberCard | null; failed: boolean };
 
@@ -69,7 +70,7 @@ export function MemberPage({
   const card = current?.card;
 
   if (!card) {
-    let notice: React.ReactNode = <p role="status">{ta("loading")}</p>;
+    let notice: React.ReactNode = <Loading label={ta("loading")} />;
     if (!accountsEnabled) notice = <Notice tone="info">{ta("notConfigured")}</Notice>;
     else if (current?.failed) notice = <Notice tone="error">{t("errors.unknown")}</Notice>;
     else if (current || !validId) notice = <Notice tone="info">{t("page.notFound")}</Notice>;

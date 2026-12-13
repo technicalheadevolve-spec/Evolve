@@ -7,6 +7,7 @@ import type { TrackRequest } from "@/lib/accounts";
 import { Notice } from "@/components/account/Field";
 import { Badge } from "@/components/ui/Badge";
 import { MemberLink, Avatar, Empty, PanelHeading, formatDay, type TrackOption } from "./shared";
+import { Loading } from "@/components/brand/Loading";
 
 /**
  * Committee change requests a leader can see: members asking to join their committee (which they
@@ -56,7 +57,7 @@ export function LeaderRequests({ tracks, scope }: { tracks: TrackOption[]; scope
     await load();
   }
 
-  if (!requests) return <p role="status">{t("loading")}</p>;
+  if (!requests) return <Loading label={t("loading")} />;
   const open = requests.filter((r) => r.status === "pending");
   const decided = requests.filter((r) => r.status !== "pending").slice(0, 10);
 
