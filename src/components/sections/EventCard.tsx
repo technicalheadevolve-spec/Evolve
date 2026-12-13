@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 
 /** With a picture: above the text on a narrow card, beside it on a wide one. */
-export function EventCard({ event }: { event: SiteEvent }) {
+export function EventCard({ event, first }: { event: SiteEvent; first?: boolean }) {
   const locale = useLocale();
   const t = useTranslations("Events.types");
   const d = new Date(event.date);
@@ -52,6 +52,9 @@ export function EventCard({ event }: { event: SiteEvent }) {
               alt=""
               fill
               sizes="(min-width: 640px) 8rem, 90vw"
+              // the first cards are in view at once: their pictures shouldn't wait
+              loading={first ? "eager" : undefined}
+              fetchPriority={first ? "high" : undefined}
               className="object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-105"
             />
           </div>

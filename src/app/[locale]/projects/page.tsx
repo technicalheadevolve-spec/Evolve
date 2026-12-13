@@ -22,12 +22,13 @@ export default async function ProjectsPage({ params }: LocaleParams) {
         <div className="container-page">
           {projects.length ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p) => (
+              {projects.map((p, i) => (
                 <PostCard
                   key={p.slug}
                   href={`/projects/${p.slug}`}
                   meta={p.meta}
                   tags={p.meta.tech}
+                  first={i < 3}
                 />
               ))}
             </div>

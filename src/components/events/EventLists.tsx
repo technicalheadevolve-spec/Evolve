@@ -29,8 +29,8 @@ export function AllEvents(props: Props) {
         <SectionHeading title={t("upcoming")} align="start" />
         {upcoming.length ? (
           <div className="grid gap-5 md:grid-cols-2">
-            {upcoming.map((e) => (
-              <EventCard key={e.slug} event={e} />
+            {upcoming.map((e, i) => (
+              <EventCard key={e.slug} event={e} first={i < 2} />
             ))}
           </div>
         ) : (
@@ -41,8 +41,8 @@ export function AllEvents(props: Props) {
         <div>
           <SectionHeading title={t("past")} align="start" />
           <div className="grid gap-5 opacity-90 md:grid-cols-2">
-            {past.map((e) => (
-              <EventCard key={e.slug} event={e} />
+            {past.map((e, i) => (
+              <EventCard key={e.slug} event={e} first={upcoming.length === 0 && i < 2} />
             ))}
           </div>
         </div>

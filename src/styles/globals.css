@@ -26,6 +26,7 @@
  *   ink      body text            canvas   page background
  *   surface  cards, light bands   band     navy sections (stats, footer, page headers)
  *   gold-ink gold text on light backgrounds (darker in light mode for WCAG AA contrast)
+ *   red-ink  red for small text, readable in both themes
  * Brand colours (primary, secondary, accent) stay fixed in both themes.
  */
 @theme inline {
@@ -34,6 +35,7 @@
   --color-surface: var(--surface);
   --color-band: var(--band);
   --color-gold-ink: var(--gold-ink);
+  --color-red-ink: var(--red-ink);
 }
 
 :root {
@@ -42,6 +44,7 @@
   --surface: #ffffff;
   --band: #0d1b2a;
   --gold-ink: #9a5f00;
+  --red-ink: #b93222;
   color-scheme: light;
 }
 
@@ -51,6 +54,7 @@
   --surface: #0e1c2b;
   --band: #112538;
   --gold-ink: #f5a623;
+  --red-ink: #ff7b6e;
   color-scheme: dark;
 }
 

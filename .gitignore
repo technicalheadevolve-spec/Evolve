@@ -4,6 +4,8 @@ node_modules/
 # next.js
 .next/
 out/
+# smaller copies of public/images, made by scripts/images.mjs
+public/_img/
 next-env.d.ts
 *.tsbuildinfo
 

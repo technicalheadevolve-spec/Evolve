@@ -58,13 +58,26 @@ export function ThreeScene({
   const isDark = useIsDark();
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container || !hasWebGL()) return;
+    const box = containerRef.current;
+    if (!box || !hasWebGL()) return;
+    const container: HTMLDivElement = box;
 
     let disposed = false;
     let cleanup = () => {};
 
-    import("./three-lite").then((THREE) => {
+    // three.js is the heaviest code on the site. It starts once the page has loaded and the
+    // browser is free, so the words and pictures come first, above all on phones.
+    const start = () => import("./three-lite").then(draw);
+    let idle = 0;
+    const later = () => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(start, { timeout: 2500 })
+        : window.setTimeout(start, 600);
+    };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+
+    function draw(THREE: typeof import("./three-lite")) {
       if (disposed) return;
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -270,10 +283,13 @@ export function ThreeScene({
         renderer.dispose();
         renderer.domElement.remove();
       };
-    });
+    }
 
     return () => {
       disposed = true;
+      window.removeEventListener("load", later);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       cleanup();
     };
   }, [variant, orb, isDark]);

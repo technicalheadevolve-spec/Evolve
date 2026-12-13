@@ -18,7 +18,13 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl },
-  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    // the widths scripts/images.mjs makes copies at; keep them in step
+    imageSizes: [64, 128, 256, 384],
+    deviceSizes: [640, 828, 1080, 1600],
+  },
 };
 
 export default withNextIntl(nextConfig);

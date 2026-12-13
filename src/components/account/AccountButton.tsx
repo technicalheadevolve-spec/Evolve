@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { accountsEnabled } from "@/lib/supabase";
+import { accountsEnabled } from "@/lib/supabase-config";
 import { hasStoredSession, subscribeToSession } from "@/lib/session";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
