@@ -162,8 +162,12 @@ const projectSchema = z.object({
   repo: z.string().url().optional(),
   demo: z.string().url().optional(),
   members: z.array(z.string()).default([]),
+  supervisor: z.string().optional(),
   tech: z.array(z.string()).default([]),
+  /** a wide picture: on the card, the project's page and shared links */
   cover: z.string().optional(),
+  /** says what is in the cover, for people who can't see it */
+  coverAlt: z.string().optional(),
 });
 
 const collections = {

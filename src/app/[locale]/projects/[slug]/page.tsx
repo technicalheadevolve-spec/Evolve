@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getEntry, getSlugs, getTrack, pick } from "@/lib/content";
@@ -19,7 +20,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const { locale, slug } = await params;
   const p = getEntry("projects", slug, locale);
-  return p ? { title: p.meta.title, description: p.meta.summary } : {};
+  if (!p) return {};
+  return {
+    title: p.meta.title,
+    description: p.meta.summary,
+    // shared links (WhatsApp, Facebook) show the project's picture
+    ...(p.meta.cover && { openGraph: { images: [p.meta.cover] } }),
+  };
 }
 
 export default async function ProjectPage({ params }: SlugParams) {
@@ -40,6 +47,17 @@ export default async function ProjectPage({ params }: SlugParams) {
         <div className="container-page grid gap-10 lg:grid-cols-[2fr_1fr]">
           <article>
             <TranslationNotice translated={project.translated} />
+            {project.meta.cover && (
+              <Image
+                src={project.meta.cover}
+                alt={project.meta.coverAlt ?? ""}
+                width={1280}
+                height={720}
+                preload
+                sizes="(min-width: 1024px) 48rem, 90vw"
+                className="mb-8 h-auto w-full rounded-2xl"
+              />
+            )}
             <Mdx source={project.body} />
           </article>
           <aside className="h-fit space-y-6 rounded-2xl bg-surface p-6 shadow-sm">
@@ -65,6 +83,16 @@ export default async function ProjectPage({ params }: SlugParams) {
                     <li key={m}>{m}</li>
                   ))}
                 </ul>
+              </div>
+            )}
+            {project.meta.supervisor && (
+              <div>
+                <h2 className="mb-3 text-sm font-bold tracking-widest text-ink/60 uppercase">
+                  {t("Projects.supervisor")}
+                </h2>
+                <p className="text-ink/80">
+                  <bdi>{project.meta.supervisor}</bdi>
+                </p>
               </div>
             )}
             {project.meta.repo && (

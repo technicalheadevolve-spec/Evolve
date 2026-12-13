@@ -1,0 +1,40 @@
+---
+title: "Burtuqali: ذراع روبوتية 5DOF"
+date: "2026-12-13"
+summary: "ذراع صغيرة وأفكار كبيرة: ذراع روبوتية بخمس درجات حرية، يشغّلها Arduino ويتم التحكم فيها عبر البلوتوث."
+cover: "/images/projects/burtuqali-robotic-arm/1-poster.webp"
+coverAlt: "بوستر مشروع Burtuqali: ذراع روبوتية برتقالية تمسك برتقالة، مع أسماء الفريق والمشرفة"
+repo: "https://github.com/MariamBoshra/5-DOF-Robot-ARM"
+tech: ["Arduino", "C++", "Servo motors", "Bluetooth"]
+members:
+  - "Mariam Boshra Salama"
+  - "Ahmed Sherif Mohamed"
+  - "Youssef Mostafa Sharof"
+  - "Rawda Mohamed Kamel"
+  - "Aisha Elmeligy Ghanem"
+  - "Abdallah Hassanian Albialy"
+  - "Yassin Bohaa Elden"
+  - "Roqia Mohamed Kamel"
+  - "Mohamed Amr Mohamed"
+supervisor: "Dr. Eman Ebrahim Mahmoud Khalil"
+---
+
+**ذراع صغيرة.. أفكار كبيرة.** مشروع Burtuqali ذراع روبوتية بخمس درجات حرية (5DOF)، من كلية الذكاء
+الاصطناعي بجامعة حورس في مصر. المشروع منشور على GitHub في حساب Mariam Boshra.
+
+## كيف تعمل
+
+- لوحة Arduino تشغّل ستة محركات سيرفو: ثلاثة MG995 وثلاثة SG90.
+- تصل الأوامر عبر البلوتوث أو USB. الأمر `S1:120` يحرّك المحرك الأول إلى 120 درجة، والأمر `RESET` يعيد كل
+  المحركات إلى المنتصف.
+- تتحرك المحركات درجة واحدة في كل مرة، فتكون حركة الذراع ناعمة بلا قفزات.
+
+## التوصيل
+
+للمحركات بطارية خاصة بها، معها مكثف 1000µF.
+
+![مخطط التوصيل: ستة محركات سيرفو على أطراف Arduino رقم 3 و5 و6 و9 و10 و11، وتغذيها بطارية منفصلة](/images/projects/burtuqali-robotic-arm/2-servo-wiring.webp)
+
+وحدة البلوتوث موصلة بالطرفين 7 و8، مع مقسّم جهد على طرف الاستقبال.
+
+![مخطط التوصيل: وحدة البلوتوث على طرفي Arduino رقم 7 و8 مع مقاومتي 1kΩ و2kΩ](/images/projects/burtuqali-robotic-arm/3-bluetooth-wiring.webp)

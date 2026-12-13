@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { BlogMeta, ProjectMeta } from "@/lib/content";
@@ -21,6 +22,18 @@ export async function PostCard({
       href={href}
       className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm transition hover:border-secondary hover:shadow-md motion-safe:hover:-translate-y-0.5"
     >
+      {meta.cover && (
+        <div className="relative mb-5 aspect-video overflow-hidden rounded-xl bg-ink/5">
+          {/* the title below says what it is */}
+          <Image
+            src={meta.cover}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 24rem, 90vw"
+            className="object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-105"
+          />
+        </div>
+      )}
       <p className="text-xs text-ink/50">
         {formatDate(meta.date, locale)}
         {"author" in meta && ` · ${t("by")} ${meta.author}`}
@@ -31,7 +44,7 @@ export async function PostCard({
         <div className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (
             <Badge key={tag} tone="muted">
-              {tag}
+              <bdi>{tag}</bdi>
             </Badge>
           ))}
         </div>

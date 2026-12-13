@@ -1,0 +1,40 @@
+---
+title: "Burtuqali: 5DOF Robotic Arm"
+date: "2026-12-13"
+summary: "Small arm, big ideas: a robotic arm with five degrees of freedom, driven by an Arduino and controlled over Bluetooth."
+cover: "/images/projects/burtuqali-robotic-arm/1-poster.webp"
+coverAlt: "Burtuqali project poster: an orange robotic arm holding an orange, with the names of the team and their supervisor"
+repo: "https://github.com/MariamBoshra/5-DOF-Robot-ARM"
+tech: ["Arduino", "C++", "Servo motors", "Bluetooth"]
+members:
+  - "Mariam Boshra Salama"
+  - "Ahmed Sherif Mohamed"
+  - "Youssef Mostafa Sharof"
+  - "Rawda Mohamed Kamel"
+  - "Aisha Elmeligy Ghanem"
+  - "Abdallah Hassanian Albialy"
+  - "Yassin Bohaa Elden"
+  - "Roqia Mohamed Kamel"
+  - "Mohamed Amr Mohamed"
+supervisor: "Dr. Eman Ebrahim Mahmoud Khalil"
+---
+
+**Small Arm.. Big Ideas.** Burtuqali is a 5DOF robotic arm built at the Faculty of Artificial
+Intelligence, Horus University in Egypt. Mariam Boshra published the project on GitHub.
+
+## How it works
+
+- An Arduino drives six servo motors: three MG995 and three SG90.
+- Commands arrive over Bluetooth or USB. `S1:120` turns the first motor to 120 degrees, and `RESET`
+  brings every motor back to the middle.
+- The motors move one degree at a time, so the arm moves smoothly instead of jumping.
+
+## Wiring
+
+The motors have their own battery, with a 1000µF capacitor across it.
+
+![Wiring diagram: six servo motors on Arduino pins 3, 5, 6, 9, 10 and 11, powered by a separate battery](/images/projects/burtuqali-robotic-arm/2-servo-wiring.webp)
+
+The Bluetooth module is on pins 7 and 8, with a voltage divider on its receiving pin.
+
+![Wiring diagram: the Bluetooth module on Arduino pins 7 and 8, with 1kΩ and 2kΩ resistors](/images/projects/burtuqali-robotic-arm/3-bluetooth-wiring.webp)

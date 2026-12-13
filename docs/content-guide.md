@@ -109,6 +109,9 @@ repo: "https://github.com/technicalheadevolve-spec/smart-attendance"
 demo: "https://..." # optional
 members: ["Name One", "Name Two"]
 tech: ["Python", "OpenCV", "FastAPI"]
+supervisor: "Dr. Name" # optional
+cover: "/images/projects/smart-attendance/1-poster.webp" # optional, a wide picture
+coverAlt: "What the picture shows" # with a cover
 ---
 
 What it does, how it works, what you learned.
