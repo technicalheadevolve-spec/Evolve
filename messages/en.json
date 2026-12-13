@@ -85,14 +85,15 @@
       "comma": ", ",
       "path": {
         "learn": "Read up on {topics}.",
-        "apply": "Fill in the application form and choose {committee}.",
+        "apply": "Create an account and choose {committee} as your committee.",
         "meet": "Meet {name}, who leads the committee.",
         "meetTeam": "Meet the team at a short, friendly interview."
       },
-      "join": "Apply for membership",
+      "join": "Create your account",
       "view": "See the committee page",
       "second": "You could also enjoy",
-      "again": "Start again"
+      "again": "Start again",
+      "close": "Close"
     }
   },
   "About": {

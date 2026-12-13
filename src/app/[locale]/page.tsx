@@ -12,7 +12,8 @@ import { site } from "@/lib/site";
 import { cairoToday } from "@/lib/utils";
 import { UpcomingEvents } from "@/components/events/EventLists";
 import { CommitteeExplorer } from "@/components/home/CommitteeExplorer";
-import { CommitteeQuiz } from "@/components/home/CommitteeQuiz";
+import { QuizDialog } from "@/components/home/QuizDialog";
+import { accountsEnabled } from "@/lib/supabase-config";
 import { Hero } from "@/components/sections/Hero";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { Pillars } from "@/components/sections/Pillars";
@@ -45,7 +46,22 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <>
-      <Hero />
+      <Hero
+        action={
+          <QuizDialog
+            questions={questions}
+            committees={committees.map(({ leaders, ...c }) => ({
+              slug: c.slug,
+              icon: c.icon,
+              name: c.name,
+              summary: c.summary,
+              topics: c.topics,
+              head: leaders[0]?.name ?? null,
+            }))}
+            joinUrl={accountsEnabled ? "/account/signup" : site.links.joinForm}
+          />
+        }
+      />
       <StatsBar />
       <Pillars />
 
@@ -53,28 +69,6 @@ export default async function HomePage({ params }: LocaleParams) {
         <div className="container-page">
           <SectionHeading title={t("tracksTitle")} subtitle={t("tracksSubtitle")} />
           <CommitteeExplorer committees={committees} />
-        </div>
-      </section>
-
-      <section id="quiz" className="scroll-mt-16 py-20">
-        <div className="container-page grid gap-x-14 lg:grid-cols-[1fr_1.5fr]">
-          <div>
-            <SectionHeading align="start" title={t("quiz.title")} subtitle={t("quiz.subtitle")} />
-          </div>
-          <div className="min-h-[29rem] rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8">
-            <CommitteeQuiz
-              questions={questions}
-              committees={committees.map(({ leaders, ...c }) => ({
-                slug: c.slug,
-                icon: c.icon,
-                name: c.name,
-                summary: c.summary,
-                topics: c.topics,
-                head: leaders[0]?.name ?? null,
-              }))}
-              joinUrl={site.links.joinForm}
-            />
-          </div>
         </div>
       </section>
 

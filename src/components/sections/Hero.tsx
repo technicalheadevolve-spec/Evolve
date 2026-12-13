@@ -2,11 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
 import { LogoIntro } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
-import { AccountButton } from "@/components/account/AccountButton";
 import { Icon } from "@/components/ui/Icon";
 import { ThreeScene } from "@/components/three/ThreeScene";
 
-export async function Hero() {
+/** `action` is the big main button, e.g. the committee quiz. */
+export async function Hero({ action }: { action?: React.ReactNode }) {
   const t = await getTranslations("Home");
   return (
     <section className="relative overflow-hidden bg-surface">
@@ -34,7 +34,7 @@ export async function Hero() {
           <span className="mt-6 block h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
           <p className="mt-6 max-w-xl text-lg text-ink/70">{t("subtitle")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <AccountButton arrow label={t("ctaJoin")} />
+            {action}
             <Button href={site.links.github} variant="outline">
               <Icon name="github" className="size-4" />
               {t("ctaGithub")}
