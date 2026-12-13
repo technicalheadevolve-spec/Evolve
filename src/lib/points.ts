@@ -90,6 +90,8 @@ const knownErrors = [
   "bad_amount",
   "reason_needed",
   "not_allowed",
+  "unknown_event",
+  "not_started",
 ] as const;
 
 /** The message key (Points.errors.*) for an error raised by the points functions. */

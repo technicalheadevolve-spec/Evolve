@@ -36,6 +36,16 @@ Until the event is over its page has **Add to calendar** (with a reminder one da
 Apple, Outlook and phone version) and **I'm going**. Set `startTime` so the calendar entry has the
 right hour; without it the event takes the whole day.
 
+If HR will confirm who came (attendance points), the database also needs to know the event. A
+leader of all committees runs this once in the Supabase SQL editor, with the file name and `date`:
+
+```sql
+insert into public.event_files (slug, starts_on) values ('2027-03-ctf-night', '2027-03-10');
+```
+
+Without it, pressing **Came** says the event isn't registered. Events added in **Dashboard → Events**
+don't need this.
+
 ### Event photos
 
 Put the photos in `public/images/events/<event-file-name>/` (`.webp`, about 1280 px wide, under 300 KB each)

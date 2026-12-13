@@ -699,6 +699,8 @@
       "bad_amount": "The number is outside the allowed range.",
       "reason_needed": "Write a reason (at least 3 characters).",
       "not_allowed": "Your account can't do this.",
+      "unknown_event": "This event isn't registered for attendance points yet. Ask a leader of all committees to add it.",
+      "not_started": "Attendance opens on the day of the event.",
       "unknown": "Something went wrong. Check your connection and try again."
     },
     "card": {

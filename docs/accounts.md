@@ -7,7 +7,7 @@ The website is static files on GitHub Pages, so accounts live in [Supabase](http
 (free tier). The browser talks to Supabase directly; **all security is in the database**
 (Row Level Security), in [`supabase/migrations/`](../supabase/migrations/): `0001_accounts.sql`,
 `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`,
-`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql`, `0011_events.sql`, `0012_event_posters.sql` and `0013_profile_required.sql`, run in that order.
+`0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql`, `0011_events.sql`, `0012_event_posters.sql`, `0013_profile_required.sql` and `0014_attendance_real_events.sql`, run in that order.
 
 ## Who gets which account
 
@@ -109,7 +109,9 @@ The button stays hidden until `0006_event_rsvps.sql` has run. "Add to calendar" 
   the event, the head or a co-head of HR presses **Came** for each person who was there, or adds
   someone by student ID. Pressing "I'm going" alone gives nothing. Once the day is over, whoever
   said they're going and wasn't confirmed shows as **Absent**; that takes no points away. Nobody can
-  confirm themselves, so a leader of all committees confirms the HR head.
+  confirm themselves, so a leader of all committees confirms the HR head. Points are given only for
+  an event the database knows (one added in **Dashboard → Events**, or a file listed in
+  `event_files`, see [the content guide](content-guide.md)), and only from its first day.
 - **Tasks:** **Dashboard → Members → Tasks**, then **Approve** next to a task the member marked done.
 - **By hand:** **Dashboard → Points → Give points**, always with a reason the member can read.
 - **Mistakes:** undo the attendance or the approval, or press **Cancel** in the points history.
@@ -165,7 +167,7 @@ not on our servers, other members don't see it, and it has to be added again on 
    the region closest to Egypt (e.g. Frankfurt), and save the database password somewhere safe.
 2. **Create the tables.** Open **SQL Editor → New query**, paste the whole of
    `supabase/migrations/0001_accounts.sql` and click **Run**. Then do the same with
-   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql`, `0011_events.sql`, `0012_event_posters.sql` and `0013_profile_required.sql`. (With the Supabase CLI:
+   `0002_committee_scope.sql`, `0003_committee_requests.sql`, `0004_confirmed_profiles.sql`, `0005_co_heads.sql`, `0006_event_rsvps.sql`, `0007_points.sql`, `0008_private_staff_pages.sql`, `0009_leaderboard.sql`, `0010_public_totals.sql`, `0011_events.sql`, `0012_event_posters.sql`, `0013_profile_required.sql` and `0014_attendance_real_events.sql`. (With the Supabase CLI:
    `supabase link` then `supabase db push`.)
 3. **Allow the site's links.** **Authentication → URL Configuration**:
    - Site URL: `https://technicalheadevolve-spec.github.io/Evolve/`
@@ -217,5 +219,5 @@ for them, and a member's progress counts only those tasks.
 ## Changing the database
 
 Never edit a migration that has already run. Add a new file, e.g.
-`supabase/migrations/0014_resources.sql`, run it the same way, and update the types in
+`supabase/migrations/0015_resources.sql`, run it the same way, and update the types in
 `src/lib/accounts.ts`.
