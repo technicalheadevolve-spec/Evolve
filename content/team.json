@@ -160,6 +160,17 @@
   },
   {
     "group": "heads",
+    "name": "Ali Mohamed",
+    "photo": "/images/team/ali-mohamed.webp",
+    "role": {
+      "en": "Cybersecurity Head",
+      "ar": "رئيس لجنة الأمن السيبراني"
+    },
+    "track": "cybersecurity",
+    "position": "head"
+  },
+  {
+    "group": "heads",
     "name": "Rewan Reda",
     "photo": "/images/team/rewan-reda.webp",
     "role": {
