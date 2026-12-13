@@ -35,7 +35,7 @@
     "badge": "{members} members · System status: active",
     "title": "Evolve to create impact",
     "subtitle": "An open-source student community at Horus University. We learn, build and share across technology and creativity, shaping Egypt's next generation of innovators.",
-    "ctaJoin": "Apply for membership",
+    "ctaJoin": "Join EVOLVE",
     "ctaGithub": "View our GitHub",
     "stats": {
       "members": "Members",
@@ -85,14 +85,15 @@
       "comma": ", ",
       "path": {
         "learn": "Read up on {topics}.",
-        "apply": "Fill in the application form and choose {committee}.",
+        "apply": "Create an account and choose {committee} as your committee.",
         "meet": "Meet {name}, who leads the committee.",
         "meetTeam": "Meet the team at a short, friendly interview."
       },
-      "join": "Apply for membership",
+      "join": "Create your account",
       "view": "See the committee page",
       "second": "You could also enjoy",
-      "again": "Start again"
+      "again": "Start again",
+      "close": "Close"
     }
   },
   "About": {
@@ -278,6 +279,7 @@
     "goToDashboard": "Go to your dashboard",
     "dashboardTitle": "Dashboard",
     "signInLink": "Sign in",
+    "signUpLink": "Create account",
     "dashboardLink": "Dashboard",
     "fields": {
       "fullName": "Full name",

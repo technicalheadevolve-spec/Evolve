@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
-import { isHorusEmail, normalizeEmail } from "@/lib/accounts";
+import { isHorusEmail, normalizeEmail, completeUniversityEmail } from "@/lib/accounts";
 import { Field, Notice, SubmitButton, inputClass } from "./Field";
 import { authErrorKey } from "./errors";
 import { authRedirect } from "./redirect";
@@ -66,6 +66,7 @@ export function ForgotForm() {
             id={id}
             name="email"
             type="email"
+            onInput={completeUniversityEmail}
             inputMode="email"
             autoComplete="email"
             dir="ltr"

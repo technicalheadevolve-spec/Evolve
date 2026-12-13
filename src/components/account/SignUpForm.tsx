@@ -4,7 +4,12 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { getSupabase } from "@/lib/supabase";
-import { MIN_PASSWORD, isHorusEmail, normalizeEmail } from "@/lib/accounts";
+import {
+  MIN_PASSWORD,
+  isHorusEmail,
+  normalizeEmail,
+  completeUniversityEmail,
+} from "@/lib/accounts";
 import { Field, Notice, SubmitButton, inputClass, PasswordInput } from "./Field";
 import { authErrorKey } from "./errors";
 import { authRedirect } from "./redirect";
@@ -116,6 +121,7 @@ export function SignUpForm({ tracks }: { tracks: Option[] }) {
             id={id}
             name="email"
             type="email"
+            onInput={completeUniversityEmail}
             inputMode="email"
             autoComplete="email"
             dir="ltr"

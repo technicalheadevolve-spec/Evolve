@@ -5,14 +5,23 @@ import { MotionConfig, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /** The coloured shape behind the chosen tab or option; it slides there from the last one. */
-export function SlidingPill({ id, className }: { id: string; className: string }) {
+export function SlidingPill({
+  id,
+  className,
+  radius = 999,
+}: {
+  id: string;
+  className: string;
+  /** corner roundness in px; the default makes a pill */
+  radius?: number;
+}) {
   return (
     <motion.span
       layoutId={id}
       aria-hidden="true"
       transition={{ type: "spring", stiffness: 480, damping: 38 }}
       // motion keeps these corners round while the shape changes size
-      style={{ borderRadius: 999 }}
+      style={{ borderRadius: radius }}
       className={cn("absolute inset-0", className)}
     />
   );

@@ -10,6 +10,7 @@ import {
   type AllowlistEntry,
   type LeaderTitle,
   type Profile,
+  completeUniversityEmail,
 } from "@/lib/accounts";
 import { Field, Notice, inputClass } from "@/components/account/Field";
 import { MemberLink, Avatar, Empty, PanelHeading, type TrackOption } from "./shared";
@@ -137,6 +138,7 @@ export function LeaderAccess({ selfId, tracks }: { selfId: string; tracks: Track
                 id={id}
                 name="email"
                 type="email"
+                onInput={completeUniversityEmail}
                 dir="ltr"
                 placeholder="8212345@horus.edu.eg"
                 aria-invalid={invalid}

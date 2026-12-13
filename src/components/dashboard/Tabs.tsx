@@ -1,10 +1,17 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useSyncExternalStore } from "react";
 import { MotionConfig } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { SlidingPill } from "@/components/ui/Segmented";
+
+const narrowQuery = "(max-width: 767.98px)";
+function subscribeNarrow(onChange: () => void) {
+  const mq = window.matchMedia(narrowQuery);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
 
 /**
  * Accessible tabs (WAI-ARIA tabs pattern): arrow keys move between tabs following the reading
@@ -27,8 +34,15 @@ export function Tabs<K extends string>({
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const index = tabs.findIndex((t) => t.key === selected);
 
-  // a leader's tabs only fit on one row of a wide screen without their icons
+  // On phones the tabs sit in a neat grid of four, icon above the name, instead of wrapping
+  // into uneven rows. A leader's tabs only fit on one row of a wide screen without their icons.
   const many = tabs.length > 6;
+  // in the phone grid the highlight is a rounded box, so long names stay inside it
+  const narrow = useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia(narrowQuery).matches,
+    () => false,
+  );
 
   const move = (i: number) => {
     const next = (i + tabs.length) % tabs.length;
@@ -54,7 +68,7 @@ export function Tabs<K extends string>({
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="relative z-10 -mt-7 inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface p-1.5 shadow-lg ring-1 ring-ink/10 lg:gap-0 xl:gap-1"
+        className="relative z-10 -mt-7 grid w-full grid-cols-4 gap-1 rounded-3xl bg-surface p-1.5 shadow-lg ring-1 ring-ink/10 md:inline-flex md:w-auto md:max-w-full md:flex-wrap lg:gap-0 xl:gap-1"
       >
         {tabs.map((tab, i) => (
           <button
@@ -70,15 +84,21 @@ export function Tabs<K extends string>({
             tabIndex={tab.key === selected ? 0 : -1}
             onClick={() => onSelect(tab.key)}
             className={cn(
-              "relative pressable rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none lg:px-2 xl:px-3",
+              "relative pressable rounded-2xl px-1 py-2.5 text-xs font-semibold focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none md:rounded-full md:px-4 md:text-sm md:whitespace-nowrap lg:px-2 xl:px-3",
               tab.key === selected ? "text-primary" : "text-ink/70 hover:bg-ink/5 hover:text-ink",
             )}
           >
             {tab.key === selected && (
-              <SlidingPill id={`${base}-pill`} className="bg-secondary shadow-sm" />
+              <SlidingPill
+                id={`${base}-pill`}
+                className="bg-secondary shadow-sm"
+                radius={narrow ? 18 : 999}
+              />
             )}
-            <span className="relative inline-flex items-center gap-2 lg:gap-1.5 xl:gap-2">
-              {tab.icon && <Icon name={tab.icon} className={cn("size-4", many && "lg:hidden")} />}
+            <span className="relative flex flex-col items-center gap-1 text-center leading-tight md:inline-flex md:flex-row md:gap-2 lg:gap-1.5 xl:gap-2">
+              {tab.icon && (
+                <Icon name={tab.icon} className={cn("size-5 md:size-4", many && "lg:hidden")} />
+              )}
               {tab.label}
             </span>
           </button>

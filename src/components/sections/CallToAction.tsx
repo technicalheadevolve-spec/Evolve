@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { AccountButton } from "@/components/account/AccountButton";
 
 export async function CallToAction() {
   const t = await getTranslations("Home");
@@ -21,10 +22,7 @@ export async function CallToAction() {
           <h2 className="relative text-3xl font-extrabold sm:text-4xl">{t("ctaTitle")}</h2>
           <p className="relative mx-auto mt-4 max-w-xl text-white/75">{t("ctaText")}</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <Button href={site.links.joinForm}>
-              {t("ctaJoin")}
-              <Icon name="external" className="size-4" />
-            </Button>
+            <AccountButton arrow label={t("ctaJoin")} />
             <Button href={site.links.whatsapp} variant="ghost-light">
               <Icon name="chat" className="size-4" />
               {join("whatsapp")}
