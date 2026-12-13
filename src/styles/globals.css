@@ -269,6 +269,37 @@
   }
 }
 
+/* Page changes (app/[locale]/template.tsx): the old page goes quickly, the new one rises in. */
+::view-transition {
+  /* clicks during the change reach the page */
+  pointer-events: none;
+}
+::view-transition-old(.page-out) {
+  animation: 140ms ease-in both page-fade reverse;
+}
+::view-transition-new(.page-in) {
+  animation:
+    220ms ease-out 100ms both page-fade,
+    360ms cubic-bezier(0.22, 1, 0.36, 1) both page-rise;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    translate: 0 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* The logo (components/brand/Logo.tsx). Each part waits for its turn, --at. */
 @media (prefers-reduced-motion: no-preference) {
   .logo-intro,
