@@ -184,7 +184,8 @@
     "title": "Projects",
     "subtitle": "Things our members have built, all in the open.",
     "tech": "Tech stack",
-    "members": "Built by"
+    "members": "Built by",
+    "supervisor": "Supervised by"
   },
   "Blog": {
     "title": "Blog",
