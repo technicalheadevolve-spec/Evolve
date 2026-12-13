@@ -101,8 +101,15 @@ export function PanelHeading({
   );
 }
 
-/** Navy strip of big gold numbers, like the stats bar on the home page. */
-export function StatTiles({ stats }: { stats: { label: string; value: string }[] }) {
+/**
+ * Navy strip of big gold numbers, like the stats bar on the home page. Whole numbers count up;
+ * `plain` shows a value as it is, for numbers that are not amounts, like a year (2026, not 2,026).
+ */
+export function StatTiles({
+  stats,
+}: {
+  stats: { label: string; value: string; plain?: boolean }[];
+}) {
   return (
     <dl className="relative grid grid-cols-2 gap-6 overflow-hidden rounded-2xl bg-band px-6 py-7 text-center text-white sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
       <div
@@ -112,7 +119,7 @@ export function StatTiles({ stats }: { stats: { label: string; value: string }[]
       {stats.map((s) => (
         <div key={s.label} className="relative">
           <dd className="font-display text-3xl font-extrabold text-secondary">
-            {/^\d+$/.test(s.value) ? <CountUp value={Number(s.value)} /> : s.value}
+            {!s.plain && /^\d+$/.test(s.value) ? <CountUp value={Number(s.value)} /> : s.value}
           </dd>
           <dt className="mt-1 text-xs tracking-wider text-white/70 uppercase">{s.label}</dt>
         </div>

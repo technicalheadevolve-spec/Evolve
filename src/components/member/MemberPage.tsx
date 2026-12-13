@@ -119,7 +119,11 @@ export function MemberPage({
               ...(card.student ? [{ label: t("total"), value: String(card.points) }] : []),
               { label: t("page.workshops"), value: String(workshops.length) },
               { label: t("page.attended"), value: String(attended.length) },
-              { label: t("page.since"), value: String(new Date(card.joined).getFullYear()) },
+              {
+                label: t("page.since"),
+                value: String(new Date(card.joined).getFullYear()),
+                plain: true,
+              },
             ]}
           />
           <div className="grid gap-12 lg:grid-cols-2">
