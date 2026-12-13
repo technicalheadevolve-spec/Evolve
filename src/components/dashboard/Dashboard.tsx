@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { accountsEnabled, getSupabase } from "@/lib/supabase";
 import type { EventOption } from "@/lib/accounts";
 import type { LeaderPhoto } from "@/lib/content";
 import { useLiveEvents } from "@/lib/live-events";
+import { boardRole } from "@/lib/board";
 import { useAuth } from "@/components/account/AuthProvider";
 import { Notice } from "@/components/account/Field";
 import { Tabs } from "./Tabs";
@@ -50,6 +51,7 @@ export function Dashboard({
   photos: LeaderPhoto[];
 }) {
   const t = useTranslations("Dashboard");
+  const locale = useLocale();
   const ta = useTranslations("Account");
   const router = useRouter();
   const { ready, session, profile, reloadProfile } = useAuth();
@@ -112,7 +114,9 @@ export function Dashboard({
       ? profile.title === "co_head" && scopeName
         ? t("leaderAccount", { title: t("coHeadOf", { committee: scopeName }) })
         : t("leaderAccount", {
-            title: profile.title ? t(`titles.${profile.title}`) : t("leader"),
+            title:
+              boardRole(profile.id, locale) ??
+              (profile.title ? t(`titles.${profile.title}`) : t("leader")),
           }) + (scopeName ? ` · ${t("headOf", { committee: scopeName })}` : "")
       : t("memberAccount");
 

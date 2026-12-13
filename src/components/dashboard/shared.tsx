@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Profile, TaskStatus, WorkshopOption } from "@/lib/accounts";
+import { boardRole } from "@/lib/board";
 import { memberHref } from "@/lib/points";
 import { cn } from "@/lib/utils";
 import { Field, inputClass } from "@/components/account/Field";
@@ -25,8 +26,11 @@ export function MemberLink({ id, name }: { id: string; name: string }) {
 /** "Head of HR", "Head of Technology", "Member"… for anyone with an account. */
 export function useRoleLabel(tracks: TrackOption[]) {
   const t = useTranslations("Dashboard");
-  return (p: Pick<Profile, "role" | "title" | "committee_scope">) => {
+  const locale = useLocale();
+  return (p: Pick<Profile, "id" | "role" | "title" | "committee_scope">) => {
     if (p.role === "member") return t("roleMember");
+    const board = boardRole(p.id, locale);
+    if (board) return board;
     if (p.committee_scope) {
       const committee = tracks.find((x) => x.slug === p.committee_scope)?.name ?? p.committee_scope;
       return t(p.title === "co_head" ? "coHeadOf" : "headOf", { committee });
