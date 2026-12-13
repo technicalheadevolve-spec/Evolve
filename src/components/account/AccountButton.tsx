@@ -23,6 +23,7 @@ export function AccountButton({
   arrow = false,
   compact = false,
   label,
+  only,
 }: {
   className?: string;
   onClick?: () => void;
@@ -30,11 +31,14 @@ export function AccountButton({
   compact?: boolean;
   /** Text for visitors in place of "Create account", e.g. "Join EVOLVE" on the home page. */
   label?: string;
+  /** Show it only to visitors ("Create account") or only once signed in ("Dashboard"). */
+  only?: "visitor" | "member";
 }) {
   const t = useTranslations("Account");
   const tNav = useTranslations("Nav");
   const signedIn = useSignedIn();
 
+  if (only === (signedIn && accountsEnabled ? "visitor" : "member")) return null;
   if (!accountsEnabled) {
     return (
       <Button href="/join" className={className} onClick={onClick}>

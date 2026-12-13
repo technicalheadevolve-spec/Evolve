@@ -63,7 +63,9 @@ export function Header() {
         </div>
 
         <div className="flex items-center sm:gap-1 lg:hidden">
+          {/* on phones signed-in people find Dashboard in the menu */}
           <AccountButton
+            only="visitor"
             compact
             className="px-3 py-2 text-xs whitespace-nowrap sm:px-4 sm:text-sm"
           />
@@ -115,6 +117,7 @@ export function Header() {
                 <ThemeToggle className="sm:hidden" />
               </span>
               <SignInLink className="px-5 py-2" onClick={() => setOpen(false)} />
+              <AccountButton only="member" className="px-5 py-2" onClick={() => setOpen(false)} />
             </li>
           </ul>
         </nav>
